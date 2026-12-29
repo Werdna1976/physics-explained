@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics Explained</title>
+<meta name="claude:search" content="Illustrated table of contents for an interactive physics website. Eight parts from Newton to quantum gravity, shown as colorful 3D covers, with a searchable directory of laws, effects, equations, and experiments. Click any entry for a one-sentence explanation and formula.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#view{display:grid;grid-template-columns:minmax(0,1fr) clamp(21rem,21vw,28rem);min-height:0}
+#main{display:grid;grid-template-rows:minmax(12rem,35vh) minmax(0,1fr);min-height:0}
+/* covers */
+.covers{display:flex;min-height:0;background:#141a33}
+.cv{flex:1 1 0;border:0;padding:0;position:relative;overflow:hidden;color:#fff;text-align:left;background-color:var(--c);background-size:cover;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);outline-offset:-5px}
+.cv::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,color-mix(in srgb,var(--c) 62%,#000c))}
+.cv:hover{flex-grow:1.25}.cv[aria-pressed=true]{flex-grow:4.1}
+.cv span{position:absolute;left:1.1rem;right:.8rem;bottom:1rem;font:750 1.18rem/1.15 var(--slab);text-shadow:0 1px 10px #0007}
+.cv small{display:none;font:500 1.05rem/1.4 Figtree;margin-top:.4rem;max-width:34rem}
+.cv[aria-pressed=true] span{font-size:2.3rem;left:1.8rem;bottom:1.4rem}.cv[aria-pressed=true] small{display:block}
+/* chapters */
+.chs{background:var(--tint);overflow:auto;padding:1.5rem 1.8rem 3rem;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 1.7rem;align-content:start;scrollbar-width:thin}
+.chs h2{font-size:1.22rem;color:var(--deep);padding-bottom:.55rem;border-bottom:3px solid var(--c);margin-bottom:.6rem;min-height:2.9em;display:flex;align-items:flex-end}
+.pg{margin-bottom:.7rem}.pg>a,.pg>b{display:block;font-weight:700;line-height:1.3;text-decoration:none;color:var(--ink);padding:.16rem 0}
+.pg>a{background:var(--c);color:#fff;border-radius:.5rem;padding:.45rem .75rem;margin-bottom:.2rem}.pg>a:hover{background:var(--deep)}.pg>a::after{content:"Read";float:right;font-weight:600;opacity:.85}
+.pg .st{margin-left:.35rem;vertical-align:.08em}
+.it{display:block;width:100%;text-align:left;border:0;background:none;padding:.17rem .55rem;margin-left:-.1rem;border-radius:.4rem;color:#38405f;font-size:.96rem;line-height:1.32;border-left:2px solid var(--tint2);border-radius:0 .4rem .4rem 0}
+.it:hover{background:var(--tint2);color:var(--ink);border-color:var(--c)}.it[aria-current]{background:var(--c);color:#fff;border-color:var(--deep)}
+/* detail */
+aside{border-left:1px solid var(--line);overflow:auto;background:#fff;display:flex;flex-direction:column;scrollbar-width:thin}
+aside .pic{aspect-ratio:16/9.6;background:center/cover;flex:none}
+aside .in{padding:1.4rem 1.6rem 1.8rem;display:flex;flex-direction:column;gap:.75rem;flex:1}
+aside h2{font-size:1.75rem;margin:0}aside p{margin:0;font-size:1.1rem;line-height:1.5}
+aside .meta{color:var(--soft);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+aside .f{font-size:1.55rem;background:var(--tint);color:var(--deep);border-radius:.8rem;padding:1.1rem 1.1rem;text-align:center;overflow-wrap:anywhere;line-height:1.35}
+aside .where{font-size:.95rem;color:var(--soft);border-top:1px solid var(--line);padding-top:.8rem}
+aside .pn{margin-top:auto;display:flex;gap:.6rem;padding-top:1rem}aside .pn button{flex:1;padding:0 .4rem;justify-content:center}
+aside ul{list-style:none;margin:0;padding:0}aside .it{font-size:1rem;padding:.3rem .6rem}
+/* list views */
+.list{overflow:auto;padding:1.4rem 1.8rem 3rem;scrollbar-width:thin}
+.list .bar{display:flex;align-items:baseline;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.1rem}.list .bar h2{margin:0}
+.az{columns:15.5rem;column-gap:1.7rem}.az section{padding:0;margin:0 0 .8rem}.az h3{font-size:1.3rem;margin:0 0 .15rem;break-after:avoid}
+.az .it{border-left:.45rem solid var(--c);border-radius:.25rem;margin-bottom:2px;break-inside:avoid;background:var(--tint)}
+.az .it:hover{background:var(--tint2)}.az .it[aria-current]{background:var(--c)}
+.hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(21rem,1fr));gap:1rem}
+.hits button{border:0;text-align:left;background:var(--tint);border-radius:.8rem;padding:1rem 1.15rem;display:block}.hits button:hover{background:var(--tint2)}.hits b{font:700 1.12rem/1.25 var(--slab);display:block;margin-bottom:.25rem}.hits small{color:var(--deep);font-weight:650;font-size:.88rem}
+.trails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem}.trails h3{font-size:1.45rem}.trails p{color:var(--soft);min-height:4.6em}
+.trails ol{margin:0;padding:0;list-style:none}.trails .it{border-left:.45rem solid var(--c);border-radius:.25rem;background:var(--tint);margin-bottom:.25rem;padding:.38rem .7rem}
+@media(max-width:1500px){.chs{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.chs h2{min-height:0;margin-top:.6rem}}
+@media(max-width:1000px){body{height:auto;display:block;overflow:visible}#view,#main{display:block}.top{height:auto;flex-wrap:wrap;padding:.7rem 1rem}.find{order:3;flex-basis:100%}
+.covers{flex-direction:column}.cv{min-height:4rem;flex:none}.cv[aria-pressed=true]{min-height:15rem}.cv span{bottom:.8rem}
+aside{border:0;position:fixed;inset:auto 0 0;max-height:62vh;box-shadow:0 -8px 40px #0004;z-index:15}aside.idle{position:static;max-height:none;box-shadow:none}aside .pic{display:none}.trails{grid-template-columns:minmax(0,1fr)}.trails p{min-height:0}}
+</style></head>
+<body>
+<header class="top"><a class="name" href="#start">Physics Explained</a>
+<div class="find"><input id="q" type="search" placeholder="Find a law, idea, or experiment" aria-label="Search the directory" autocomplete="off"></div>
+<div class="seg" role="group" aria-label="View"><button data-v="story">The story</button><button data-v="a-z">A to Z</button><button data-v="trails">Trails</button></div></header>
+<div id="view"><div id="main"></div><aside id="side" aria-live="polite"></aside></div>
+<script src="js/directory.js"></script>
+<script>{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=(s,r=document)=>r.querySelector(s),main=$("#main"),side=$("#side"),q=$("#q");
+const {parts,items,pages,TAG}=SITE; let part=parts[3],sel=null,view="story",kinds=new Set();
+const tag=t=>t?`<span class="st ${t}">${TAG[t]}</span>`:"";
+const itBtn=i=>`<button class="it" style="--c:${i.part.color}" data-i="${i.id}" ${sel===i?'aria-current="true"':""}>${esc(i.name)}</button>`;
+const pgHtml=p=>`<div class="pg">${p.url?`<a href="${p.url}">${esc(p.title)}</a>`:`<b>${esc(p.title)}${tag(p.tag)}</b>`}${p.items.map(itBtn).join("")}</div>`;
+function covers(){return `<div class="covers">${parts.map(p=>`<button class="cv" data-p="${p.id}" aria-pressed="${p===part}" style="--c:${p.color};background-position:${p.id==="quantum"?"82%":"50%"} 50%;background-image:url(img/${p.img}.jpg)"><span>${esc(p.title)}<small>${esc(p.pitch)}</small></span></button>`).join("")}</div>`}
+function chapters(){return `<div class="chs" style="--n:${part.ch.length}">${part.ch.map(c=>`<div><h2>${esc(c.title)}</h2>${c.pages.map(pgHtml).join("")}</div>`).join("")}</div>`}
+function story(){ if(view!=="story"||!$(".covers",main)){main.style.display="";main.innerHTML=covers()+chapters()} else {main.querySelectorAll(".cv").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===part.id));$(".chs",main).outerHTML=chapters()} view="story"}
+function az(){view="a-z";main.style.display="block";main.style.overflow="auto";
+ const L=items.filter(i=>!kinds.size||kinds.has(i.kindName)).sort((a,b)=>a.name.localeCompare(b.name)),G={};L.forEach(i=>(G[i.name[0].toUpperCase()]??=[]).push(i));
+ const plural={Law:"Laws",Idea:"Ideas",Effect:"Effects",Experiment:"Experiments",Equation:"Equations",Object:"Objects",Particle:"Particles",Constant:"Constants",Theory:"Theories"};
+ main.innerHTML=`<div class="list"><div class="bar"><h2>Everything, A to Z</h2><div class="chips">${Object.values(SITE.KIND).map(k=>`<button data-k="${k}" aria-pressed="${kinds.has(k)}">${plural[k]} ${items.filter(i=>i.kindName===k).length}</button>`).join("")}</div></div><div class="az">${Object.keys(G).map(l=>`<section><h3>${l}</h3>${G[l].map(itBtn).join("")}</section>`).join("")}</div></div>`}
+function trails(){view="trails";main.style.display="block";main.style.overflow="auto";
+ const odd=["time-dilation","twin-paradox","black-hole","spaghettification","double-slit-experiment","quantum-tunneling","entanglement","dark-matter","string-theory","black-hole-information-paradox"].map(id=>items.find(i=>i.id===id));
+ const pl=t=>pages.filter(p=>t.includes(p.tag)&&p.tag).map(p=>`<li><button class="it" style="--c:${p.part.color}" data-g="${pages.indexOf(p)}">${esc(p.title)}</button></li>`).join("");
+ main.innerHTML=`<div class="list"><div class="bar"><h2>Trails through the site</h2></div><div class="trails">
+ <div><h3>Strange things first</h3><p>For anyone who'd rather meet a black hole before a pulley.</p><ol>${odd.map(i=>`<li>${itBtn(i)}</li>`).join("")}</ol></div>
+ <div><h3>The math trail</h3><p>Each piece of math arrives when physics needs it. Pictures first, symbols second.</p><ol>${pl("b")}</ol></div>
+ <div><h3>What we don't know</h3><p>Open questions, and serious ideas without decisive evidence.</p><ol>${pl("ou")}</ol></div>
+ <div><h3>Wrong turns</h3><p>Good ideas that failed their tests, and what replaced them.</p><ol>${pl("x")}</ol></div></div></div>`}
+function find(){const s=q.value.trim().toLowerCase().replace(/\b1st\b/g,"first").replace(/\b2nd\b/g,"second").replace(/\b3rd\b/g,"third"),w=s.split(/\s+/);view="find";main.style.display="block";main.style.overflow="auto";
+ const score=i=>{const n=i.name.toLowerCase(),h=(n+" "+i.text+" "+i.kindName+" "+i.page.title+" "+i.ch.title+" "+i.formula).toLowerCase();if(!w.every(x=>h.includes(x)))return 0;return n===s?9:n.startsWith(s)?6:w.every(x=>n.includes(x))?4:1};
+ const R=items.map(i=>[score(i),i]).filter(r=>r[0]).sort((a,b)=>b[0]-a[0]).map(r=>r[1]);
+ main.innerHTML=`<div class="list"><div class="bar"><h2>${R.length?`${R.length} match${R.length>1?"es":""}`:"Nothing by that name yet"}</h2></div>${R.length?"":"<p>Try a shorter word, such as wave, gravity, or time.</p>"}<div class="hits">${R.map(i=>`<button data-i="${i.id}" style="--c:${i.part.color}"><b>${esc(i.name)}</b>${esc(i.text)}<br><small>${i.kindName} in ${esc(i.part.title)}</small></button>`).join("")}</div></div>`;return R}
+function panel(){const c=sel?sel.part.color:part.color;side.style.setProperty("--c",c);side.classList.toggle("idle",!sel);
+ if(!sel){const t=SITE.chapters.find(c=>c.n==="4.3");side.style.setProperty("--c",t.part.color);side.innerHTML=`<div class="pic" style="background-image:url(img/hero-poster.jpg)"></div><div class="in"><div class="meta">${t.pages[0].url?"Ready to read":"Coming first"}</div><h2>The twin paradox</h2><p>One twin flies to a star and back. The other stays home, and gets a much longer beard. Both clocks are right.</p>${t.pages[0].url?`<ul>${t.pages.map(p=>`<li><a class="it" style="text-decoration:none" href="${p.url}">${esc(p.title)}</a></li>`).join("")}</ul><p><a class="btn" href="${t.pages[0].url}">Start here</a></p>`:""}<p class="where">${pages.filter(p=>p.url).length} of ${pages.length} pages are written. The colored ones in the contents are ready. All ${items.length} smaller entries already have a short explanation, so click any of them.</p></div>`;return}
+ const i=sel;side.innerHTML=`<div class="pic" style="background-image:url(img/${i.part.img}.jpg)"></div><div class="in"><div class="meta">${i.kindName}${tag(i.page.tag)}</div><h2>${esc(i.name)}</h2><p>${esc(i.text)}</p>${i.formula?`<div class="f">${esc(i.formula)}</div>`:""}${i.page.url?`<p><a class="btn" href="${i.page.url}">Read the full page</a></p>`:""}<p class="where">${esc(i.part.title)}, ${i.ch.n} ${esc(i.ch.title)}<br>${esc(i.page.title)}${i.page.url?"":" (page not written yet)"}</p><div class="pn"><button class="btn alt" data-step="-1">Previous</button><button class="btn alt" data-step="1">Next</button><button class="btn alt" data-close>Close</button></div></div>`}
+function mark(){document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));main.querySelectorAll(".it[data-i]").forEach(b=>{b.toggleAttribute("aria-current",!!sel&&b.dataset.i===sel.id)})}
+function draw(){document.documentElement.style.setProperty("--c",part.color);({story,"a-z":az,trails})[view==="find"?"story":view]();panel();mark()}
+function pick(i,jump){sel=i;if(i&&(view==="story")&&i.part!==part){part=i.part;draw()}else{panel();mark()}
+ if(i&&jump)main.querySelector(`[data-i="${i.id}"]`)?.scrollIntoView({block:"nearest"});history.replaceState(null,"","#"+(i?i.id:part.id))}
+function route(){const h=location.hash.slice(1);if(h==="a-z"||h==="trails"){view=h;sel=null}else if(h.startsWith("find-")){q.value=h.slice(5).replace(/-/g," ");find();panel();mark();return}else{const p=parts.find(p=>p.id===h),i=items.find(i=>i.id===h);if(p){part=p;sel=null}else if(i){part=i.part;sel=i}else{sel=null}view="story";main.innerHTML=""}q.value="";draw();if(sel)main.querySelector(`[data-i="${sel.id}"]`)?.scrollIntoView({block:"nearest"})}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.p){part=parts.find(p=>p.id===d.p);sel=null;history.replaceState(null,"","#"+part.id);draw()}
+ else if(d.i)pick(items.find(i=>i.id===d.i));
+ else if(d.g){const p=pages[+d.g];part=p.part;sel=p.items[0]||null;view="story";main.innerHTML="";draw();if(sel)main.querySelector(`[data-i="${sel.id}"]`)?.scrollIntoView({block:"center"})}
+ else if(d.v){q.value="";sel=null;location.hash=d.v==="story"?part.id:d.v;if(d.v==="story")route()}
+ else if(d.k){kinds.has(d.k)?kinds.delete(d.k):kinds.add(d.k);az();mark()}
+ else if(d.step)pick(items[(items.indexOf(sel)+ +d.step+items.length)%items.length],true);
+ else if("close" in d)pick(null)});
+q.addEventListener("input",()=>{if(!q.value.trim()){view="story";main.innerHTML="";draw();return}find();mark()});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.value.trim()){const r=find();if(r[0])pick(r[0])}});
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==="Escape"){q.value="";view==="find"?route():pick(null)}});
+addEventListener("hashchange",route);route();
+}</script></body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The twin paradox</title>
+<meta name="claude:search" content="Illustrated introduction to the twin paradox: a 3D film loop with live age counters, a synchronized spacetime graph, an adjustable light clock, and plain answers to common questions.">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/twins.css">
+</head><body data-root="../" data-page="twin-paradox/index.html"><main>
+<div class="hero">
+ <div class="film"><video id="vid" poster="../img/hero-poster.jpg" muted loop playsinline preload="auto" aria-label="A clay-style rocket carries one twin from Earth to a star and back while the twin at home grows a long white beard"></video>
+  <div class="ages"><div class="age h"><b id="aH">0.0</b>years older at home</div><button id="play">Pause</button><div class="age s"><b id="aS">0.0</b>years older on the ship</div></div></div>
+ <div class="tell"><h1>One twin comes home younger</h1>
+  <p>Two twins say goodbye. One settles into an armchair. The other flies to a star 4 light-years away at 80% of the speed of light, turns around, and flies straight back.</p>
+  <p>At home, 10 years have gone by. On the ship, only 6 have. Nobody's clock broke. They took different routes through time.</p>
+  <canvas id="g" role="img" aria-label="Spacetime graph: the home twin's line goes straight up for 10 years, the traveler's line goes out to 4 light-years and back"></canvas>
+  <p class="cap">The same trip as a graph. Up is time, across is distance. Each dot is one birthday on that twin's own clock.</p></div>
+</div>
+
+<section class="wrap" id="why" data-nav="Why it happens"><h2>Why it happens</h2>
+ <div class="two" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+  <div><canvas class="cv-l" id="lc" role="img" aria-label="Two light clocks. The moving one's light follows a longer zigzag, so it ticks more slowly"></canvas>
+   <label class="ctl" for="lv"><span>Speed of the ship's clock <output id="lvo"></output></span><input id="lv" type="range" min="0" max="0.98" step="0.01" value="0.8"></label></div>
+  <div><h3>Start with the oddest fact in physics</h3><p>Everyone who measures light gets the same speed. Run at a light beam or away from it, and it still passes you at full speed.</p>
+   <h3>Now build a clock out of light</h3><p>Let a flash bounce between two mirrors. Each round trip is one tick. Put an identical clock on a ship and watch it go by. Its flash has to travel up <em>and</em> sideways, so the path is longer.</p>
+   <h3>Something has to give</h3><p>The path is longer, and the light can't speed up to cover it. So each tick takes more time. The ship's clock runs slow by your reckoning, and so does everything else on board: hearts, wristwatches, and beards.</p>
+   <div class="cheat"><h3>Where this picture cheats</h3><p>From the ship's side, <em>your</em> clock is the slow one. Slow clocks alone don't explain why only one twin ends up younger. The missing piece is the turnaround, which is next.</p></div></div>
+ </div></section>
+
+<section class="tinted" id="graph" data-nav="Read the graph"><div class="wrap two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)">
+ <div><h2>The whole answer in one graph</h2>
+  <p>Drag the time slider. The home twin moves straight up the page, going through time and staying put. The traveler moves up and across, then up and back.</p>
+  <p>The routes start together and end together, but they aren't the same shape. <strong>The home twin's route is straight. The traveler's has a corner.</strong> That's a real difference, and both twins agree on it, because only one of them felt the ship turn around.</p>
+  <p>On a road map, a detour is longer. On this kind of map it works the other way: the straight route always takes the <em>most</em> time on your own watch, and every detour takes less.</p>
+  <label class="ctl" for="gt"><span>Years since launch, on Earth <output id="gto"></output></span><input id="gt" type="range" min="0" max="10" step="0.05" value="7"></label>
+  <div class="cheat"><h3>Where this picture cheats</h3><p>The traveler's line <em>looks</em> longer on the page. Paper can't draw this kind of distance correctly, so count the birthday dots and ignore the ink.</p></div></div>
+ <canvas class="cv-xl" id="g2" role="img" aria-label="Large spacetime graph with a movable time marker"></canvas></div></section>
+
+<section class="wrap" id="fast" data-nav="How fast?"><h2>How fast before you'd notice?</h2>
+ <p class="lead">Any fast trip makes you a little younger than your twin. This is how much time you'd fall behind after a full year at each speed. The bars show the share of the year you'd skip.</p>
+ <div class="speeds" id="sp"></div><p class="src" style="margin-top:1rem">Effect of speed alone. Height changes clocks too, which matters for planes and satellites.</p></section>
+
+<section class="tinted" id="qa" data-nav="Questions"><div class="wrap"><h2>Fair questions</h2><div class="qa">
+ <article><h3>Why doesn't it work the other way around?</h3><p>If both twins coasted forever, it would be a tie: each would say the other's clock is slow, and they'd never meet to settle it. To meet, one has to turn around. The traveler switches from an outbound ship to an inbound one. The stay-at-home twin never switches anything.</p><p><a href="deep-dive.html#now">See what changes at the turnaround</a></p></article>
+ <article><h3>What if the ship goes out slowly and comes back fast?</h3><p>The gap changes, but the traveler still ends up younger. Each leg counts by itself: work out the time that passes on the ship for each one, then add them. Go out at 50% and return at 95% and Earth waits 12.2 years while the ship ages 8.2.</p><p><a href="playground.html#fly">Set the two speeds yourself</a></p></article>
+ <article><h3>Could we really go that fast?</h3><p>People can't, yet. Bringing a 10-ton ship to 80% of light speed takes about 600 billion billion joules, roughly as much energy as the whole world uses in a year. That's one push. A round trip needs four: go, stop, go back, stop. Small particles do it all day long, and labs have used them to test this.</p></article>
+ <article><h3>Does the traveler feel time slow down?</h3><p>No. On board, an hour feels like an hour and coffee cools at the usual rate. The traveler doesn't get extra time to read. They live 6 ordinary years, then step out into a world that has lived 10.</p></article>
+ <article><h3>Is the younger twin a time traveler?</h3><p>In one direction, yes. A fast round trip is a real way to visit the future. There's no return ticket, though. Nothing here lets you go back.</p></article>
+ <article><h3>Is it just the clocks, or does the body age less too?</h3><p>The body too. Anything that takes time takes the ship's time. Unstable particles are a good test because decay is a kind of aging, and fast ones do last longer.</p></article>
+</div></div></section>
+
+<section class="wrap" id="else" data-nav="It's all around you"><h2>It's happening around you</h2>
+ <div class="four">
+ <figure><img src="../img/mountain.jpg" alt="A clock on a snowy peak and a clock in the valley"><h3>Mountain and valley</h3><p>Gravity slows time as well. A clock 1 kilometer up gains about 3 millionths of a second a year on one at sea level.</p></figure>
+ <figure><img src="../img/plane.jpg" alt="A toy airliner with a clock riding on top"><h3>Clocks on airliners</h3><p>In 1971 two scientists flew atomic clocks around the world on ordinary passenger flights. The clocks came home disagreeing with the ones left behind.</p></figure>
+ <figure><img src="../img/sat.jpg" alt="A satellite with a clock above the Earth"><h3>The phone in your pocket</h3><p>GPS satellite clocks would gain about 38 millionths of a second a day if nobody corrected for relativity. Your position on the map would drift by miles a day.</p></figure>
+ <figure><img src="../img/cakes.jpg" alt="The bearded twin holds a cake with ten candles, the younger twin one with six"><h3>The birthday problem</h3><p>After the trip, the twins still share a birth date. They no longer share an age. Buy two cakes.</p></figure></div>
+ <p style="margin-top:1.6rem"><a class="btn" href="real-world.html">See the measurements</a></p></section>
+</main>
+<script src="../js/directory.js"></script><script src="../js/site.js"></script><script src="../js/twins.js"></script>
+<script>{
+const k=TW.trip(4,.8),$=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function graph(x,W,H,t,dark,big){const F=TW.frame(x,W,H,10,big?5.4:5,{dark,center:big?.4:.5}),{X,Y,fs}=F,h=dark?"#ff9a78":TW.HOME,s=dark?"#ffc545":TW.SHIP,p=TW.at(k,t),bg=dark?"#102a6b":"#fff";
+ TW.line(x,[[X(0),Y(0)],[X(0),Y(10)]],h+"40",4);TW.line(x,[[X(0),Y(0)],[X(4),Y(5)],[X(0),Y(10)]],s+"40",4);
+ if(big){TW.line(x,[[X(0),Y(0)],[X(5.2),Y(5.2)]],TW.LIGHT,2,[7,7]);x.save();x.translate(X(3.1),Y(3.1)+fs*1.1);x.rotate(-Math.atan(F.sy/F.sx));TW.text(x,"a flash of light",0,0,"#6a7296",fs*.9,"center");x.restore()}
+ TW.line(x,[[X(0),Y(0)],[X(0),Y(t)]],h,big?6:5);TW.line(x,t<=5?[[X(0),Y(0)],[X(p.x),Y(t)]]:[[X(0),Y(0)],[X(4),Y(5)],[X(p.x),Y(t)]],s,big?6:5);
+ for(let n=1;n<=10;n++)if(n<=t+1e-6)TW.dot(x,X(0),Y(n),big?7:5.5,bg,h);
+ for(let n=1;n<=6;n++){const q=TW.inv(k,n);if(q<=t+1e-6)TW.dot(x,X(TW.at(k,q).x),Y(q),big?7:5.5,bg,s)}
+ TW.dot(x,X(0),Y(t),big?11:9,h,bg);TW.dot(x,X(p.x),Y(t),big?11:9,s,bg);
+ if(big){TW.line(x,[[X(0),Y(t)],[X(5.4),Y(t)]],"#141a3355",1.5,[3,5]);TW.text(x,"Home: "+t.toFixed(1)+" years",X(0)+fs,Y(t)-fs*.95,TW.HOME,fs*1.05,"left",750);TW.text(x,"Ship: "+p.tau.toFixed(1)+" years",X(p.x)+fs*1.1,Y(t)-(p.x<1.9?-fs:fs*.95),"#935c00",fs*1.05,"left",750)}
+ else{TW.text(x,"home",X(0)+fs*.8,Y(7.9),h,fs*1.05,"left",700);TW.text(x,"traveler",X(2.75),Y(7.9),s,fs*1.05,"left",700)}}
+let t1=5.5;const g=stage($("g"),(x,W,H)=>graph(x,W,H,t1,true)),v=$("vid");
+/* the film launches at frame 17 of 216, turns at 89, and lands at 161 */
+function sync(){const f=(v.duration?v.currentTime/v.duration:.42)*216;t1=Math.max(0,Math.min(10,(f-17)/144*10));$("aH").textContent=t1.toFixed(1);$("aS").textContent=TW.at(k,t1).tau.toFixed(1);g()}
+(function loop(){sync();requestAnimationFrame(loop)})();v.defaultPlaybackRate=v.playbackRate=.8;
+const lab=()=>$("play").textContent=v.paused?"Play":"Pause";v.onplay=v.onpause=lab;$("play").onclick=()=>v.paused?v.play():v.pause();if(calm)lab();else v.play().catch(lab);
+const g2=stage($("g2"),(x,W,H)=>graph(x,W,H,+$("gt").value,false,true));$("gt").oninput=()=>{$("gto").textContent=(+$("gt").value).toFixed(1);g2()};$("gt").oninput();
+/* light clocks */
+let T=0,last=0;const lc=stage($("lc"),(x,W,H)=>{const v=+$("lv").value,G=TW.gamma(v),h=Math.min(H*.5,W*.27),top=H*.2,bot=top+h,fs=Math.max(14,H/27),P=2.2,sp=h/(P/2);
+ const mir=(cx,c)=>{x.fillStyle=c;for(const y of[top-14,bot+2]){x.beginPath();x.roundRect(cx-46,y,92,12,6);x.fill()}};
+ const tri=q=>{q%=1;return q<.5?bot-h*q*2:top+h*(q-.5)*2};
+ const cx=W*.13,q=T/P;TW.line(x,[[cx,top],[cx,bot]],"#d9431c30",5);mir(cx,TW.HOME);TW.dot(x,cx,tri(q),11,"#ffb400","#fff");TW.text(x,"Your clock",cx,bot+fs*2,TW.HOME,fs*1.05,"center",700);TW.text(x,Math.floor(q)+" ticks",cx,bot+fs*3.4,TW.INK,fs*1.15,"center",750);
+ const x0=W*.27,span=W*.68,per=P*G,loopT=v>.02?span/(v*sp):1e9,tt=T%loopT,X=x0+(v*sp)*tt+(v<=.02?span*.35:0),q2=T/per;
+ const pts=[];if(v>.02){for(let u=0;u<=tt;u+=per/60)pts.push([x0+v*sp*u,tri((T-tt+u)/per)]);pts.push([X,tri(q2)]);TW.line(x,pts,"#e09400",4)}
+ mir(X,TW.SHIP);TW.dot(x,X,tri(q2),11,"#ffb400","#fff");const lx=Math.max(x0+70,Math.min(W-90,X));TW.text(x,"The ship's clock",lx,bot+fs*2,"#935c00",fs*1.05,"center",700);TW.text(x,Math.floor(q2)+" ticks",lx,bot+fs*3.4,TW.INK,fs*1.15,"center",750);
+ TW.text(x,v<.02?"Standing still, they agree.":`For every 10 ticks of your clock, the ship's clock ticks ${(10/G).toFixed(1)} times.`,W/2,fs*1.1,TW.INK,fs*1.15,"center",700)});
+$("lv").oninput=()=>{$("lvo").textContent=Math.round($("lv").value*100)+"% of light speed";T=0;lc()};$("lv").oninput();T=3.1;
+(function run(n){if(!calm){T+=Math.min(.05,(n-last)/1000);last=n;if(T>400)T=0;lc()}requestAnimationFrame(run)})(0);
+/* speeds */
+const C=299792.458;$("sp").innerHTML=[["Highway driving",.03],["Airliner",.25],["Space Station",7.66],["Parker Solar Probe",192],["10% of light speed",.1*C],["50%",.5*C],["80% (our twin)",.8*C],["99%",.99*C]].map(([n,s])=>{const b=s/C,f=b*b/(1+Math.sqrt(1-b*b));return`<div><b>${n}</b><span><i style="width:${f*78}%"></i>${TW.fmt(f)}</span></div>`}).join("");
+}</script></body></html>
