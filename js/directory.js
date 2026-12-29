@@ -215,13 +215,13 @@ window.DIRECTORY_TEXT = String.raw`
 - The big picture | | twin-paradox/index.html
 . I | Twin paradox | One twin travels fast and comes home younger. It isn't a contradiction, and it has been tested.
 . I | Worldline | Your path through spacetime. Its length is the time you live through.
-- The playground
+- The playground | | twin-paradox/playground.html
 . X | Flash-counting test | Each twin sends a yearly flash. Counting them settles who aged less.
 . E | Constant 1 g space travel | Hold a comfortable push and the crew could cross enormous distances in one lifetime.
-- The confusing parts
+- The confusing parts | | twin-paradox/deep-dive.html
 . I | Clock hypothesis | A good clock's rate depends on its speed, not on how hard it's being accelerated.
 . E | Twin paradox without acceleration | Relay the time between passing ships and the gap is still there.
-- Real twins, and why it matters
+- Real twins, and why it matters | | twin-paradox/real-world.html
 . X | Hafele–Keating experiment | In 1971, atomic clocks flown around the world came back disagreeing with the ones left at home, about as predicted.
 . X | Muon storage ring | Muons racing around a ring at CERN lived about 29 times longer than muons at rest.
 . X | Mountain muons | Particles that should decay on the way down reach sea level because their clocks run slow.

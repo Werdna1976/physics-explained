@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin paradox playground</title>
+<meta name="claude:search" content="Interactive twin paradox experiments: fly a trip with separate outbound and return speeds, count yearly light flashes, drag your own route through spacetime, and plan a 1 g voyage to nearby stars or the Andromeda galaxy.">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/twins.css">
+</head><body data-root="../" data-page="twin-paradox/playground.html"><main>
+<section class="wrap" id="fly" data-nav="Fly the trip" style="padding-top:2rem"><h1>Fly the trip yourself</h1><p class="lead" style="margin:.6rem 0 1.4rem">Pick a star and two speeds, then launch. The return leg doesn't have to match the way out.</p>
+ <div class="lab"><canvas class="cv-xl" id="c1" role="img" aria-label="Spacetime graph of the trip with moving markers for both twins"></canvas>
+ <div class="side"><div class="chips" id="stars"></div>
+  <label class="ctl" for="v1"><span>Speed going out <output id="v1o"></output></span><input id="v1" type="range" min="0.05" max="0.99" step="0.01" value="0.5"></label>
+  <label class="ctl" for="v2"><span>Speed coming back <output id="v2o"></output></span><input id="v2" type="range" min="0.05" max="0.99" step="0.01" value="0.95"></label>
+  <div style="display:flex;gap:.7rem"><button class="btn" id="go">Launch</button><button class="btn alt" id="same">Match the speeds</button></div>
+  <div class="big"><div class="h"><b id="eT"></b>pass on Earth</div><div class="s"><b id="eS"></b>pass on the ship</div></div>
+  <p class="say" id="verdict"></p></div></div></section>
+
+<section class="tinted" id="flashes" data-nav="Count the flashes"><div class="wrap"><h2>Settle it by counting</h2><p class="lead">Don't trust anyone's theory of time. Each twin sends the other one flash of light on every birthday. At the reunion, they compare totals.</p>
+ <div class="lab"><canvas class="cv-xl" id="c2" role="img" aria-label="Light flashes sent between the twins on a spacetime graph"></canvas>
+ <div class="side"><div class="chips" role="group" aria-label="Whose flashes"><button data-w="earth" aria-pressed="true">Flashes from home</button><button data-w="ship" aria-pressed="false">Flashes from the ship</button></div>
+  <label class="ctl" for="ft"><span>Years since launch, on Earth <output id="fto"></output></span><input id="ft" type="range" min="0" max="10" step="0.02" value="7.4"></label>
+  <button class="btn" id="fgo" style="align-self:start">Play</button>
+  <div class="big"><div class="h"><b id="gotE"></b>flashes the ship has received</div><div class="s"><b id="gotS"></b>flashes home has received</div></div>
+  <p class="say" id="fsay"></p>
+  <div class="cheat" style="margin-top:0"><h3>Why this settles it</h3><p>By the end, the traveler has counted 10 of the home twin's birthdays, and home has counted 6 of the traveler's. Counting has no point of view. Both twins agree on both numbers.</p></div></div></div></div></section>
+
+<section class="wrap" id="route" data-nav="Draw a route"><h2>Draw your own route</h2><p class="lead">Drag the dots sideways. You leave today and must be back in 10 years. Can you get home having aged less than 3?</p>
+ <div class="lab"><canvas class="cv-xl" id="c3" style="touch-action:none;cursor:grab" role="img" aria-label="Draggable route through spacetime" tabindex="0"></canvas>
+ <div class="side"><div class="big"><div class="h"><b>10 years</b>pass at home</div><div class="s"><b id="rA"></b>pass for you</div></div>
+  <div class="chips" id="pre"></div><p class="say" id="rsay"></p>
+  <p>The dots stop where you'd have to beat light. Steeper lines are slower. The closer a line leans toward 45 degrees, the less time you live through on it.</p>
+  <p>Now try to do the opposite: find a route where you age <em>more</em> than 10 years. Take your time. It's a trick question.</p></div></div></section>
+
+<section class="dark" id="rocket" data-nav="A comfortable rocket"><div class="wrap"><h2>A trip you could survive</h2><p class="lead">Sudden turnarounds would turn the crew into paste. This ship speeds up at a steady 1 g, so the floor feels like home, then flips halfway and slows down at the same rate.</p>
+ <div class="lab" style="margin-top:1.4rem"><canvas class="cv-l" id="c4" role="img" aria-label="Time on Earth and on the ship during the voyage, on a scale that multiplies by ten"></canvas>
+ <div class="side"><div class="chips" id="dest"></div>
+  <label class="ctl" for="ds"><span>Distance <output id="dso" style="color:#ffc545"></output></span><input id="ds" type="range" min="0" max="7" step="0.01" value="0.63"></label>
+  <div class="big"><div class="h"><b id="rE"></b>pass on Earth</div><div class="s"><b id="rS"></b>pass on the ship</div></div>
+  <p class="say" id="r4" style="color:var(--ink)"></p>
+  <p style="font-size:.95rem;color:#d5def8">One way, arriving at rest. No engine we know could carry the fuel. The travel times are right even if the ship is a fantasy.</p></div></div></div></section>
+</main>
+<script src="../js/directory.js"></script><script src="../js/site.js"></script><script src="../js/twins.js"></script>
+<script>{
+const $=i=>document.getElementById(i),yr=n=>TW.fmt(n),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const INKS="#935c00";
+/* 1. fly */
+let L=4.24,run=1,anim=0;const stars=[["Nearest star",4.24],["Sirius",8.6],["Vega",25],["TRAPPIST-1",40.7]];
+$("stars").innerHTML=stars.map(([n,d])=>`<button data-d="${d}" aria-pressed="${d===L}">${n}, ${d} light-years</button>`).join("");
+const trip=()=>TW.trip(L,+$("v1").value,+$("v2").value);
+const d1=stage($("c1"),(x,W,H)=>{const k=trip(),t=run*k.T,p=TW.at(k,t),F=TW.frame(x,W,H,k.T*1.02,k.L*1.18,{free:true}),{X,Y,fs}=F;
+ TW.line(x,[[X(0),Y(0)],[X(0),Y(k.T)]],TW.HOME+"38",5);TW.line(x,[[X(0),Y(0)],[X(k.L),Y(k.t1)],[X(0),Y(k.T)]],TW.SHIP+"48",5);
+ TW.line(x,[[X(k.L),Y(0)],[X(k.L),Y(k.T)]],"#9aa3c4",1.5,[4,6]);
+ TW.line(x,[[X(0),Y(0)],[X(0),Y(t)]],TW.HOME,6);TW.line(x,t<=k.t1?[[X(0),Y(0)],[X(p.x),Y(t)]]:[[X(0),Y(0)],[X(k.L),Y(k.t1)],[X(p.x),Y(t)]],TW.SHIP,6);
+ const e=k.T>60?10:k.T>25?5:1,r=Math.max(4,7-k.T/40);for(let n=e;n<=t+1e-9;n+=e)TW.dot(x,X(0),Y(n),r,"#fff",TW.HOME);for(let n=e;n<=p.tau+1e-9;n+=e){const q=TW.inv(k,n);TW.dot(x,X(TW.at(k,q).x),Y(q),r,"#fff",TW.SHIP)}
+ TW.dot(x,X(0),Y(t),12,TW.HOME,"#fff");TW.dot(x,X(p.x),Y(t),12,TW.SHIP,"#fff");
+ TW.text(x,"Way out: "+yr(k.a1)+" on the ship",X(k.L*.5)+fs*2.6,Y(k.t1*.5)+fs*1.2,INKS,fs,"left",700);TW.text(x,"Way back: "+yr(k.a2)+" on the ship",X(k.L*.5)+fs*2.2,Y(k.t1+k.t2*.5)-fs*.9,INKS,fs,"left",700);
+ if(e>1)TW.text(x,"One dot every "+e+" years",X(k.L*1.18),Y(0)-fs,F.tc,fs*.9,"right")});
+function fly(){const k=trip(),G=k.T-k.age,s=(1-k.age/k.T)*100;$("v1o").textContent=Math.round(k.v*100)+"%";$("v2o").textContent=Math.round(k.w*100)+"%";$("eT").textContent=yr(k.T);$("eS").textContent=yr(k.age);
+ $("verdict").textContent=s<1?`The traveler gains just ${yr(G)}. A nice trip, but nobody will notice at the reunion.`:s<10?`The traveler comes home ${yr(G)} younger. Enough to need a new phone.`:s<35?`The traveler comes home ${yr(G)} younger. Twins no more, by the look of it.`:s<65?`The traveler comes home ${yr(G)} younger. Someone else will have to feed the cat.`:`The traveler comes home ${yr(G)} younger. Bring a photo so people know who you are.`;d1()}
+["v1","v2"].forEach(i=>$(i).oninput=()=>{run=1;cancelAnimationFrame(anim);fly()});$("same").onclick=()=>{$("v2").value=$("v1").value;run=1;fly()};
+$("stars").onclick=e=>{const b=e.target.closest("button");if(!b)return;L=+b.dataset.d;[...$("stars").children].forEach(c=>c.setAttribute("aria-pressed",c===b));run=1;fly()};
+function play(set,ms,done){let s;const f=n=>{s??=n;const q=Math.min(1,(n-s)/ms);set(q);q<1?anim=requestAnimationFrame(f):done&&done()};cancelAnimationFrame(anim);if(calm){set(1);done&&done()}else anim=requestAnimationFrame(f)}
+$("go").onclick=()=>play(q=>{run=q;const k=trip(),p=TW.at(k,q*k.T);$("eT").textContent=yr(q*k.T);$("eS").textContent=yr(p.tau);d1()},5500,fly);fly();
+/* 2. flashes */
+const K=TW.trip(4,.8),Fl=TW.flashes(K);let who="earth";
+const d2=stage($("c2"),(x,W,H)=>{const t=+$("ft").value,p=TW.at(K,t),F=TW.frame(x,W,H,10.2,4.6,{free:true}),{X,Y}=F;
+ TW.line(x,[[X(0),Y(0)],[X(0),Y(10)]],TW.HOME+"40",4);TW.line(x,[[X(0),Y(0)],[X(4),Y(5)],[X(0),Y(10)]],TW.SHIP+"48",4);
+ const list=who==="earth"?Fl.earth.map(e=>({a:[0,e.sent],b:[e.x,e.t]})):Fl.ship.map(e=>({a:[e.x0,e.t0],b:[0,e.t]})),c=who==="earth"?TW.HOME:TW.SHIP;
+ for(const {a,b} of list){if(t<a[1])continue;const q=b[1]-a[1]<1e-6?1:Math.min(1,(t-a[1])/(b[1]-a[1])),m=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];TW.line(x,[[X(a[0]),Y(a[1])],[X(m[0]),Y(m[1])]],c+(q<1?"":"90"),q<1?3.5:2.2,q<1?[]:[5,5]);TW.dot(x,X(a[0]),Y(a[1]),6,"#fff",c);q<1?TW.dot(x,X(m[0]),Y(m[1]),9,"#ffd84a",c):TW.dot(x,X(b[0]),Y(b[1]),7,c)}
+ TW.line(x,[[X(0),Y(t)],[X(4.6),Y(t)]],"#141a3340",1.5,[3,5]);TW.dot(x,X(0),Y(t),12,TW.HOME,"#fff");TW.dot(x,X(p.x),Y(t),12,TW.SHIP,"#fff")});
+function fl(){const t=+$("ft").value;$("fto").textContent=t.toFixed(1);$("gotE").textContent=Fl.earth.filter(e=>e.t<=t+1e-6).length;$("gotS").textContent=Fl.ship.filter(e=>e.t<=t+1e-6).length;
+ $("fsay").textContent=who==="earth"?(t<5?"On the way out, the ship runs from the flashes, so they rarely catch up: about one every 3 years of ship time.":"After the turnaround, the ship flies into the flashes. They pour in at about 3 a year."):(t<9?"Home gets one flash every 3 years. That goes on for 9 years, because news of the turnaround has to travel back too.":"Only in the last year do the flashes come quickly. That's too late to catch up.");d2()}
+$("ft").oninput=()=>{cancelAnimationFrame(anim);fl()};document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{who=b.dataset.w;document.querySelectorAll("[data-w]").forEach(c=>c.setAttribute("aria-pressed",c===b));fl()});
+$("fgo").onclick=()=>play(q=>{$("ft").value=q*10;fl()},8000);fl();
+/* 3. draw a route */
+const N=9,dt=10/(N+1);let P=[.7,1.4,1.9,1.5,.75,0,-.8,-1.2,-.65],drag=-1,FR;const M=.985*dt;
+const all=()=>[[0,0],...P.map((q,i)=>[(i+1)*dt,q]),[10,0]];
+function fit(j){P[j]=Math.max(-M*Math.min(j+1,N-j),Math.min(M*Math.min(j+1,N-j),P[j]));for(let i=j+1;i<N;i++)P[i]=Math.max(P[i-1]-M,Math.min(P[i-1]+M,P[i]));for(let i=j-1;i>=0;i--)P[i]=Math.max(P[i+1]-M,Math.min(P[i+1]+M,P[i]))}
+const d3=stage($("c3"),(x,W,H)=>{const fs=Math.max(13,Math.min(18,H/34)),b=fs*3,s=(H-b-fs*1.5)/10,cx=W/2,X=q=>cx+q*s,Y=q=>H-b-q*s;FR={X,Y,s,cx};
+ x.fillStyle="#eef1fa";x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(5),Y(5));x.lineTo(X(0),Y(10));x.lineTo(X(-5),Y(5));x.fill();
+ for(let q=0;q<=10;q+=2){TW.line(x,[[X(-5.4),Y(q)],[X(5.4),Y(q)]],"#dfe3ef",1);TW.text(x,q+"",X(-5.6),Y(q),"#525a78",fs*.9,"right")}for(let q=-4;q<=4;q+=2)TW.text(x,Math.abs(q)+"",X(q),Y(0)+fs,"#525a78",fs*.9,"center");
+ TW.text(x,"Distance from home (light-years)",cx,Y(0)+fs*2.3,"#525a78",fs*.95,"center");TW.line(x,[[X(0),Y(0)],[X(0),Y(10)]],TW.HOME,5);TW.text(x,"home",X(0)-fs*.7,Y(5),TW.HOME,fs,"right",700);
+ const R=all();for(let i=1;i<R.length;i++){const v=Math.abs(R[i][1]-R[i-1][1])/dt;TW.line(x,[[X(R[i-1][1]),Y(R[i-1][0])],[X(R[i][1]),Y(R[i][0])]],`hsl(${40-v*8} 100% ${46-v*6}%)`,6);const a=dt*Math.sqrt(1-v*v);TW.text(x,a.toFixed(2)+" yr",X((R[i][1]+R[i-1][1])/2)+fs*1.1,Y((R[i][0]+R[i-1][0])/2)+fs*.2,INKS,fs*.88,"left",650)}
+ P.forEach((q,i)=>TW.dot(x,X(q),Y((i+1)*dt),i===drag?15:11,"#fff",TW.SHIP));TW.text(x,"The diamond's edge",X(2.6),Y(1.5),"#525a78",fs*.92,"left",500);TW.text(x,"is light speed",X(2.6),Y(1.5)+fs*1.25,"#525a78",fs*.92,"left",500)});
+function rt(){const a=TW.routeAge(all());$("rA").textContent=a.toFixed(1)+" years";$("rsay").textContent=a>9.995?"You stayed home. This is the longest 10 years anyone can have.":a<3?"Under 3 years. You win, and your engineers would like a word.":a<6?"Good. Longer, faster legs save the most time.":"Every wiggle saves a little time. Try fewer, bigger swings.";d3()}
+const pres={"Stay home":P.map(()=>0),"Out and back":[1,2,3,4,5,4,3,2,1].map(q=>q*M),"Zigzag":P.map((_,i)=>i%2?0:M),"Gentle loop":P.map((_,i)=>2.4*Math.sin((i+1)/10*Math.PI))};
+$("pre").innerHTML=Object.keys(pres).map(k=>`<button>${k}</button>`).join("");$("pre").onclick=e=>{const p=pres[e.target.textContent];if(p){P=[...p];rt()}};
+const at=e=>{const r=$("c3").getBoundingClientRect();return[(e.clientX-r.left-FR.cx)/FR.s,e.clientY-r.top]};
+$("c3").onpointerdown=e=>{const[q,y]=at(e);let b=1e9;P.forEach((v,i)=>{const d=Math.hypot(FR.X(v)-FR.X(q),FR.Y((i+1)*dt)-y);if(d<b){b=d;drag=i}});if(b>70){drag=-1;return}$("c3").setPointerCapture(e.pointerId);P[drag]=q;fit(drag);rt()};
+$("c3").onpointermove=e=>{if(drag<0)return;P[drag]=at(e)[0];fit(drag);rt()};$("c3").onpointerup=$("c3").onpointercancel=()=>{drag=-1;d3()};
+let kb=4;$("c3").onkeydown=e=>{const s={ArrowLeft:-.1,ArrowRight:.1}[e.key],m={ArrowUp:1,ArrowDown:-1}[e.key];if(!s&&!m)return;e.preventDefault();if(m)kb=Math.max(0,Math.min(N-1,kb+m));else{P[kb]+=s;fit(kb)}drag=kb;rt();drag=-1};rt();
+/* 4. rocket */
+const dests=[["Nearest star",4.24],["TRAPPIST-1",40.7],["The Pleiades",440],["Center of the galaxy",26700],["Andromeda galaxy",2.5e6]];
+$("dest").innerHTML=dests.map(([n,d])=>`<button data-d="${d}">${n}</button>`).join("");
+const d4=stage($("c4"),(x,W,H)=>{const D=10**+$("ds").value,r=TW.rocket(D),fs=Math.max(14,H/26),l=fs*7,rr=fs*2,top=fs*2,bw=W-l-rr,lg=y=>Math.max(0,Math.log10(Math.max(1,y))/7*bw);
+ for(let q=0;q<=7;q++){const X=l+q/7*bw;TW.line(x,[[X,top],[X,H-fs*5]],"#ffffff26",1);TW.text(x,q===0?"1 year":q<3?10**q+"":q<6?(10**(q-3))+",000":10**(q-6)+" million",X,H-fs*4,"#c9d4f8",fs*.9,"center")}
+ TW.text(x,"Each gridline is 10 times longer than the one before",l+bw/2,H-fs*2.2,"#c9d4f8",fs*.95,"center",500);
+ const h=(H-fs*7-top)/2;[["Earth",r.earth,"#ff7a52"],["Ship",r.ship,"#ffc545"]].forEach(([n,y,c],i)=>{const Y=top+i*h+h*.18;x.fillStyle=c;x.beginPath();x.roundRect(l,Y,Math.max(6,lg(y)),h*.64,10);x.fill();TW.text(x,n,l-fs,Y+h*.32,"#fff",fs*1.25,"right",700);const w=lg(y),inside=w>bw*.45;TW.text(x,yr(y),inside?l+w-fs:l+w+fs,Y+h*.32,inside?"#141a33":"#fff",fs*1.5,inside?"right":"left",800)})});
+function rk(){const D=10**+$("ds").value,r=TW.rocket(D),b=1-r.vmax;$("dso").textContent=(D>=1e6?(D/1e6).toFixed(1)+" million":D>=100?Math.round(D).toLocaleString("en-US"):D.toFixed(1))+" light-years";$("rE").textContent=yr(r.earth);$("rS").textContent=yr(r.ship);
+ $("r4").textContent=(b>1e-4?`Top speed: ${(r.vmax*100).toFixed(b>.01?1:2)}% of light speed. `:`Top speed: a hair under light speed. `)+(D<10?"A long posting, and everyone at home still remembers you.":D<100?"The crew are home-movie age when they land. Their parents aren't around to call.":D<2000?"The crew arrive in middle age. Their home country may not exist.":D<2e5?"The crew could be alive on arrival. Earth would be tens of thousands of years older.":"One working lifetime on board, and millions of years at home. Don't leave the oven on.");
+ [...$("dest").children].forEach(c=>c.setAttribute("aria-pressed",Math.abs(Math.log10(c.dataset.d)-$("ds").value)<.006));d4()}
+$("dest").onclick=e=>{const b=e.target.closest("button");if(b){$("ds").value=Math.log10(b.dataset.d);rk()}};$("ds").oninput=rk;rk();
+}</script></body></html>

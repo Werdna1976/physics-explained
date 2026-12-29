@@ -23,7 +23,7 @@ window.TW = {
   /* age along a route given as points [t, x] */
   routeAge(p) { let s = 0; for (let i = 1; i < p.length; i++) s += Math.sqrt(Math.max(0, (p[i][0] - p[i - 1][0]) ** 2 - (p[i][1] - p[i - 1][1]) ** 2)); return s; },
   fmt(y) { // a length of time in friendly units
-    const s = y * 31557600, f = (n, u) => { const r = n >= 100 ? Math.round(n).toLocaleString("en-US") : n >= 10 ? n.toFixed(0) : n.toFixed(1); return r + " " + u + (r === "1.0" || r === "1" ? "" : "s"); };
+    const s = y * 31557600, f = (n, u) => { const r = n >= 100 ? Math.round(n).toLocaleString("en-US") : n >= 10 && u !== "year" ? n.toFixed(0) : n.toFixed(1); return r + " " + u + (r === "1.0" || r === "1" ? "" : "s"); };
     return y >= 1e6 ? (y / 1e6).toFixed(1) + " million years" : y >= 1 ? f(y, "year") : s >= 86400 * 60 ? f(s / 2629800, "month") : s >= 86400 ? f(s / 86400, "day") : s >= 3600 ? f(s / 3600, "hour") : s >= 60 ? f(s / 60, "minute") : s >= 1 ? f(s, "second") : s >= 1e-3 ? f(s * 1e3, "millisecond") : s >= 1e-6 ? f(s * 1e6, "microsecond") : f(s * 1e9, "nanosecond");
   },
   HOME: "#d9431c", SHIP: "#d98a00", LIGHT: "#8b93b8", INK: "#141a33",

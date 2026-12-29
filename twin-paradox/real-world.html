@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real twins, and why it matters</title>
+<meta name="claude:search" content="Evidence for the twin paradox: atomic clocks on airliners, muons from the sky and in a storage ring, and an adjustable satellite clock. Ends with what is settled, what is still open, and takeaways for curious people and for scientists.">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/twins.css">
+<style>.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.5rem,3.5vw,4rem);align-items:center}.ev.r{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.ev img{border-radius:1rem;width:100%}
+.open{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.4rem}.open>div{border-radius:1rem;padding:1.6rem 1.8rem}.open ul{margin:0;padding-left:1.1rem}.open li{margin-bottom:.7rem}
+@media(max-width:900px){.ev,.ev.r,.open{grid-template-columns:minmax(0,1fr)}}</style>
+</head><body data-root="../" data-page="twin-paradox/real-world.html"><main>
+<section class="wrap" id="planes" data-nav="Clocks on airliners" style="padding-top:2rem"><h1>This has been measured</h1><p class="lead" style="margin:.6rem 0 1.6rem">Nobody has sent a person at 80% of light speed. We've sent plenty of other things, and very good clocks at ordinary speeds.</p>
+ <div class="ev"><img src="../img/plane.jpg" alt="A toy airliner with a clock riding on its roof">
+ <div><h2>Two scientists buy tickets for their clocks</h2><p>In October 1971, Joseph Hafele and Richard Keating flew atomic clocks around the world on regular airline flights, once eastward and once westward. Then they compared them with clocks that had stayed home in Washington.</p>
+ <p>Height makes a clock gain time and speed makes it lose time. Direction matters because the Earth is turning: flying east adds to that motion and flying west subtracts from it.</p>
+ <canvas class="cv-m" id="hk" role="img" aria-label="Eastward: predicted loss of 40 plus or minus 23 nanoseconds, measured loss of 59 plus or minus 10. Westward: predicted gain of 275 plus or minus 21, measured gain of 273 plus or minus 7."></canvas>
+ <p class="src">Billionths of a second gained or lost against the clocks at home. The thin bars show the uncertainty.</p></div></div></section>
+
+<section class="tinted" id="muons" data-nav="Particles that live longer"><div class="wrap"><h2>Particles that outlive themselves</h2><p class="lead">A muon is a heavy cousin of the electron that falls apart after about 2 millionths of a second. That makes it a tiny clock with an alarm.</p>
+ <div class="two" style="align-items:start;margin-top:1.4rem"><div class="panel"><h3>Falling from the sky</h3><p>Muons form high in the air and race down at over 99% of light speed. In the 1960s, David Frisch and James Smith counted them on a mountain in New Hampshire, then again near sea level.</p>
+ <div class="bars"><div>On the mountain<span><i style="width:70%"></i>563 an hour</span></div><div>Expected at sea level if time didn't stretch<span><i class="n" style="width:3.4%"></i>about 27</span></div><div>Found at sea level<span><i class="o" style="width:51.2%"></i>about 412</span></div></div>
+ <p style="margin:0">Most should have died on the way down. They hadn't had time to.</p></div>
+ <div class="panel"><h3>Going around in circles</h3><p>In 1977, a team at CERN kept muons circling a ring 14 meters across at 99.94% of light speed. Each one was a traveling twin that came home again and again.</p>
+ <div class="bars"><div>Lifetime at rest<span><i class="n" style="width:2.4%"></i>1 times</span></div><div>Lifetime in the ring<span><i class="o" style="width:70%"></i>about 29 times</span></div></div>
+ <p style="margin:0">Turning that tightly meant an acceleration about a billion billion times Earth's gravity. It made no extra difference. Only the speed counted, just as the theory says.</p></div></div></div></section>
+
+<section class="dark" id="orbit" data-nav="Set a satellite clock"><div class="wrap"><h2>Set the clock on a satellite</h2><p class="lead">In orbit, two effects pull against each other. Speed makes the clock lose time. Weaker gravity makes it gain. Move the satellite and find where they cancel.</p>
+ <div class="lab" style="margin-top:1.2rem"><canvas class="cv-l" id="sat" role="img" aria-label="Earth with a satellite in orbit at the chosen height"></canvas>
+ <div class="side"><div class="chips" id="sp"><button data-h="400">Space Station</button><button data-h="20200">GPS</button><button data-h="35786">TV satellites</button></div>
+ <label class="ctl" for="ah"><span>Height above the ground <output id="aho" style="color:#ffc545"></output></span><input id="ah" type="range" min="200" max="40000" step="10" value="20200"></label>
+ <div class="panel"><div class="bars" style="margin:0" id="sb"></div></div>
+ <p class="say" id="ss" style="color:var(--ink)"></p><p style="font-size:.95rem;color:#d5def8">Compared with a clock on the ground, for a circular orbit. The ground's own slow spin is left out.</p></div></div></div></section>
+
+<section class="wrap" id="settled" data-nav="Is it understood?"><h2>Is this fully understood?</h2><p class="lead">The twin paradox itself, yes. There's no serious dispute about who ends up younger or by how much. It does sit next door to some real mysteries.</p>
+ <div class="open"><div style="background:var(--tint2)"><h3>Settled</h3><ul><li>The traveler comes home younger, by the amount the formula gives.</li><li>It's a real difference in aging, not an illusion caused by slow light.</li><li>It happens at every speed. In 2010, clocks at the US standards lab NIST showed it at less than 10 meters per second.</li><li>Height matters too. The same lab saw it by raising a clock 33 centimeters, about a foot. In 2022, a team at JILA saw it across a single millimeter.</li></ul></div>
+ <div style="background:#ffefc6"><h3>Still open</h3><ul><li><strong>Can one clock be both twins?</strong> Quantum theory says an atom could travel two routes at once and age differently on each. Physicists have worked out proposals for testing this kind of "quantum twin paradox".</li><li><strong>Is spacetime smooth all the way down?</strong> The formula assumes so. At the tiniest scales, quantum effects may spoil it, and no experiment gets close enough to look.</li><li><strong>What is time, anyway?</strong> Relativity says how much of it a clock collects. It doesn't say why it only goes forward, or why there seems to be a "now" at all.</li></ul></div></div></section>
+
+<section class="tinted" id="takeaways" data-nav="What to take away"><div class="wrap"><h2>What to take away</h2><p class="lead">The twins get different cakes, and different readers get different things out of the story.</p>
+ <div class="three tk" style="margin-top:1.4rem"><div class="rnd" style="min-height:18rem"><img src="../img/cakes.jpg" alt="The older twin holds a cake with ten candles and the younger twin a cake with six"></div><div class="panel"><h3 style="margin-top:0">Good at a dinner party</h3><ul>
+ <li><strong>Sitting still is the fastest way to get old.</strong> Of all the ways to spend the time between two meetings, staying put ages you most.</li><li><strong>Time travel to the future is allowed.</strong> It's an engineering problem. A very, very large one.</li><li><strong>There's no such thing as "right now" everywhere.</strong> Two people walking past each other disagree about what's happening today in a distant galaxy.</li><li><strong>Your head is older than your feet.</strong> If you stood for an entire lifetime, the gap would be less than a millionth of a second. Sit down if it worries you.</li></ul></div>
+ <div class="panel"><h3 style="margin-top:0">What physicists care about</h3><ul>
+ <li><strong>Elapsed time is a length.</strong> Clocks measure the geometry of spacetime directly. Einstein's theory of gravity grew from taking that seriously.</li><li><strong>Falling is the straight line.</strong> A freely falling object takes the route with the most time on its own clock, compared with nearby routes. That single rule replaces the force of gravity.</li><li><strong>Clocks have become instruments.</strong> When a millimeter of height shows up, a clock can map gravity, and might one day track water underground or magma under a volcano.</li><li><strong>It's a sharp test.</strong> If a clock ever disagreed with the formula, it would be the first crack in relativity. Labs keep looking, and so far it holds.</li></ul></div></div></div></section>
+
+<section class="wrap" id="sources" data-nav="Sources"><h2>Sources</h2><ul class="src" style="columns:2;column-gap:4rem;padding-left:1.1rem">
+ <li><a href="https://en.wikipedia.org/wiki/Hafele-Keating_experiment">Hafele–Keating experiment</a>: predicted and measured times</li>
+ <li><a href="https://en.wikipedia.org/wiki/Experimental_testing_of_time_dilation">Experimental testing of time dilation</a>: mountain muon counts and the CERN ring</li>
+ <li><a href="https://arxiv.org/pdf/gr-qc/0703090">Two examples of circular motion</a>: the ring's size, speed factor of 29.3, and acceleration</li>
+ <li><a href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps">Richard Pogge, Ohio State</a>: GPS clock corrections of 45, 7, and 38 microseconds</li>
+ <li><a href="https://physicstoday.aip.org/news/relativistic-effects-seen-at-everyday-distances-and-speeds">Physics Today</a>: the 2010 NIST clocks</li>
+ <li><a href="https://www.colorado.edu/jila/2022/02/16/jila-atomic-clocks-measure-einsteins-general-relativity-millimeter-scale">JILA</a>: the 2022 millimeter measurement</li>
+ <li><a href="https://arxiv.org/abs/1905.09102v1">Interference of clocks: a quantum twin paradox</a>: a 2019 proposal</li></ul><p class="src">Last checked December 29, 2026.</p></section>
+</main>
+<script src="../js/directory.js"></script><script src="../js/site.js"></script><script src="../js/twins.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+stage($("hk"),(x,W,H)=>{const fs=Math.max(13,Math.min(17,H/18)),l=fs*8.5,r=fs*6,a=-100,b=320,X=q=>l+(q-a)/(b-a)*(W-l-r),top=fs*.5,h=(H-fs*3-top)/4;
+ for(let q=-100;q<=300;q+=100){TW.line(x,[[X(q),top],[X(q),H-fs*2.4]],q?"#e3e7f3":"#8b93b8",q?1:2);TW.text(x,(q>0?"+":q<0?"−":"")+Math.abs(q),X(q),H-fs*1.3,"#525a78",fs*.95,"center",500)}
+ [["East, predicted",-40,23,"#aab1cc"],["East, measured",-59,10,"#2050c0"],["West, predicted",275,21,"#aab1cc"],["West, measured",273,7,"#2050c0"]].forEach(([n,v,e,c],i)=>{const y=top+i*h+h*.14+(i>1?h*.08:0),k=h*.62;x.fillStyle=c;x.fillRect(Math.min(X(0),X(v)),y,Math.abs(X(v)-X(0)),k);TW.line(x,[[X(v-e),y+k/2],[X(v+e),y+k/2]],"#141a33",2.5);for(const s of[-1,1])TW.line(x,[[X(v+s*e),y+k*.28],[X(v+s*e),y+k*.72]],"#141a33",2.5);TW.text(x,n,l-fs*.7,y+k/2,TW.INK,fs,"right",650);TW.text(x,(v<0?"−":"+")+Math.abs(v)+" ± "+e,v<0?X(0)+fs*.6:X(v+e)+fs*.6,y+k/2,TW.INK,fs,"left",700)})});
+const GM=3.986004e14,C=299792458,R=6371000,D=86400e6,eff=h=>{const r=R+h*1e3;return{g:GM/C**2*(1/R-1/r)*D,s:-GM/(2*r*C*C)*D,v:Math.sqrt(GM/r),T:2*Math.PI*Math.sqrt(r**3/GM)}};window.eff=eff;
+let ph=-.9,last=0;const img=new Image();const d=stage($("sat"),(x,W,H)=>{const h=+$("ah").value,s=Math.min(W*.92/2,H*.92/2)/(R/1e3+40000),k=Math.min(W/2,H/2)*.96,cx=W/2,cy=H/2,rad=q=>k*(.36+.64*Math.sqrt(q/40000)),e=k*.36,r=rad(h);
+ const g=x.createRadialGradient(cx-e*.35,cy-e*.4,e*.1,cx,cy,e);g.addColorStop(0,"#6ec6f2");g.addColorStop(1,"#1c6fb8");x.fillStyle=g;x.beginPath();x.arc(cx,cy,e,0,7);x.fill();x.save();x.clip();x.fillStyle="#7cc05a";for(const[a,b,w,q]of[[-.35,-.3,.42,.3],[-.1,.35,.28,.42],[.55,-.1,.3,.45],[.35,.65,.25,.15],[-.8,.3,.2,.3]]){x.beginPath();x.ellipse(cx+a*e,cy+b*e,w*e,q*e,a*2,0,7);x.fill()}x.restore();
+ const n=rad(R/2e3);x.beginPath();x.arc(cx,cy,n,0,7);x.strokeStyle="#ffffff44";x.lineWidth=2;x.setLineDash([3,7]);x.stroke();x.beginPath();x.arc(cx,cy,r,0,7);x.strokeStyle="#ffc545";x.lineWidth=2.5;x.setLineDash([]);x.stroke();
+ const a=ph,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r;x.save();x.translate(sx,sy);x.rotate(a+Math.PI/2);x.fillStyle="#5b8df0";for(const q of[-1,1]){x.fillRect(q>0?14:-46,-9,32,18);x.strokeStyle="#0b1f55";x.lineWidth=1.5;x.beginPath();x.moveTo(q*30,-9);x.lineTo(q*30,9);x.stroke()}x.fillStyle="#ffc545";x.beginPath();x.roundRect(-13,-14,26,28,5);x.fill();x.restore();
+ TW.text(x,"Heights aren't to scale",W-8,H-14,"#c9d4f8",14,"right",500)});
+const f=n=>(n<0?"−":"+")+Math.abs(n).toFixed(1);
+function up(){const h=+$("ah").value,e=eff(h),n=e.g+e.s,bar=(l,v,c)=>`<div>${l}<span><i class="${c}" style="width:${Math.abs(v)/52*55}%"></i>${f(v)} µs a day</span></div>`;$("aho").textContent=h.toLocaleString("en-US")+" km";
+ $("sb").innerHTML=bar("From gravity",e.g,"")+bar("From speed",e.s,"o")+bar("<strong>Total</strong>",n,"n");
+ $("ss").textContent=Math.abs(n)<.25?"You found it. At about 3,200 km up, the two effects cancel and the satellite's clock keeps step with yours.":n<0?`Down here, speed wins. This clock falls behind by ${Math.abs(n).toFixed(1)} millionths of a second a day${h<450?", so Space Station crews come home very slightly younger":""}.`:`Up here, gravity wins. This clock gains ${n.toFixed(1)} millionths of a second a day${h>19500&&h<21000?". Ignore that and GPS positions would drift by about 10 km a day":""}.`;
+ [...$("sp").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===h));d()}
+$("ah").oninput=up;$("sp").onclick=e=>{const b=e.target.closest("button");if(b){$("ah").step=1;$("ah").value=b.dataset.h;up()}};up();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function run(n){ph+=Math.min(.05,(n-last)/1000)*2200/eff(+$("ah").value).T*1.2;last=n;d();requestAnimationFrame(run)})(0);
+}</script></body></html>
