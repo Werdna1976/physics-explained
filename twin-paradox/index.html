@@ -80,7 +80,7 @@ let T=0,last=0;const lc=stage($("lc"),(x,W,H)=>{const v=+$("lv").value,G=TW.gamm
  const x0=W*.27,span=W*.68,per=P*G,loopT=v>.02?span/(v*sp):1e9,tt=T%loopT,X=x0+(v*sp)*tt+(v<=.02?span*.35:0),q2=T/per;
  const pts=[];if(v>.02){for(let u=0;u<=tt;u+=per/60)pts.push([x0+v*sp*u,tri((T-tt+u)/per)]);pts.push([X,tri(q2)]);TW.line(x,pts,"#e09400",4)}
  mir(X,TW.SHIP);TW.dot(x,X,tri(q2),11,"#ffb400","#fff");const lx=Math.max(x0+70,Math.min(W-90,X));TW.text(x,"The ship's clock",lx,bot+fs*2,"#935c00",fs*1.05,"center",700);TW.text(x,Math.floor(q2)+" ticks",lx,bot+fs*3.4,TW.INK,fs*1.15,"center",750);
- TW.text(x,v<.02?"Standing still, they agree.":`For every 10 ticks of your clock, the ship's clock ticks ${(10/G).toFixed(1)} times.`,W/2,fs*1.1,TW.INK,fs*1.15,"center",700)});
+ TW.text(x,v<.02?"Standing still, they agree.":`For every 10 ticks of your clock, the ship's clock ticks ${(10/G).toFixed(1)} times.`,W/2,fs*1.1,TW.INK,Math.min(fs*1.15,W/33),"center",700)});
 $("lv").oninput=()=>{$("lvo").textContent=Math.round($("lv").value*100)+"% of light speed";T=0;lc()};$("lv").oninput();T=3.1;
 (function run(n){if(!calm){T+=Math.min(.05,(n-last)/1000);last=n;if(T>400)T=0;lc()}requestAnimationFrame(run)})(0);
 /* speeds */

@@ -68,3 +68,4 @@ input[type=range]::-moz-range-track{height:.5rem;border-radius:9px;background:va
 @media(min-width:1501px){#menu{display:none}}
 @media(max-width:900px){.two,.next{grid-template-columns:minmax(0,1fr)}.next a+a{text-align:left}.top{gap:.7rem;padding:0 1rem}.chap nav{margin-left:-.6rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:700px){.top{height:auto}.top{flex-wrap:wrap;padding:.6rem 1rem}.top .find{order:3;flex-basis:100%}.top .seg{margin-left:auto}.rail.open{top:7.5rem}}

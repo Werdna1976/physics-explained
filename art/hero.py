@@ -116,7 +116,7 @@ if a[0]=='still':
     for f in a[1:]: s.frame_set(int(f)); render(f'/home/user/render/hero_{f}.png',960,540,24)
 else:
     import os
-    s.cycles.samples=int(a[1]); s.render.resolution_x,s.render.resolution_y=1280,720; s.cycles.adaptive_threshold=.05
+    s.cycles.samples=int(a[1]); s.render.resolution_x,s.render.resolution_y=1440,810; s.cycles.adaptive_threshold=.05
     os.makedirs('/home/user/render/hero',exist_ok=True)
     s.render.use_overwrite=False; s.render.use_placeholder=True
     s.frame_start,s.frame_end=1,N; s.render.image_settings.file_format='PNG'; s.render.filepath='/home/user/render/hero/f'
