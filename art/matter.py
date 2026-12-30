@@ -148,5 +148,31 @@ def coins():
         for k in range(h): x=(i-3)*.86; cyl(.38,.15,(x+R.uniform(-.03,.03),R.uniform(-.03,.03),.09+k*.165),go,None,(0,0,0),.02); 
         cyl(.27,.01,((i-3)*.86,0,.09+(h-1)*.165+.08),g2,None,(0,0,0),0)
     for (x,z,rx,ry) in((-1.5,2.45,1.1,.3),(1.35,2.7,.7,-.5),(2.35,1.9,1.3,.5),(-2.4,1.75,.9,-.3)): e=empty((x,-.2,z)); e.rotation_euler=(rx,ry,0); cyl(.38,.13,(0,0,0),go,e,(0,0,0),.02); cyl(.27,.15,(0,0,0),g2,e,(0,0,0),0)
+def sink():
+    studio(ML,MA,(0,0,1.45),(0,-10.6,4.0),66,950,.55)
+    wd=mat('#c98a4a',.45,coat=.4); dk=mat('#7a4622',.5); bl=mat('#2f7fd0',.25,coat=.6); wh=mat('#f6f1e6',.3,coat=.4); cf=mat('#4a2412',.12,coat=1)
+    cyl(2.35,.26,(0,0,1.62),wd,None,(0,0,0),.05)
+    for a in(.8,2.35,3.95,5.5): rod((math.cos(a)*1.55,math.sin(a)*1.55,1.6),(math.cos(a)*1.85,math.sin(a)*1.85,0),.13,dk)
+    tor(.80,.05,(0,-.35,1.76),dk); tor(1.08,.035,(0,-.35,1.755),dk); tor(1.38,.022,(0,-.35,1.752),dk)
+    e=empty((0,-.35,1.72)); e.rotation_euler=(.10,.17,0)
+    lathe([(0,-.62),(.5,-.6),(.60,-.5),(.62,.52),(.60,.57),(.55,.52),(.54,.32),(0,.32)],(0,0,0),bl,e); cyl(.545,.02,(0,0,.40),cf,e,bev=0); tor(.36,.085,(.80,0,.12),bl,e,(math.pi/2,0,0))
+    for s in(-1,1): sph(.085,(s*.17,-.60,.27),wh,e,(1,.4,1.2)); sph(.045,(s*.17,-.635,.26),mat('#1a1412',.3),e,(1,.5,1.1))
+    tor(.075,.02,(0,-.62,.10),mat('#0c2a50',.4),e,(math.pi/2,0,0))
+    e2=empty((-1.45,-.25,1.76)); e2.rotation_euler=(0,0,.5); cyl(.42,.05,(0,0,.03),wh,e2); cyl(.27,.10,(0,0,.10),mat('#d99a4a',.7),e2,bev=.04)
+    sph(.24,(1.55,-.2,1.99),mat('#d9321f',.3,coat=.5)); rod((1.55,-.2,2.2),(1.6,-.2,2.36),.02,dk)
+def bend():
+    studio(ML,MA,(0,0,1.35),(0,-10.6,3.7),64,950,.55)
+    st=mat('#d7dde8',.18,1); gl=mat('#a8e4ee',.06,coat=1,sss=.2); g2=mat('#d8f6fa',.05,coat=1)
+    P=[(-.35,.55),(-.35,2.35),(-.12,2.62),(.18,2.62),(.42,2.35),(.42,.45),(.18,.12),(-.45,.12),(-.72,.45),(-.72,2.0),(-1.25,2.75),(-2.0,2.55),(-2.25,1.85)]
+    e=empty((-.55,0,.1)); e.rotation_euler=(-.12,0,.2); curve([(x,0,z) for x,z in P],.085,st,e)
+    R=random.Random(5)
+    def sh(x,y,z,r,rot,m):
+        n=R.randint(3,5); A=sorted(R.uniform(0,6.28) for _ in range(n)); 
+        if max((A[(i+1)%n]-A[i])%6.283 for i in range(n))>3: A=[i*6.283/n for i in range(n)]
+        V=[(math.cos(a)*r*R.uniform(.7,1.2),math.sin(a)*r*R.uniform(.7,1.2),h) for h in(-.04,.04) for a in A]; F=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(k,(k+1)%n,(k+1)%n+n,k+n) for k in range(n)]
+        me=bpy.data.meshes.new('g'); me.from_pydata(V,[],F); o=bpy.data.objects.new('g',me); C.collection.objects.link(o); me.materials.append(m); o.location=(x,y,z); o.rotation_euler=rot; q=o.modifiers.new('b','BEVEL'); q.width=.012; q.segments=2
+    for k in range(30):
+        a=R.uniform(0,6.28); d=R.uniform(.2,1.25); sh(1.55+math.cos(a)*d,math.sin(a)*d*.8-.2,.08+R.uniform(0,.22),R.uniform(.16,.42),(R.uniform(-.35,.35),R.uniform(-.35,.35),R.uniform(0,3)),R.choice((gl,g2)))
+    for k in range(9): sh(1.55+R.uniform(-1.1,1.1),R.uniform(-.6,.4),R.uniform(.9,2.6),R.uniform(.10,.26),(R.uniform(0,3),R.uniform(0,3),R.uniform(0,3)),R.choice((gl,g2)))
 
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)

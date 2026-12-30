@@ -338,9 +338,18 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 6 | matter | Matter | crystal | #9a5528 | Why solids are solid, water is wet, magnets stick, and chips can think.
 ## 6.1 | Solids | crystal | Why your hand doesn't sink through the table, and why a paper clip bends but a plate shatters.
-- Why solid things are solid
-- Crystals
-- Why metal bends and glass breaks
+- Why solid things are solid |  | matter/index.html
+. I | Stability of matter | Twice the stuff takes up twice the room. Proved in 1967, and it only works because electrons won't share a state.
+. I | Van der Waals force | A weak pull between neutral things, from electron clouds sloshing in step. Geckos walk on it.
+. I | States of matter | Solid, liquid, and gas are the same atoms with different amounts of shaking.
+- Crystals |  | matter/crystals.html
+. L | Bragg's law | X-rays bounce off layers of atoms and add up only at certain angles, which gives away how the layers are spaced. | n λ = 2 d sin θ
+. L | Kepler conjecture | Nothing packs round things tighter than a greengrocer's pile: 74% full. Guessed in 1611, proved in 1998. | π/√18 ≈ 0.74
+. O | Quasicrystal | Perfectly ordered atoms in a pattern that never repeats. Said to be impossible until 1982.
+- Why metal bends and glass breaks |  | matter/metal-and-glass.html
+. I | Dislocation | A wrinkle in a crystal. Metal bends when wrinkles move, one row of atoms at a time.
+. L | Griffith's crack law | Four times the crack, half the strength. | σ = √(2Eγ / πa)
+. X | Prince Rupert's drop | A glass tadpole that survives a hammer on the head and explodes if you nick its tail.
 ## 6.2 | Liquids and flow | boat | Steel ships float, spinning balls curve, and nobody can fully predict a running tap.
 - Pressure and floating
 - Lift, drag, and flight
