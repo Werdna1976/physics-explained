@@ -23,12 +23,12 @@ window.DIRECTORY_TEXT = String.raw`
 - Rates of change: calculus in pictures | b
 . I | Derivative | How fast something is changing right now: the steepness of its graph. | v = dx/dt
 . I | Integral | Adding up many tiny pieces to get a total: the area under a graph. | x = ∫ v dt
-- Force and acceleration
+- Force and acceleration | | newton/index.html
 . L | Newton's first law | Things keep doing what they're doing, still or moving straight, unless a net force acts on them. | F = 0 → v stays the same
 . L | Newton's second law | Push harder and it accelerates more. Give it more mass and it accelerates less. | F = m a
 . I | Inertia | How stubbornly something resists a change in its motion. Mass measures it.
 . I | Mass and weight | Mass is how much stuff there is. Weight is gravity's pull on it, so it changes on the Moon. | W = m g
-- Action and reaction
+- Action and reaction | | newton/action-reaction.html
 . L | Newton's third law | Forces come in pairs. Push on a wall and it pushes back on you equally hard. | F₁₂ = −F₂₁
 . I | Normal force | The push a surface gives back. It's what a bathroom scale reads.
 - Friction and drag
