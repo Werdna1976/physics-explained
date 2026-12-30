@@ -211,4 +211,45 @@ def coffee():
     rod((2.0,-1.25,.42),(-.2,-2.25,.30),.055,st); sph(.32,(-.55,-2.4,.24),st,None,(1.35,.85,.3))
     for q in((-2.75,-.9,.24),(-2.65,-1.45,.24)): box((.48,.48,.48),q,wh,None,.05,(0,0,.4*q[1]))
 
+def horseshoe():
+    studio(ML,MA,(0,0,1.55),(1.0,-10.6,3.2),58,950,.55)
+    rd=mat('#d3260f',.28,coat=.7); st=mat('#dfe4ee',.2,1); cl=mat('#c6ccd8',.22,1); wd=mat('#c98a4a',.5,coat=.3)
+    e=empty((-.35,0,2.15)); e.rotation_euler=(0,.10,.32)
+    def band(P,m,w=.62,t=.34):
+        V=[];n=len(P)
+        for k,(x,z) in enumerate(P):
+            a=P[max(0,k-1)];b=P[min(n-1,k+1)];dx,dz=b[0]-a[0],b[1]-a[1];l=math.hypot(dx,dz);nx,nz=-dz/l*w/2,dx/l*w/2
+            V+=[(x+nx,-t/2-.12,z+nz),(x-nx,-t/2-.12,z-nz),(x-nx,t/2+.12,z-nz),(x+nx,t/2+.12,z+nz)]
+        F=[(0,1,2,3),(n*4-1,n*4-2,n*4-3,n*4-4)]
+        for k in range(n-1):
+            for j in range(4): F.append((k*4+j,k*4+4+j,k*4+4+(j+1)%4,k*4+(j+1)%4))
+        me=bpy.data.meshes.new('h'); me.from_pydata(V,[],F); me.validate(); o=bpy.data.objects.new('h',me); C.collection.objects.link(o); me.materials.append(m); o.parent=e; q=o.modifiers.new('b','BEVEL'); q.width=.05; q.segments=4; q.limit_method='ANGLE'
+    R0=.92; arc=[(math.cos(a)*R0,math.sin(a)*R0+.35) for a in [math.pi*k/40 for k in range(41)]]
+    band([(R0,-.45),(R0,-.1)]+arc+[(-R0,-.1),(-R0,-.45)],rd); band([(R0,-1.0),(R0,-.46)],st); band([(-R0,-.46),(-R0,-1.0)],st)
+    def clip(p,r,s=1):
+        g=empty(p); g.rotation_euler=r; q=[]
+        def ar(cx,cz,rr,a0,a1,n=10): return [(cx+math.cos(a0+(a1-a0)*k/n)*rr,0,cz+math.sin(a0+(a1-a0)*k/n)*rr) for k in range(n+1)]
+        q=[(.10,0,-.18)]+ar(0,.20,.10,0,math.pi)+ar(-.0,-.22,.10,math.pi,2*math.pi)[:0]+[(-.10,0,-.26)]+ar(.03,-.28,.13,math.pi,2*math.pi)+[(.16,0,.1)]+ar(.02,.28,.14,0,math.pi)+[(-.12,0,-.12)]
+        curve([(x*s,y,z*s) for x,y,z in q],.020*s,cl,g)
+    R=random.Random(7)
+    for sx,n in((-1,5),(1,5)):
+        for k in range(n):
+            bx=sx*.92*math.cos(.32)-.35+ (k-2)*.17+(.12 if sx<0 else -.10); L=R.randint(1,3)
+            for j in range(L): clip((bx+R.uniform(-.03,.03),-.30*sx*1.0+R.uniform(-.12,.12)-.1,.96-j*.50+(.10*-sx)),(R.uniform(-.25,.25),R.uniform(-.25,.25)+j*.1,R.uniform(-.9,.9)),1.05)
+    for k in range(16):
+        a=R.uniform(0,6.28); d=R.uniform(.6,2.4); clip((math.cos(a)*d+.1,math.sin(a)*d*.55-.75,.05),(math.pi/2+R.uniform(-.1,.1),R.uniform(-.1,.1),R.uniform(0,6)),1.05)
+def helium():
+    studio('#1d2c5a','#a8c4ff',(0,0,1.7),(0,-10.4,3.6),56,1000,.5)
+    gl=mat('#dff0ff',.03,trans=1); lq=mat('#7fd4ff',.05,coat=1,emit=.55); br=mat('#c98a2a',.25,1); wt=mat('#f6f1e6',.4,coat=.3); dr=mat('#a8e8ff',.04,coat=1,emit=.8)
+    cyl(2.2,.12,(0,0,.06),mat('#2a3a6a',.3,coat=.6),None,(0,0,0),.03)
+    lathe([(0,.14),(1.55,.14),(1.72,.22),(1.76,.40),(1.72,.40),(1.66,.26),(0,.24)],(0,0,0),wt); cyl(1.58,.05,(0,0,.29),lq,bev=0)
+    e=empty((0,0,1.75))
+    lathe([(0,-.55),(.62,-.52),(.92,-.25),(1.02,.25),(1.04,.75),(1.0,.78),(.96,.74),(.94,.26),(.84,-.2),(.56,-.44),(0,-.47)],(0,0,0),gl,e)
+    lathe([(0,-.455),(.55,-.43),(.83,-.19),(.925,.10),(.93,.16),(0,.16)],(0,0,0),lq,e)
+    for a in(.6,2.7,4.71): rod((math.cos(a)*1.0,math.sin(a)*1.0,2.4),(math.cos(a)*.35,math.sin(a)*.35,4.6),.022,br)
+    for a in range(10):
+        t=a*.63+.2; P=[(math.cos(t)*q,math.sin(t)*q,z) for q,z in((.95,2.25),(1.0,2.50),(1.055,2.54),(1.075,2.40),(1.05,1.95),(.93,1.48),(.62,1.22),(.25,1.17))]; curve(P,.030,dr)
+    for z,r in((1.12,.10),(.86,.085),(.60,.07)): sph(r,(0,-.05,z),dr,None,(1,1,1.35))
+    sph(.0,(0,0,0),dr); tor(.22,.02,(0,-.05,.325),dr); tor(.42,.015,(0,-.05,.322),dr); glow((0,-1.2,.9),14,(.5,.8,1))
+
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)

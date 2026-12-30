@@ -368,10 +368,24 @@ window.DIRECTORY_TEXT = String.raw`
 . L | Navier–Stokes equations | Newton's laws for flowing stuff, with stickiness. There's a million-dollar question about them. | ρ(∂v/∂t + v·∇v) = −∇p + μ∇²v
 . I | Vortex street | The parade of swirls behind a post, spinning left, right, left, right.
 . I | Kolmogorov's cascade | Big swirls feed smaller ones until stickiness turns the last ones to heat.
-## 6.3 | Magnets and superconductors | levitate | What a fridge magnet is up to, and what happens to a wire when it gets cold enough.
-- Why some things are magnetic
-- Superconductors
-- Superfluids and other odd states
+## 6.3 | Magnets and superconductors | levitate | What a fridge magnet is up to, and the strange things that happen when it gets cold enough.
+- Why some things are magnetic |  | matter/magnets.html
+. I | Domain | A patch of iron whose atoms all point the same way.
+. C | Curie temperature | Where heat beats agreement and a magnet lets go. | iron: 1,418°F
+. I | Diamagnetism | Water pushes back, very gently, against any magnet. It's how you float a frog.
+. X | The floating frog | 1997, sixteen teslas, one unbothered frog.
+- Superconductors |  | matter/superconductors.html
+. E | Onnes and the mercury | April 8, 1911. The resistance dropped to nothing, and they looked for a short circuit.
+. I | Cooper pair | Two electrons that travel together, helped by a dent in the crystal.
+. I | Meissner effect | A superconductor pushes magnetic fields out. It's why the magnet floats.
+. I | BCS theory | Bardeen, Cooper, and Schrieffer's 1957 explanation: electrons pair up and move as one.
+. Q | How do the ceramics do it? | Found in 1986. Still no agreed answer.
+- Superfluids and other odd states |  | matter/superfluids.html
+. I | Superfluid | Helium below 2.17 degrees flows without friction, and climbs out of its cup.
+. I | Bose–Einstein condensate | A gas so cold that thousands of atoms act as one. First made in 1995.
+. I | Quantum vortex | A whirlpool that only comes in one size.
+. I | Time crystal | A pattern that repeats in time.
+. I | Supersolid | A crystal that flows through itself.
 ## 6.4 | Chips and lasers | chip | Sand that does arithmetic, and light that marches in step.
 - Conductors, insulators, and the ones in between
 - The transistor
