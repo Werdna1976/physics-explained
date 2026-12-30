@@ -1,68 +1,71 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Physics Explained</title>
-<meta name="claude:search" content="Illustrated table of contents for an interactive physics website. Eight parts from Newton to quantum gravity, shown as colorful 3D covers, with a searchable directory of laws, effects, equations, and experiments. Click any entry for a one-sentence explanation and formula.">
+<meta name="claude:search" content="Illustrated table of contents for an interactive physics website. Ten parts from Newton to quantum gravity, shown as colorful 3D covers, with a searchable directory of laws, effects, equations, and experiments. Click any entry for a one-sentence explanation and formula.">
 <link rel="stylesheet" href="css/site.css">
 <style>
 body{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
-#view{display:grid;grid-template-columns:minmax(0,1fr) clamp(21rem,21vw,28rem);min-height:0}
-#main{display:grid;grid-template-rows:minmax(12rem,35vh) minmax(0,1fr);min-height:0}
+#main{display:grid;grid-template-rows:minmax(12rem,33vh) minmax(0,1fr);min-height:0}
 /* covers */
 .covers{display:flex;min-height:0;background:#141a33}
 .cv{flex:1 1 0;border:0;padding:0;position:relative;overflow:hidden;color:#fff;text-align:left;background-color:var(--c);background-size:cover;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);outline-offset:-5px}
 .cv::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,color-mix(in srgb,var(--c) 62%,#000c))}
-.cv:hover{flex-grow:1.25}.cv[aria-pressed=true]{flex-grow:4.1}
-.cv span{position:absolute;left:1.1rem;right:.8rem;bottom:1rem;font:750 1.18rem/1.15 var(--slab);text-shadow:0 1px 10px #0007}
+.cv:hover{flex-grow:1.25}.cv[aria-pressed=true]{flex-grow:4.6}
+.cv span{position:absolute;left:.9rem;right:.4rem;bottom:1rem;font:750 clamp(.95rem,.85vw,1.18rem)/1.15 var(--slab);text-shadow:0 1px 10px #0007}
 .cv small{display:none;font:500 1.05rem/1.4 Figtree;margin-top:.4rem;max-width:34rem}
 .cv[aria-pressed=true] span{font-size:2.3rem;left:1.8rem;bottom:1.4rem}.cv[aria-pressed=true] small{display:block}
 /* chapters */
-.chs{background:var(--tint);overflow:auto;padding:1.5rem 1.8rem 3rem;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 1.7rem;align-content:start;scrollbar-width:thin}
-.chs h2{font-size:1.22rem;color:var(--deep);padding-bottom:.55rem;border-bottom:3px solid var(--c);margin-bottom:.6rem;min-height:2.9em;display:flex;align-items:flex-end}
-.pg{margin-bottom:.7rem}.pg>a,.pg>b{display:block;font-weight:700;line-height:1.3;text-decoration:none;color:var(--ink);padding:.16rem 0}
-.pg>a{display:flow-root;background:var(--c);color:#fff;border-radius:.5rem;padding:.45rem .75rem;margin-bottom:.2rem}.pg>a:hover{background:var(--deep)}.pg>a::after{content:"Read";float:right;font-weight:600;opacity:.85}
+.chs{background:var(--tint);overflow:auto;padding:1.6rem 1.8rem 3rem;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.6rem 1.7rem;align-content:start;scrollbar-width:thin}
+.chs>div{display:flow-root}
+.art{display:block;aspect-ratio:2.5;border-radius:.8rem;background:var(--c) center 52%/cover;margin-bottom:.8rem;transition:transform .3s}a.art:hover{transform:scale(1.02)}
+.chs h2{font-size:1.32rem;color:var(--deep);margin:0 0 .3rem}
+.chs .tz{color:var(--soft);line-height:1.42;margin:0 0 .9rem;min-height:4.26em}
+.pg{margin-bottom:.8rem}.pg>a,.pg>b{display:block;font-weight:700;line-height:1.3;text-decoration:none;color:var(--ink);padding:.16rem 0}
+.pg>a{position:relative;background:var(--c);color:#fff;border-radius:.5rem;padding:.5rem 2rem .5rem .75rem;margin-bottom:.25rem}.pg>a:hover{background:var(--deep)}
+.pg>a::after{content:"";position:absolute;right:.95rem;top:50%;width:.45rem;height:.45rem;border:solid #fff;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg);opacity:.8}
+.pg>a.read::after{width:.35rem;height:.7rem;border-width:0 2.5px 2.5px 0;transform:translateY(-62%) rotate(42deg);opacity:1}
+.pg>b{border:2px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:.5rem;padding:.4rem .75rem;font-weight:600;color:var(--soft);display:flow-root}.pg>b::after{content:"Coming";float:right;font-size:.88rem;font-weight:500;padding-left:.6rem}
 .pg .st{margin-left:.35rem;vertical-align:.08em}
-.it{display:block;width:100%;text-align:left;border:0;background:none;padding:.17rem .55rem;margin-left:-.1rem;border-radius:.4rem;color:#38405f;font-size:.96rem;line-height:1.32;border-left:2px solid var(--tint2);border-radius:0 .4rem .4rem 0}
-.it:hover{background:var(--tint2);color:var(--ink);border-color:var(--c)}.it[aria-current]{background:var(--c);color:#fff;border-color:var(--deep)}
-/* detail */
-aside{border-left:1px solid var(--line);overflow:auto;background:#fff;display:flex;flex-direction:column;scrollbar-width:thin}
-aside .pic{aspect-ratio:16/9.6;background:center/cover;flex:none}
-aside .in{padding:1.4rem 1.6rem 1.8rem;display:flex;flex-direction:column;gap:.75rem;flex:1}
-aside h2{font-size:1.75rem;margin:0}aside p{margin:0;font-size:1.1rem;line-height:1.5}
-aside .meta{color:var(--soft);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-aside .f{font-size:1.55rem;background:var(--tint);color:var(--deep);border-radius:.8rem;padding:1.1rem 1.1rem;text-align:center;overflow-wrap:anywhere;line-height:1.35}
-aside .where{font-size:.95rem;color:var(--soft);border-top:1px solid var(--line);padding-top:.8rem}
-aside .pn{margin-top:auto;display:flex;gap:.6rem;padding-top:1rem}aside .pn button{flex:1;padding:0 .4rem;justify-content:center}
-aside ul{list-style:none;margin:0;padding:0}aside .it{font-size:1rem;padding:.3rem .6rem}
+.it{display:block;width:100%;text-align:left;border:0;background:none;padding:.2rem .6rem;border-radius:0 .4rem .4rem 0;color:#2f3756;font-size:1rem;line-height:1.35;border-left:2px solid var(--tint2)}
+.it:hover{background:var(--tint2);color:var(--ink);border-color:var(--c)}.it[aria-expanded=true]{background:var(--c);color:#fff;border-color:var(--deep);font-weight:650;border-radius:0 .5rem 0 0}
+/* the explanation opens right under the entry that was clicked */
+.ex{background:#fff;border-left:2px solid var(--c);border-radius:0 0 .6rem 0;padding:.8rem .9rem .9rem;margin-bottom:.45rem;box-shadow:0 6px 22px #141a3318;break-inside:avoid;animation:drop .22s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-.4rem)}}
+.ex p{margin:0;line-height:1.48}.ex .f{font-size:1.3rem;background:var(--tint);color:var(--deep);border-radius:.6rem;padding:.6rem .7rem;margin-top:.7rem;text-align:center;overflow-wrap:anywhere;line-height:1.35}
+.ex a{display:inline-block;margin-top:.7rem;font-weight:700;color:var(--deep)}
 /* list views */
 .list{overflow:auto;padding:1.4rem 1.8rem 3rem;scrollbar-width:thin}
 .list .bar{display:flex;align-items:baseline;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.1rem}.list .bar h2{margin:0}
 .az{columns:15.5rem;column-gap:1.7rem}.az section{padding:0;margin:0 0 .8rem}.az h3{font-size:1.3rem;margin:0 0 .15rem;break-after:avoid}
 .az .it{border-left:.45rem solid var(--c);border-radius:.25rem;margin-bottom:2px;break-inside:avoid;background:var(--tint)}
-.az .it:hover{background:var(--tint2)}.az .it[aria-current]{background:var(--c)}
+.az .it:hover{background:var(--tint2)}.az .it[aria-expanded=true]{background:var(--c)}.az .ex{border-left-width:.45rem}.trails .ex{border-left-width:.45rem;margin-top:-.25rem}
 .hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(21rem,1fr));gap:1rem}
-.hits button{border:0;text-align:left;background:var(--tint);border-radius:.8rem;padding:1rem 1.15rem;display:block}.hits button:hover{background:var(--tint2)}.hits b{font:700 1.12rem/1.25 var(--slab);display:block;margin-bottom:.25rem}.hits small{color:var(--deep);font-weight:650;font-size:.88rem}
+.hits>a{color:var(--ink);text-decoration:none;border:0;text-align:left;background:var(--tint);border-radius:.8rem;padding:1rem 1.15rem;display:block}.hits>a:hover{background:var(--tint2)}.hits b{font:700 1.12rem/1.25 var(--slab);display:block;margin-bottom:.25rem}.hits .f{display:block;font-size:1.15rem;color:var(--deep);margin:.3rem 0}.hits small{display:block;margin-top:.3rem;color:var(--deep);font-weight:650;font-size:.88rem}
 .trails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem}.trails h3{font-size:1.45rem}.trails p{color:var(--soft);min-height:4.6em}
-.trails ol{margin:0;padding:0;list-style:none}.trails .it{border-left:.45rem solid var(--c);border-radius:.25rem;background:var(--tint);margin-bottom:.25rem;padding:.38rem .7rem}
-@media(max-width:1500px){.chs{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.chs h2{min-height:0;margin-top:.6rem}}
-@media(max-width:1000px){body{height:auto;display:block;overflow:visible}#view,#main{display:block}.top{height:auto;flex-wrap:wrap;padding:.7rem 1rem}.find{order:3;flex-basis:100%}
-.covers{flex-direction:column}.cv{min-height:4rem;flex:none}.cv[aria-pressed=true]{min-height:15rem}.cv span{bottom:.8rem}
-aside{border:0;position:fixed;inset:auto 0 0;max-height:62vh;box-shadow:0 -8px 40px #0004;z-index:15}aside.idle{position:static;max-height:none;box-shadow:none}aside .pic{display:none}.trails{grid-template-columns:minmax(0,1fr)}.trails p{min-height:0}}
+.trails ol{margin:0;padding:0;list-style:none}.trails a.it{text-decoration:none}.trails .it{border-left:.45rem solid var(--c);border-radius:.25rem;background:var(--tint);margin-bottom:.25rem;padding:.38rem .7rem}
+@media(max-width:1500px){.chs{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}}
+@media(max-width:1000px){body{height:auto;display:block;overflow:visible}#main{display:block}.top{height:auto;flex-wrap:wrap;padding:.7rem 1rem}.find{order:3;flex-basis:100%}
+.covers{flex-direction:column}.cv{min-height:3.6rem;flex:none}.cv[aria-pressed=true]{min-height:15rem}.cv span{bottom:.8rem;font-size:1.15rem;left:1.1rem}.chs{padding:1.2rem 1rem 2rem;grid-template-columns:minmax(0,1fr)}.chs .tz{min-height:0}.art{aspect-ratio:2.6}
+.trails{grid-template-columns:minmax(0,1fr)}.trails p{min-height:0}}
 </style></head>
 <body>
 <header class="top"><a class="name" href="#start">Physics Explained</a>
 <div class="find"><input id="q" type="search" placeholder="Find a law, idea, or experiment" aria-label="Search the directory" autocomplete="off"></div>
 <div class="seg" role="group" aria-label="View"><button data-v="story">The story</button><button data-v="a-z">A to Z</button><button data-v="trails">Trails</button></div></header>
-<div id="view"><div id="main"></div><aside id="side" aria-live="polite"></aside></div>
+<main id="main"></main>
 <script src="js/directory.js"></script>
 <script>{
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const $=(s,r=document)=>r.querySelector(s),main=$("#main"),side=$("#side"),q=$("#q");
-const {parts,items,pages,TAG}=SITE; let part=parts[3],sel=null,view="story",kinds=new Set();
+const $=(s,r=document)=>r.querySelector(s),main=$("#main"),q=$("#q");
+const {parts,items,pages,TAG}=SITE; let seen=[];try{seen=JSON.parse(localStorage.getItem("seen")||"[]")}catch(e){}
+let part=pages.find(p=>p.url&&p.url===seen.at(-1))?.part||parts[0],sel=null,view="story",kinds=new Set();
 const tag=t=>t?`<span class="st ${t}">${TAG[t]}</span>`:"";
-const itBtn=i=>`<button class="it" style="--c:${i.part.color}" data-i="${i.id}" ${sel===i?'aria-current="true"':""}>${esc(i.name)}</button>`;
-const pgHtml=p=>`<div class="pg">${p.url?`<a href="${p.url}">${esc(p.title)}</a>`:`<b>${esc(p.title)}${tag(p.tag)}</b>`}${p.items.map(itBtn).join("")}</div>`;
+const ex=i=>`<div class="ex" style="--c:${i.part.color}"><p>${esc(i.text)}</p>${i.formula?`<div class="f">${esc(i.formula)}</div>`:""}${i.page.url?`<a href="${i.page.url}">Read the page</a>`:""}</div>`;
+const itBtn=i=>`<button class="it" style="--c:${i.part.color}" data-i="${i.id}" aria-expanded="${sel===i}">${esc(i.name)}</button>${sel===i?ex(i):""}`;
+const pgHtml=p=>`<div class="pg">${p.url?`<a href="${p.url}" ${seen.includes(p.url)?'class="read" title="You\'ve read this one"':""}>${esc(p.title)}</a>`:`<b>${esc(p.title)}</b>`}${p.items.map(itBtn).join("")}</div>`;
 function covers(){return `<div class="covers">${parts.map(p=>`<button class="cv" data-p="${p.id}" aria-pressed="${p===part}" style="--c:${p.color};background-position:${p.id==="quantum"?"82%":"50%"} 50%;background-image:url(img/${p.img}.jpg)"><span>${esc(p.title)}<small>${esc(p.pitch)}</small></span></button>`).join("")}</div>`}
-function chapters(){return `<div class="chs" style="--n:${part.ch.length}">${part.ch.map(c=>`<div><h2>${esc(c.title)}</h2>${c.pages.map(pgHtml).join("")}</div>`).join("")}</div>`}
+const art=c=>{const u=c.pages.find(p=>p.url),b=`style="background-image:url(img/${c.img}.jpg)"`;return u?`<a class="art" href="${u.url}" aria-label="Start ${esc(c.title)}" ${b}></a>`:`<span class="art" ${b}></span>`};
+function chapters(){return `<div class="chs" style="--n:${part.ch.length}">${part.ch.map(c=>`<div>${art(c)}<h2>${esc(c.title)}</h2><p class="tz">${esc(c.text)}</p>${c.pages.map(pgHtml).join("")}</div>`).join("")}</div>`}
 function story(){ if(view!=="story"||!$(".covers",main)){main.style.display="";main.innerHTML=covers()+chapters()} else {main.querySelectorAll(".cv").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===part.id));$(".chs",main).outerHTML=chapters()} view="story"}
 function az(){view="a-z";main.style.display="block";main.style.overflow="auto";
  const L=items.filter(i=>!kinds.size||kinds.has(i.kindName)).sort((a,b)=>a.name.localeCompare(b.name)),G={};L.forEach(i=>(G[i.name[0].toUpperCase()]??=[]).push(i));
@@ -70,7 +73,7 @@ function az(){view="a-z";main.style.display="block";main.style.overflow="auto";
  main.innerHTML=`<div class="list"><div class="bar"><h2>Everything, A to Z</h2><div class="chips">${Object.values(SITE.KIND).map(k=>`<button data-k="${k}" aria-pressed="${kinds.has(k)}">${plural[k]} ${items.filter(i=>i.kindName===k).length}</button>`).join("")}</div></div><div class="az">${Object.keys(G).map(l=>`<section><h3>${l}</h3>${G[l].map(itBtn).join("")}</section>`).join("")}</div></div>`}
 function trails(){view="trails";main.style.display="block";main.style.overflow="auto";
  const odd=["time-dilation","twin-paradox","black-hole","spaghettification","double-slit-experiment","quantum-tunneling","entanglement","dark-matter","string-theory","black-hole-information-paradox"].map(id=>items.find(i=>i.id===id));
- const pl=t=>pages.filter(p=>t.includes(p.tag)&&p.tag).map(p=>`<li><button class="it" style="--c:${p.part.color}" data-g="${pages.indexOf(p)}">${esc(p.title)}</button></li>`).join("");
+ const pl=t=>pages.filter(p=>t.includes(p.tag)&&p.tag).map(p=>`<li><a class="it" style="--c:${p.part.color}" href="${p.url||"#"+p.part.id}">${esc(p.title)}</a></li>`).join("");
  main.innerHTML=`<div class="list"><div class="bar"><h2>Trails through the site</h2></div><div class="trails">
  <div><h3>Strange things first</h3><p>For anyone who'd rather meet a black hole before a pulley.</p><ol>${odd.map(i=>`<li>${itBtn(i)}</li>`).join("")}</ol></div>
  <div><h3>The math trail</h3><p>Each piece of math arrives when physics needs it. Pictures first, symbols second.</p><ol>${pl("b")}</ol></div>
@@ -79,25 +82,20 @@ function trails(){view="trails";main.style.display="block";main.style.overflow="
 function find(){const s=q.value.trim().toLowerCase().replace(/\b1st\b/g,"first").replace(/\b2nd\b/g,"second").replace(/\b3rd\b/g,"third"),w=s.split(/\s+/);view="find";main.style.display="block";main.style.overflow="auto";
  const score=i=>{const n=i.name.toLowerCase(),h=(n+" "+i.text+" "+i.kindName+" "+i.page.title+" "+i.ch.title+" "+i.formula).toLowerCase();if(!w.every(x=>h.includes(x)))return 0;return n===s?9:n.startsWith(s)?6:w.every(x=>n.includes(x))?4:1};
  const R=items.map(i=>[score(i),i]).filter(r=>r[0]).sort((a,b)=>b[0]-a[0]).map(r=>r[1]);
- main.innerHTML=`<div class="list"><div class="bar"><h2>${R.length?`${R.length} match${R.length>1?"es":""}`:"Nothing by that name yet"}</h2></div>${R.length?"":"<p>Try a shorter word, such as wave, gravity, or time.</p>"}<div class="hits">${R.map(i=>`<button data-i="${i.id}" style="--c:${i.part.color}"><b>${esc(i.name)}</b>${esc(i.text)}<br><small>${i.kindName} in ${esc(i.part.title)}</small></button>`).join("")}</div></div>`;return R}
-function panel(){const c=sel?sel.part.color:part.color;side.style.setProperty("--c",c);side.classList.toggle("idle",!sel);
- if(!sel){const R=[["1.2","shove","Newton's laws","An astronaut shoves a couch. The cat is not consulted. Plus a boat, a falling mouse, and the calculus you already know."],["1.3","cradle","Momentum","Drop an egg, crash some bumper cars, and find out what a desk toy knows about algebra."],["1.4","spin","Spin","A swivel chair, two dumbbells, a seesaw with an elephant on it, and a wheel that refuses to fall."],["1.5","orbit","Gravity and orbits","Put a cannonball in orbit, break the Moon into a ring, and start three stars that never do the same thing twice."],["1.6","wave","Deeper laws","How high a candy bar can lift an elephant, and the idea many physicists call the most beautiful of all."],["2.1","gas","Engines","Boil water with a horse, drive the best engine nature allows, and work a shift at the perpetual motion desk of the patent office."],["2.3","mix","Entropy","Why shelves don't tidy themselves, a demon who nearly broke physics, and the biggest open question about yesterday."],["3.1","siren","Waves","An ice cream truck breaks the sound barrier, headphones make silence out of noise, and sand on a plate draws doilies for Napoleon."],["3.2","spot","How light behaves","A mirror half your height, a hidden fish, three filters that beat two, and the bright spot that shouldn't have existed."],["3.3","ring","Electricity and magnetism","Shock a line of monks, build a motor, run a power plant, and shake a charge until it shines."],["3.4","jelly","The missing aether","Design a jelly that planets can fly through, race two swimmers, and hear black holes collide."],["4.1","bolts","The trouble with light","Chase a beam you can't gain on, get struck by lightning twice (or once, then again), and build the simplest clock there is."],["4.2","barn","Rebuilding space and time","Fit a 20-foot pole in a 12-foot barn, stack walkways at half the speed of light, and light a city with a paper clip."],["4.3","hero-poster","The twin paradox","One twin flies to a star and back. The other stays home, and gets a much longer beard. Both clocks are right."],["5.3","tank","The double slit","Two gaps, three rubber ducks, and light that can add up to darkness."],["4.4","ants","Gravity as geometry","Fall off a roof with an elevator, race two ants to the pole, set clocks up and down the stairs, and find the planet that never was."],["4.5","hole","Extremes","Fly around a black hole, fall into one, hear two of them collide, and try to prop open a wormhole."],["5.1","poker","The first cracks","A poker in the fire, a guess that embarrassed the man who made it, and a color that can knock electrons loose."],["5.2","catbox","The rules","Waves that carry odds, a ball that walks through a wall, and a cat that was meant as an insult."],["5.4","dice","Entanglement","Two coins that always agree, a bet you can't win, a phone that can't ring, and a cat behind one of 16 doors."],["5.5","branches","What does it mean?","A hundred years on, nobody agrees. Hear four answers, and see how 1,100 physicists voted."],["6.1","traps","Inside the atom","Run a reactor by hand, try to pull a quark loose, and squeeze everyone alive into a sugar cube."],["6.2","neon","Quantum fields","Hit a field until a particle falls out, drop some antimatter, and weigh a cup of nothing."],["6.3","candies","The Standard Model","All of matter on one shelf, a sombrero that gives you weight, and ghosts that walk through a light-year of lead."],["6.4","fridge","What it leaves out","A fridge magnet beats a planet, every particle gets a twin with a silly name, and nobody can explain why you exist."],["7.1","egg","Expansion","Everything is running away from everything, two pigeons take the blame, and the Big Bang happened where you're sitting."],["7.2","beacon","Stars","How a heap of gas holds itself up, who cooked the atoms in your arm, and a quarter-inch of scruff that turned out to be a dead star."],["7.3","pie","The dark universe","Drag something invisible across the sky, wait a year at the bottom of a mine, and question the suspects over the number nobody can agree on."],["7.4","candle","Beginning and end","Blow space up faster than light, pick how the universe dies, and jump between bubbles until you find one with people in it."],["8.1","gears","Where the theories collide","Zoom past everything anyone has ever seen, throw your tea in a black hole, and try to unburn a book."],["8.2","mail","Candidate theories","Zoom in until space turns to chain mail, find a hidden dimension on a garden hose, and read the universe off a soup can."],["8.3","hammer","How science decides","Shoot at a barn, find out why two chemists should have been dead, and screw in the cable that nearly sank Einstein."],["8.4","logbook","New findings","A corkboard of everything new since late 2024, how solid each one is, and six bets for you to seal."]];side.style.setProperty("--c",SITE.chapters.find(c=>c.n==="4.3").part.color);side.innerHTML=R.map(([n,pic,h,tx])=>{const t=SITE.chapters.find(c=>c.n===n),w=t.pages.filter(p=>p.url);return`<div style="--c:${t.part.color}"><a href="${w[0].url}" aria-hidden="true" tabindex="-1"><div class="pic" style="background-image:url(img/${pic}.jpg);background-position:center"></div></a><div class="in" style="padding-bottom:1.6rem"><h2>${h}</h2><p>${tx}</p><ul>${w.map(p=>`<li><a class="it" style="text-decoration:none" href="${p.url}">${esc(p.title)}</a></li>`).join("")}</ul><p style="margin:0"><a class="btn" href="${w[0].url}">Start here</a></p></div></div>`}).join("")+`<div class="in"><p class="where">${pages.filter(p=>p.url).length} of ${pages.length} pages are written. The colored ones in the contents are ready. All ${items.length} smaller entries already have a short explanation, so click any of them.</p></div>`;return}
- const i=sel;side.innerHTML=`<div class="pic" style="background-image:url(img/${i.part.img}.jpg)"></div><div class="in"><div class="meta">${i.kindName}${tag(i.page.tag)}</div><h2>${esc(i.name)}</h2><p>${esc(i.text)}</p>${i.formula?`<div class="f">${esc(i.formula)}</div>`:""}${i.page.url?`<p><a class="btn" href="${i.page.url}">Read the full page</a></p>`:""}<p class="where">${esc(i.part.title)}, ${i.ch.n} ${esc(i.ch.title)}<br>${esc(i.page.title)}${i.page.url?"":" (page not written yet)"}</p><div class="pn"><button class="btn alt" data-step="-1">Previous</button><button class="btn alt" data-step="1">Next</button><button class="btn alt" data-close>Close</button></div></div>`}
-function mark(){document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));main.querySelectorAll(".it[data-i]").forEach(b=>{b.toggleAttribute("aria-current",!!sel&&b.dataset.i===sel.id)})}
-function draw(){document.documentElement.style.setProperty("--c",part.color);({story,"a-z":az,trails})[view==="find"?"story":view]();panel();mark()}
-function pick(i,jump){sel=i;if(i&&(view==="story")&&i.part!==part){part=i.part;draw()}else{panel();mark()}
- if(i&&jump)main.querySelector(`[data-i="${i.id}"]`)?.scrollIntoView({block:"nearest"});history.replaceState(null,"","#"+(i?i.id:part.id))}
-function route(){const h=location.hash.slice(1);if(h==="a-z"||h==="trails"){view=h;sel=null}else if(h.startsWith("find-")){q.value=h.slice(5).replace(/-/g," ");find();panel();mark();return}else{const p=parts.find(p=>p.id===h),i=items.find(i=>i.id===h);if(p){part=p;sel=null}else if(i){part=i.part;sel=i}else{sel=null}view="story";main.innerHTML=""}q.value="";draw();if(sel)main.querySelector(`[data-i="${sel.id}"]`)?.scrollIntoView({block:"nearest"})}
+ main.innerHTML=`<div class="list"><div class="bar"><h2>${R.length?`${R.length} match${R.length>1?"es":""}`:"Nothing by that name yet"}</h2></div>${R.length?"":"<p>Try a shorter word, such as wave, gravity, or time.</p>"}<div class="hits">${R.map(i=>`<a href="${i.page.url||"#"+i.id}" style="--c:${i.part.color}"><b>${esc(i.name)}</b>${esc(i.text)}${i.formula?`<span class="f">${esc(i.formula)}</span>`:""}<small>${i.kindName} in ${esc(i.page.title)}</small></a>`).join("")}</div></div>`;return R}
+function mark(){document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+ main.querySelectorAll(".ex").forEach(e=>e.remove());main.querySelectorAll(".it[data-i]").forEach(b=>{const on=!!sel&&b.dataset.i===sel.id;b.setAttribute("aria-expanded",on);if(on)b.insertAdjacentHTML("afterend",ex(sel))})}
+function draw(){document.documentElement.style.setProperty("--c",part.color);({story,"a-z":az,trails})[view==="find"?"story":view]();mark()}
+function show(){if(sel)main.querySelector(`[data-i="${sel.id}"]`)?.scrollIntoView({block:"center"})}
+function pick(i){sel=sel===i?null:i;mark();if(sel)main.querySelector(".ex")?.scrollIntoView({block:"nearest"});history.replaceState(null,"","#"+(sel?sel.id:view==="story"?part.id:view))}
+function route(){const h=location.hash.slice(1);sel=null;if(h==="a-z"||h==="trails"){view=h}else if(h.startsWith("find-")){q.value=h.slice(5).replace(/-/g," ");find();mark();return}else{const p=parts.find(p=>p.id===h),i=items.find(i=>i.id===h);if(p)part=p;else if(i){part=i.part;sel=i}view="story";main.innerHTML=""}q.value="";draw();show()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.p){part=parts.find(p=>p.id===d.p);sel=null;history.replaceState(null,"","#"+part.id);draw()}
+ if(d.p){part=parts.find(p=>p.id===d.p);sel=null;history.replaceState(null,"","#"+part.id);draw();if(innerWidth<=1000)b.scrollIntoView({block:"start"})}
  else if(d.i)pick(items.find(i=>i.id===d.i));
- else if(d.g){const p=pages[+d.g];part=p.part;sel=p.items[0]||null;view="story";main.innerHTML="";draw();if(sel)main.querySelector(`[data-i="${sel.id}"]`)?.scrollIntoView({block:"center"})}
- else if(d.v){q.value="";sel=null;location.hash=d.v==="story"?part.id:d.v;if(d.v==="story")route()}
- else if(d.k){kinds.has(d.k)?kinds.delete(d.k):kinds.add(d.k);az();mark()}
- else if(d.step)pick(items[(items.indexOf(sel)+ +d.step+items.length)%items.length],true);
- else if("close" in d)pick(null)});
-q.addEventListener("input",()=>{if(!q.value.trim()){view="story";main.innerHTML="";draw();return}find();mark()});
-q.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.value.trim()){const r=find();if(r[0])pick(r[0])}});
-addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==="Escape"){q.value="";view==="find"?route():pick(null)}});
+ else if(d.v){q.value="";sel=null;const h=d.v==="story"?part.id:d.v;if(location.hash==="#"+h)route();else location.hash=h}
+ else if(d.k){kinds.has(d.k)?kinds.delete(d.k):kinds.add(d.k);az();mark()}});
+q.addEventListener("input",()=>{sel=null;if(!q.value.trim()){view="story";main.innerHTML="";draw();return}find();mark()});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.value.trim()){const r=find()[0];if(r?.page.url)location.href=r.page.url}});
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==="Escape"){if(view==="find"){q.value="";view="story";main.innerHTML="";draw()}else if(sel)pick(sel)}});
 addEventListener("hashchange",route);route();
 }</script></body></html>

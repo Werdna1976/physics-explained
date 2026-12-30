@@ -1,12 +1,12 @@
 /* The whole site's directory, in one place. Add a line here and every menu updates.
    # number | slug | part title | cover image | color | one-line pitch
-   ## number | chapter title
-   - page title | tags (b block, o open, u untested, x ruled out) | link if built
+   ## number | chapter title | picture | one-line teaser
+   - page title | tags (b block, o open, u untested, x ruled out) | link if built (no link = shown as planned)
    . kind | name | one-sentence explanation | formula (optional)
    kinds: L law, I idea, E effect, X experiment, Q equation, O object, P particle, C constant, T theory */
 window.DIRECTORY_TEXT = String.raw`
 # 1 | motion | Motion and gravity | cradle | #d9431c | Why things move, stop, spin, fall, and orbit.
-## 1.1 | Before Newton
+## 1.1 | Before Newton | galileo | Two thousand years of sensible wrong answers, and the ramp that ended them.
 - Why Aristotle seemed right | x | before/index.html
 . T | Natural motion | The old idea that things move only while pushed, and heavy things fall faster. It matches daily life because friction hides the truth.
 - Galileo's ramps |  | before/ramps.html
@@ -16,7 +16,7 @@ window.DIRECTORY_TEXT = String.raw`
 - You can't feel steady motion |  | before/steady.html
 . I | Galilean relativity | Below deck on a smooth ship, no experiment tells you whether you're moving.
 . I | Reference frame | The point of view you measure from. Most arguments about motion are really about this.
-## 1.2 | Newton's laws
+## 1.2 | Newton's laws | shove | An astronaut shoves a couch. The cat is not consulted. Plus a boat, a falling mouse, and the calculus you already know.
 - Speed, velocity, and vectors | b | newton/velocity.html
 . I | Vector | A quantity with a size and a direction, drawn as an arrow. Arrows add tip to tail.
 . I | Velocity | Speed plus direction. Turning a corner at a steady speed still changes your velocity.
@@ -35,7 +35,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Static and kinetic friction | Getting a couch moving is harder than keeping it moving. | f ≤ μ N
 . E | Terminal velocity | The speed at which air drag balances weight, so a falling skydiver stops speeding up.
 . L | Hooke's law | Stretch a spring twice as far and it pulls back twice as hard. | F = −k x
-## 1.3 | Momentum
+## 1.3 | Momentum | cradle | Drop an egg, crash some bumper cars, and find out what a desk toy knows about algebra.
 - What momentum is | | momentum/index.html
 . I | Momentum | Mass times velocity: how hard something is to stop. | p = m v
 . I | Impulse | A force applied over time changes momentum. Airbags stretch the time to shrink the force. | F Δt = Δp
@@ -47,7 +47,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Center of mass | The balance point. A thrown wrench tumbles, but this point flies in a smooth arc.
 - Rockets | | momentum/rockets.html
 . Q | Rocket equation | Speed gained depends on exhaust speed and the ratio of full to empty mass, which is why rockets are mostly fuel. | Δv = vₑ ln(m₀/m₁)
-## 1.4 | Spin
+## 1.4 | Spin | spin | A swivel chair, two dumbbells, a seesaw with an elephant on it, and a wheel that refuses to fall.
 - Levers and torque | | spin/index.html
 . I | Torque | Twisting force: push times distance from the hinge. That's why door handles are far from the hinges. | τ = r F
 . L | Law of the lever | A small push far out balances a big one close in. | F₁ d₁ = F₂ d₂
@@ -57,7 +57,7 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Centrifugal and Coriolis effects | Pushes that appear only because your viewpoint is rotating. They steer hurricanes.
 - The gyroscope that won't fall | | spin/gyroscope.html
 . E | Precession | A tilted spinning top circles slowly where a still one would topple.
-## 1.5 | Gravity and orbits
+## 1.5 | Gravity and orbits | orbit | Put a cannonball in orbit, break the Moon into a ring, and start three stars that never do the same thing twice.
 - The apple and the Moon |  | gravity/index.html
 . L | Newton's law of gravity | Everything pulls on everything. Double the distance and the pull drops to a quarter. | F = G m₁m₂ / r²
 . C | Gravitational constant, G | The number that sets gravity's strength. Cavendish's 1798 experiment made it measurable. | G ≈ 6.67 × 10⁻¹¹
@@ -75,7 +75,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Three-body problem | Two orbiting bodies are easy. Add a third and there's no general tidy formula.
 . I | Chaos | Tiny differences at the start grow until prediction fails, even though every rule is exact.
 . O | Lagrange points | Five spots where a small object can keep pace with two larger ones. The Webb telescope orbits near one.
-## 1.6 | Deeper laws
+## 1.6 | Deeper laws | wave | How high a candy bar can lift an elephant, and the idea many physicists call the most beautiful of all.
 - Energy and work |  | laws/index.html
 . L | Conservation of energy | Energy changes form but never disappears. | E total = constant
 . I | Kinetic energy | Energy of motion. Double the speed and you get four times as much. | K = ½ m v²
@@ -90,7 +90,7 @@ window.DIRECTORY_TEXT = String.raw`
 . L | Noether's theorem | Every smooth symmetry comes with a conserved quantity. Laws that don't change over time give you energy conservation.
 
 # 2 | heat | Heat and chance | gas | #c97a00 | Trillions of tiny collisions, and why time seems to run one way.
-## 2.1 | Engines
+## 2.1 | Engines | gas | Boil water with a horse, drive the best engine nature allows, and work a shift at the perpetual motion desk of the patent office.
 - Heat is not temperature |  | heat/index.html
 . I | Temperature | A measure of how energetically particles jiggle on average.
 . I | Heat | Energy on the move from hot to cold.
@@ -104,7 +104,7 @@ window.DIRECTORY_TEXT = String.raw`
 . L | Carnot limit | No engine can beat an efficiency set by its hot and cold temperatures. | η ≤ 1 − T cold / T hot
 - Perpetual motion | x | heat/perpetual.html
 . I | Perpetual motion machines | Every design breaks the first law, the second law, or both.
-## 2.2 | Atoms and odds
+## 2.2 | Atoms and odds | coins | Flip a thousand coins, meet a crowd that never stops shoving, and catch atoms in the act.
 - Probability | b | heat/odds.html
 . I | Law of large numbers | One coin flip is a mystery. A million flips are nearly certain to come out close to half heads.
 . I | Bell curve | Add up many small random effects and this shape appears.
@@ -116,7 +116,7 @@ window.DIRECTORY_TEXT = String.raw`
 - Brownian motion: seeing atoms at work |  | heat/brownian.html
 . E | Brownian motion | Pollen specks jitter because unseen molecules hit them. Einstein's 1905 analysis helped prove atoms are real.
 . C | Avogadro's number | The number of particles in a mole. | 6.022 × 10²³
-## 2.3 | Entropy
+## 2.3 | Entropy | mix | Why shelves don't tidy themselves, a demon who nearly broke physics, and the biggest open question about yesterday.
 - Counting arrangements |  | heat/entropy.html
 . I | Entropy | A count of how many hidden arrangements look the same from outside. Messy has far more than tidy. | S = k ln W
 . C | Boltzmann constant | The exchange rate between temperature and energy. | k = 1.380649 × 10⁻²³ J/K
@@ -131,7 +131,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Arrow of time | The basic laws barely care which way time runs. The one-way feel traces back to a very orderly early universe, which nobody has explained.
 
 # 3 | light | Light and fields | prism | #0d7a6c | What light is, and how electricity and magnetism turned out to be one thing.
-## 3.1 | Waves
+## 3.1 | Waves | siren | An ice cream truck breaks the sound barrier, headphones make silence out of noise, and sand on a plate draws doilies for Napoleon.
 - What a wave is | b | light/index.html
 . I | Wavelength, frequency, speed | Longer waves arrive less often. Multiply the two to get the speed. | v = f λ
 . I | Wave equation | One rule that describes strings, sound, and light: the curvier a spot is, the harder it's pulled back.
@@ -144,7 +144,7 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Sonic boom | Outrun your own sound and it piles up into one sharp crack.
 - Standing waves |  | light/standing.html
 . E | Harmonics | Only waves that fit the string survive. That's where musical notes come from. | f = n v / 2L
-## 3.2 | How light behaves
+## 3.2 | How light behaves | spot | A mirror half your height, a hidden fish, three filters that beat two, and the bright spot that shouldn't have existed.
 - Reflection and bending |  | light/refraction.html
 . L | Law of reflection | Light bounces off a mirror at the same angle it arrived.
 . L | Snell's law | Light bends when it changes speed between materials. | n₁ sin θ₁ = n₂ sin θ₂
@@ -159,7 +159,7 @@ window.DIRECTORY_TEXT = String.raw`
 . L | Malus's law | How much light gets through two tilted polarizers. | I = I₀ cos² θ
 - Particle or wave? Newton to Young |  | light/particle-or-wave.html
 . X | Young's interference experiment | Light plus light can make darkness. The full story is in the double slit chapter.
-## 3.3 | Electricity and magnetism
+## 3.3 | Electricity and magnetism | ring | Shock a line of monks, build a motor, run a power plant, and shake a charge until it shines.
 - Charge and the idea of a field | b | fields/index.html
 . L | Coulomb's law | Opposite charges attract and like charges repel, weakening with the square of distance. | F = k q₁q₂ / r²
 . I | Electric field | A map of the push a charge would feel at every point in space.
@@ -176,14 +176,14 @@ window.DIRECTORY_TEXT = String.raw`
 - Maxwell: light is a wave of fields |  | fields/maxwell.html
 . Q | Maxwell's equations | Four rules that cover electricity, magnetism, and light.
 . C | Speed of light, c | Maxwell's equations predicted this speed before anyone tied light to electricity. | c = 299,792,458 m/s
-## 3.4 | The missing aether
+## 3.4 | The missing aether | jelly | Design a jelly that planets can fly through, race two swimmers, and hear black holes collide.
 - The aether | x | aether/index.html
 . T | Luminiferous aether | The invisible stuff light was supposed to ripple through. It isn't there.
 - The experiment that found nothing |  | aether/michelson.html
 . X | Michelson–Morley experiment | In 1887 it looked for Earth's motion through the aether and found none.
 
 # 4 | relativity | Relativity | curved | #2050c0 | Time runs at different speeds, and gravity is the shape of space and time.
-## 4.1 | The trouble with light
+## 4.1 | The trouble with light | bolts | Chase a beam you can't gain on, get struck by lightning twice (or once, then again), and build the simplest clock there is.
 - Everyone measures the same speed |  | relativity/index.html
 . L | Constancy of the speed of light | Chase a light beam as fast as you like. It still leaves you at full speed.
 . L | Principle of relativity | The laws of physics are the same for everyone moving steadily.
@@ -191,7 +191,7 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Relativity of simultaneity | Two events at the same time for you can happen in order for someone moving past.
 - The light clock |  | relativity/light-clock.html
 . I | Light clock | A clock made of bouncing light. Set it moving and the light has farther to go per tick.
-## 4.2 | Rebuilding space and time
+## 4.2 | Rebuilding space and time | barn | Fit a 20-foot pole in a 12-foot barn, stack walkways at half the speed of light, and light a city with a paper clip.
 - Moving clocks run slow |  | relativity/slow-clocks.html
 . E | Time dilation | A clock moving past you ticks slower than yours. | Δt = γ Δτ
 . Q | Lorentz factor, γ | The number that says how strong relativity's effects are at a given speed. | γ = 1/√(1 − v²/c²)
@@ -211,7 +211,7 @@ window.DIRECTORY_TEXT = String.raw`
 - E = mc² |  | relativity/emc2.html
 . Q | Mass–energy equivalence | Mass is a very concentrated form of energy. | E = m c²
 . Q | Energy–momentum relation | The full version, which also works for light. | E² = (pc)² + (mc²)²
-## 4.3 | Deep dive: the twin paradox
+## 4.3 | Deep dive: the twin paradox | hero-poster | One twin flies to a star and back. The other stays home, and gets a much longer beard. Both clocks are right.
 - The big picture | | twin-paradox/index.html
 . I | Twin paradox | One twin travels fast and comes home younger. It isn't a contradiction, and it has been tested.
 . I | Worldline | Your path through spacetime. Its length is the time you live through.
@@ -225,7 +225,7 @@ window.DIRECTORY_TEXT = String.raw`
 . X | Hafele–Keating experiment | In 1971, atomic clocks flown around the world came back disagreeing with the ones left at home, about as predicted.
 . X | Muon storage ring | Muons racing around a ring at CERN lived about 29 times longer than muons at rest.
 . X | Mountain muons | Particles that should decay on the way down reach sea level because their clocks run slow.
-## 4.4 | Gravity as geometry
+## 4.4 | Gravity as geometry | ants | Fall off a roof with an elevator, race two ants to the pole, set clocks up and down the stairs, and find the planet that never was.
 - Falling feels like floating |  | relativity/falling.html
 . L | Equivalence principle | In a closed box, you can't tell gravity from being accelerated.
 . I | Geodesic | The straightest possible path through curved spacetime. Falling things follow one.
@@ -242,7 +242,7 @@ window.DIRECTORY_TEXT = String.raw`
 - Mercury's odd orbit |  | relativity/mercury.html
 . E | Perihelion precession | Mercury's orbit turns by an extra 43 arcseconds a century. Einstein's theory explained it.
 . E | Frame dragging | A spinning mass drags spacetime around with it, very slightly.
-## 4.5 | Extremes
+## 4.5 | Extremes | hole | Fly around a black hole, fall into one, hear two of them collide, and try to prop open a wormhole.
 - Black holes |  | relativity/black-holes.html
 . O | Black hole | A region where gravity is so strong that light can't leave.
 . Q | Schwarzschild radius | The size at which a mass becomes a black hole. For Earth, about 9 millimeters. | r = 2GM/c²
@@ -257,7 +257,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Closed timelike curve | A path that loops back into its own past. Possible on paper, with no sign of it in nature.
 
 # 5 | quantum | Quantum | slits | #92307d | The rules of the very small, which work perfectly and make no everyday sense.
-## 5.1 | The first cracks
+## 5.1 | The first cracks | poker | A poker in the fire, a guess that embarrassed the man who made it, and a color that can knock electrons loose.
 - Glowing objects and Planck's guess | | quantum/index.html
 . E | Blackbody radiation | Hot things glow, and the old theory said they should glow infinitely in the ultraviolet.
 . C | Planck constant, h | The size of nature's smallest step. | h = 6.62607015 × 10⁻³⁴ J·s
@@ -273,7 +273,7 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Spectral lines | Each element glows in its own set of exact colors, like a barcode.
 - Matter has a wavelength | | quantum/matter-waves.html
 . Q | De Broglie wavelength | Everything has a wavelength. Yours is far too small to notice. | λ = h / p
-## 5.2 | The rules
+## 5.2 | The rules | catbox | Waves that carry odds, a ball that walks through a wall, and a cat that was meant as an insult.
 - Complex numbers as rotating arrows | b | quantum/arrows.html
 . I | Complex number | A number with a size and an angle. Multiplying means rotating. | e^{iθ} = cos θ + i sin θ
 - The wavefunction and its odds |  | quantum/wavefunction.html
@@ -292,7 +292,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Schrödinger's cat | A joke about a cat, meant to show how strange superposition gets when scaled up.
 . E | Decoherence | Contact with the surroundings washes out quantum blends quickly, which is why you never see the cat blurred.
 . E | Quantum Zeno effect | Check a quantum system often enough and it can't change. A watched pot.
-## 5.3 | Deep dive: the double slit
+## 5.3 | Deep dive: the double slit | tank | Two gaps, three rubber ducks, and light that can add up to darkness.
 - Young's light, early 1800s | | double-slit/index.html
 . X | Double-slit experiment | Two narrow openings, one strange pattern, and more than 200 years of arguments.
 - The stripe lab | | double-slit/lab.html
@@ -312,7 +312,7 @@ window.DIRECTORY_TEXT = String.raw`
 - So what went through? | o | double-slit/what-went-through.html
 . X | Molecule interference | Clumps of thousands of atoms still make quantum stripes.
 . X | Slits in time | In 2023, a film that flashed open twice made stripes in light's color instead of its direction.
-## 5.4 | Entanglement
+## 5.4 | Entanglement | dice | Two coins that always agree, a bet you can't win, a phone that can't ring, and a cat behind one of 16 doors.
 - Two particles, one state | | quantum/entanglement.html
 . E | Entanglement | Two particles can share one state, so their results match up in ways no pre-arranged plan can copy.
 - Einstein's objection | | quantum/einsteins-objection.html
@@ -325,7 +325,7 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Quantum teleportation | Moving a state, not an object, and only with the help of an ordinary message.
 - Quantum computers | | quantum/quantum-computers.html
 . I | Qubit | A bit that can be a blend of 0 and 1 until it's read.
-## 5.5 | What does it mean?
+## 5.5 | What does it mean? | branches | A hundred years on, nobody agrees. Hear four answers, and see how 1,100 physicists voted.
 - The measurement problem | o | quantum/measurement.html
 . I | Measurement problem | The theory says states blend smoothly, yet every measurement gives one answer.
 . T | Copenhagen interpretation | Use the rules, get the odds, and be careful about asking what's "really" going on.
@@ -336,8 +336,26 @@ window.DIRECTORY_TEXT = String.raw`
 - Collapse theories | u | quantum/collapse.html
 . T | Objective collapse | Large quantum blends collapse by themselves. Unlike the others, this can be tested.
 
-# 6 | forces | Forces and particles | quarks | #3f7a26 | What everything is made of, and the four ways it interacts.
-## 6.1 | Inside the atom
+# 6 | matter | Matter | crystal | #9a5528 | Why solids are solid, water is wet, magnets stick, and chips can think.
+## 6.1 | Solids | crystal | Why your hand doesn't sink through the table, and why a paper clip bends but a plate shatters.
+- Why solid things are solid
+- Crystals
+- Why metal bends and glass breaks
+## 6.2 | Liquids and flow | boat | Steel ships float, spinning balls curve, and nobody can fully predict a running tap.
+- Pressure and floating
+- Lift, drag, and flight
+- Turbulence
+## 6.3 | Magnets and superconductors | levitate | What a fridge magnet is up to, and what happens to a wire when it gets cold enough.
+- Why some things are magnetic
+- Superconductors
+- Superfluids and other odd states
+## 6.4 | Chips and lasers | chip | Sand that does arithmetic, and light that marches in step.
+- Conductors, insulators, and the ones in between
+- The transistor
+- Lasers and LEDs
+
+# 7 | forces | Forces and particles | quarks | #3f7a26 | What everything is made of, and the four ways it interacts.
+## 7.1 | Inside the atom | traps | Run a reactor by hand, try to pull a quark loose, and squeeze everyone alive into a sugar cube.
 - The nucleus |  | forces/index.html
 . X | Rutherford's gold foil | A few particles bounced straight back, so atoms must have a tiny hard center.
 . P | Proton and neutron | The nucleus is built from these, and each contains three main quarks.
@@ -351,7 +369,7 @@ window.DIRECTORY_TEXT = String.raw`
 - Fission and fusion |  | forces/fission-fusion.html
 . I | Binding energy | A nucleus weighs less than its parts. The missing mass is the energy that holds it together. | E = Δm c²
 . I | Chain reaction | One split releases neutrons that split more.
-## 6.2 | Quantum fields
+## 7.2 | Quantum fields | neon | Hit a field until a particle falls out, drop some antimatter, and weigh a cup of nothing.
 - Particles as ripples |  | forces/quantum-fields.html
 . T | Quantum field theory | Every electron is a ripple in the same electron field, so they're all identical.
 . T | Quantum electrodynamics | Light and electrons, tested to about ten decimal places or better.
@@ -363,7 +381,7 @@ window.DIRECTORY_TEXT = String.raw`
 - Virtual particles, and what they aren't |  | forces/virtual-particles.html
 . I | Virtual particles | Handy pieces of a calculation. They aren't tiny balls popping in and out.
 . E | Casimir effect | Two metal plates very close together get pushed toward each other in a vacuum.
-## 6.3 | The Standard Model
+## 7.3 | The Standard Model | candies | All of matter on one shelf, a sombrero that gives you weight, and ghosts that walk through a light-year of lead.
 - Quarks and leptons |  | forces/standard-model.html
 . T | Standard Model | Every known particle and three of the four forces in one theory. Gravity isn't included.
 . P | Quarks | Six kinds: up, down, charm, strange, top, bottom.
@@ -375,7 +393,7 @@ window.DIRECTORY_TEXT = String.raw`
 . P | Higgs boson | A ripple in the field that gives many particles their mass. Found at CERN in 2012.
 - Neutrinos that change type |  | forces/neutrinos.html
 . E | Neutrino oscillation | They switch identity in flight, so they must have mass.
-## 6.4 | What it leaves out
+## 7.4 | What it leaves out | fridge | A fridge magnet beats a planet, every particle gets a twin with a silly name, and nobody can explain why you exist.
 - Why is there more matter than antimatter? | o | forces/more-matter.html
 . I | Matter–antimatter asymmetry | The Big Bang should have made equal amounts, which would have wiped each other out.
 - Why is gravity so weak? | o | forces/why-gravity-is-weak.html
@@ -385,8 +403,8 @@ window.DIRECTORY_TEXT = String.raw`
 - One force to unify them | u | forces/unification.html
 . T | Grand unified theories | The forces might merge at extreme energies. The proton decay they predict hasn't been seen.
 
-# 7 | universe | The universe | galaxy | #26346f | Where it all came from, and the 95% of it we can't identify.
-## 7.1 | Expansion
+# 8 | universe | The universe | galaxy | #26346f | Where it all came from, and the 95% of it we can't identify.
+## 8.1 | Expansion | egg | Everything is running away from everything, two pigeons take the blame, and the Big Bang happened where you're sitting.
 - Measuring cosmic distance | b | cosmos/index.html
 . I | Cosmic distance ladder | Each measuring method calibrates the next, from nearby stars out to distant galaxies.
 . I | Parallax | Nearby stars seem to shift as Earth goes around the Sun, which gives their distance.
@@ -402,7 +420,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Age of the universe | About 13.8 billion years.
 - The oldest light |  | cosmos/oldest-light.html
 . O | Cosmic microwave background | The afterglow from when the universe first turned transparent, about 380,000 years in.
-## 7.2 | Stars
+## 8.2 | Stars | beacon | How a heap of gas holds itself up, who cooked the atoms in your arm, and a quarter-inch of scruff that turned out to be a dead star.
 - How stars shine |  | cosmos/stars.html
 . I | Nuclear fusion in stars | Hydrogen squeezes into helium, and a little mass becomes light.
 . I | Hertzsprung–Russell diagram | Plot stars by color and brightness, and their life stories appear.
@@ -413,7 +431,7 @@ window.DIRECTORY_TEXT = String.raw`
 . O | Neutron star | More than the Sun's mass in a ball the size of a city.
 . O | Pulsar | A spinning neutron star that sweeps a beam past us like a lighthouse.
 . L | Chandrasekhar limit | A white dwarf heavier than about 1.4 Suns can't hold itself up.
-## 7.3 | The dark universe
+## 8.3 | The dark universe | pie | Drag something invisible across the sky, wait a year at the bottom of a mine, and question the suspects over the number nobody can agree on.
 - Galaxies spin too fast |  | cosmos/fast-galaxies.html
 . E | Galaxy rotation curves | Outer stars orbit so fast that they should fly off. Vera Rubin's measurements made this hard to ignore.
 - Dark matter | o | cosmos/dark-matter.html
@@ -430,7 +448,7 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Evolving dark energy | Recent galaxy surveys hint that it may be weakening. The evidence isn't settled.
 - Two answers for the expansion rate | o | cosmos/hubble-tension.html
 . I | Hubble tension | Two careful methods disagree about how fast the universe is expanding.
-## 7.4 | Beginning and end
+## 8.4 | Beginning and end | candle | Blow space up faster than light, pick how the universe dies, and jump between bubbles until you find one with people in it.
 - Inflation | u | cosmos/inflation.html
 . T | Cosmic inflation | A tiny instant of enormous growth. It explains a lot, but direct proof is missing.
 - How might it end? | o | cosmos/the-end.html
@@ -438,8 +456,32 @@ window.DIRECTORY_TEXT = String.raw`
 - The multiverse | u | cosmos/multiverse.html
 . I | Multiverse | Other universes beyond ours. It's unclear whether this could ever be tested.
 
-# 8 | edge | The edge | strings | #b83a62 | Where the theories run out and the good arguments start.
-## 8.1 | Where the theories collide
+# 9 | everyday | Everyday world | storm | #0b7fa6 | Weather, planets, bodies, gadgets, and games: the same laws, out in the open.
+## 9.1 | Sky and weather | storm | Where the wind comes from, what a thundercloud is charging, and how a rainbow finds you.
+- Rainbows and halos
+- Wind and storms
+- Lightning
+- Climate and the greenhouse effect
+## 9.2 | Earth and planets | core | A hot core, a drifting crust, and a disk of dust that turned into real estate.
+- Inside the Earth
+- Earthquakes
+- How planets form
+## 9.3 | Life and the body | ant | Why ants can fall off a skyscraper, and how you see, hear, and stay warm.
+- Why size matters
+- How you see and hear
+- The body as an engine
+## 9.4 | Machines and gadgets | oven | What's going on inside the things you own, from the microwave to the map on your phone.
+- The microwave oven
+- GPS
+- The power grid
+- Seeing inside you: X-rays and MRI
+## 9.5 | Music and sport | guitar | Why a violin isn't a flute, and why a curveball curves.
+- Musical instruments
+- Curveballs and golf dimples
+- Bicycles
+
+# 10 | edge | The edge | strings | #b83a62 | Where the theories run out and the good arguments start.
+## 10.1 | Where the theories collide | gears | Zoom past everything anyone has ever seen, throw your tea in a black hole, and try to unburn a book.
 - Why gravity and quantum clash | o | edge/index.html
 . I | Quantum gravity | Our two best theories give nonsense when combined at the smallest scales.
 . I | Problem of time | Quantum theory uses an outside clock. General relativity says there isn't one.
@@ -450,7 +492,7 @@ window.DIRECTORY_TEXT = String.raw`
 . Q | Black hole entropy | A black hole's entropy grows with its surface area, not its volume. | S = k c³ A / 4Għ
 - Do black holes destroy information? | o | edge/information.html
 . I | Black hole information paradox | Quantum theory says information survives. Hawking's calculation says it doesn't.
-## 8.2 | Candidate theories
+## 10.2 | Candidate theories | mail | Zoom in until space turns to chain mail, find a hidden dimension on a garden hose, and read the universe off a soup can.
 - String theory | u | edge/strings.html
 . T | String theory | Every particle is a tiny vibrating string, in a universe with extra dimensions.
 - Loop quantum gravity | u | edge/loop-gravity.html
@@ -460,7 +502,7 @@ window.DIRECTORY_TEXT = String.raw`
 - The universe as a hologram | u | edge/hologram.html
 . I | Holographic principle | Everything inside a region might be described by information on its boundary.
 . T | AdS/CFT correspondence | A worked example of holography, in a universe that isn't shaped like ours.
-## 8.3 | How science decides
+## 10.3 | How science decides | hammer | Shoot at a barn, find out why two chemists should have been dead, and screw in the cable that nearly sank Einstein.
 - How a theory gets tested | b | edge/testing.html
 . I | Falsifiability | A useful theory says what would prove it wrong.
 . I | Five sigma | The usual bar for claiming a particle discovery: about a 1 in 3.5 million fluke.
@@ -468,7 +510,7 @@ window.DIRECTORY_TEXT = String.raw`
 . X | Cold fusion claim | Announced in 1989 and never reliably repeated.
 - The neutrinos that seemed to beat light | x | edge/fast-neutrinos.html
 . X | OPERA neutrino anomaly | In 2011 neutrinos appeared to beat light. A loose fiber-optic cable was a big part of it.
-## 8.4 | New findings
+## 10.4 | New findings | logbook | A corkboard of everything new since late 2024, how solid each one is, and six bets for you to seal.
 - A running log of results that changed a page |  | edge/new-findings.html
 `;
 /* ---------- parser ---------- */
@@ -482,7 +524,7 @@ window.DIRECTORY_TEXT = String.raw`
     // "|ψ|²" lives inside a formula, so only split on spaced bars
     const f = m[2].split(/ \|(?= |$)/).map(s => s.trim());
     if (m[1] === "#") parts.push(part = { n: f[0], id: f[1], title: f[2], img: f[3], color: f[4], pitch: f[5], ch: [] });
-    else if (m[1] === "##") part.ch.push(ch = { n: f[0], title: f[1], part, pages: [] });
+    else if (m[1] === "##") part.ch.push(ch = { n: f[0], title: f[1], img: f[2] || "", text: f[3] || "", part, pages: [] });
     else if (m[1] === "-") ch.pages.push(pg = { title: f[0], tag: (f[1] || "")[0] || "", url: f[2] || "", ch, part, items: [] });
     else pg.items.push({ kind: f[0], kindName: KIND[f[0]], name: f[1], text: f[2], formula: f[3] || "", page: pg, ch, part, id: slug(f[1]) });
   }
