@@ -258,23 +258,23 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 5 | quantum | Quantum | slits | #92307d | The rules of the very small, which work perfectly and make no everyday sense.
 ## 5.1 | The first cracks
-- Glowing objects and Planck's guess
+- Glowing objects and Planck's guess | | quantum/index.html
 . E | Blackbody radiation | Hot things glow, and the old theory said they should glow infinitely in the ultraviolet.
 . C | Planck constant, h | The size of nature's smallest step. | h = 6.62607015 × 10⁻³⁴ J·s
 . L | Planck's law | Energy comes in packets sized by the light's frequency. | E = h f
 . L | Wien's law | Hotter objects glow bluer. | λ max = b / T
 . L | Stefan–Boltzmann law | Double the temperature and an object radiates 16 times the power. | P = σ A T⁴
-- Light knocks electrons loose
+- Light knocks electrons loose | | quantum/photoelectric.html
 . E | Photoelectric effect | Dim blue light can free electrons when bright red light can't. This won Einstein his Nobel Prize. | K = h f − φ
 . P | Photon | A single packet of light.
 . E | Compton scattering | X-rays bounce off electrons like billiard balls.
-- Bohr's atom, right for the wrong reasons
+- Bohr's atom, right for the wrong reasons | | quantum/bohr.html
 . T | Bohr model | Electrons on fixed orbits. It gets hydrogen's colors right, but the orbits aren't real.
 . E | Spectral lines | Each element glows in its own set of exact colors, like a barcode.
-- Matter has a wavelength
+- Matter has a wavelength | | quantum/matter-waves.html
 . Q | De Broglie wavelength | Everything has a wavelength. Yours is far too small to notice. | λ = h / p
 ## 5.2 | The rules
-- Complex numbers as rotating arrows | b
+- Complex numbers as rotating arrows
 . I | Complex number | A number with a size and an angle. Multiplying means rotating. | e^{iθ} = cos θ + i sin θ
 - The wavefunction and its odds
 . Q | Schrödinger equation | How a quantum state changes with time. | iħ ∂ψ/∂t = Ĥψ
