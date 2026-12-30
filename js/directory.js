@@ -139,10 +139,10 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Interference | Two waves can add up or cancel out. Noise-canceling headphones use the second one.
 . E | Diffraction | Waves spread out after squeezing through a gap, more so when the gap is small.
 . I | Fourier analysis | Any wiggle can be built from plain waves added together.
-- Sound and the Doppler effect
+- Sound and the Doppler effect |  | light/sound.html
 . E | Doppler effect | A siren sounds higher coming toward you and lower going away.
 . E | Sonic boom | Outrun your own sound and it piles up into one sharp crack.
-- Standing waves
+- Standing waves |  | light/standing.html
 . E | Harmonics | Only waves that fit the string survive. That's where musical notes come from. | f = n v / 2L
 ## 3.2 | How light behaves
 - Reflection and bending
