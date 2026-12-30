@@ -7,13 +7,13 @@
 window.DIRECTORY_TEXT = String.raw`
 # 1 | motion | Motion and gravity | cradle | #d9431c | Why things move, stop, spin, fall, and orbit.
 ## 1.1 | Before Newton
-- Why Aristotle seemed right | x
+- Why Aristotle seemed right | x | before/index.html
 . T | Natural motion | The old idea that things move only while pushed, and heavy things fall faster. It matches daily life because friction hides the truth.
-- Galileo's ramps
+- Galileo's ramps |  | before/ramps.html
 . L | Law of falling bodies | Without air, everything falls the same way, and the distance grows with the square of the time. | d = ½ g t²
 . X | Hammer and feather on the Moon | In 1971 Apollo 15 astronaut David Scott dropped both. They landed together.
 . C | Acceleration of gravity, g | Near the ground, falling adds about 9.8 meters per second of speed every second. | g ≈ 9.8 m/s²
-- You can't feel steady motion
+- You can't feel steady motion |  | before/steady.html
 . I | Galilean relativity | Below deck on a smooth ship, no experiment tells you whether you're moving.
 . I | Reference frame | The point of view you measure from. Most arguments about motion are really about this.
 ## 1.2 | Newton's laws
