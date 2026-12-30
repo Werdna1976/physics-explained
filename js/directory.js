@@ -84,9 +84,9 @@ window.DIRECTORY_TEXT = String.raw`
 - Pendulums and springs |  | laws/pendulum.html
 . E | Simple harmonic motion | The rhythm of anything pulled back in proportion to how far it has moved. | T = 2π√(L/g)
 . E | Resonance | Push a swing in time with its own rhythm and small pushes add up.
-- Least action | b
+- Least action | b | laws/least-action.html
 . L | Principle of least action | Of all the paths something could take, nature picks one that balances a single quantity called the action. | δS = 0
-- Why symmetry means something is conserved | b
+- Why symmetry means something is conserved | b | laws/symmetry.html
 . L | Noether's theorem | Every smooth symmetry comes with a conserved quantity. Laws that don't change over time give you energy conservation.
 
 # 2 | heat | Heat and chance | gas | #c97a00 | Trillions of tiny collisions, and why time seems to run one way.
