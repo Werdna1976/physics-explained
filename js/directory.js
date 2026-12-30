@@ -58,14 +58,14 @@ window.DIRECTORY_TEXT = String.raw`
 - The gyroscope that won't fall | | spin/gyroscope.html
 . E | Precession | A tilted spinning top circles slowly where a still one would topple.
 ## 1.5 | Gravity and orbits
-- The apple and the Moon
+- The apple and the Moon |  | gravity/index.html
 . L | Newton's law of gravity | Everything pulls on everything. Double the distance and the pull drops to a quarter. | F = G m₁m₂ / r²
 . C | Gravitational constant, G | The number that sets gravity's strength. Cavendish's 1798 experiment made it measurable. | G ≈ 6.67 × 10⁻¹¹
-- Newton's cannonball
+- Newton's cannonball |  | gravity/cannonball.html
 . I | Orbit | Falling around the Earth: moving sideways fast enough that the ground curves away beneath you.
 . I | Escape velocity | The launch speed needed to coast away for good. For Earth it's about 11.2 km/s. | v = √(2GM/r)
 . E | Weightlessness | Astronauts float because they're falling together with their ship. Gravity up there is still strong.
-- Kepler's ellipses
+- Kepler's ellipses |  | gravity/kepler.html
 . L | Kepler's first law | Planets move in ellipses with the Sun at one focus.
 . L | Kepler's second law | A planet sweeps out equal areas in equal times, so it moves faster when closer in.
 . L | Kepler's third law | Bigger orbits take longer, in a strict pattern. | T² ∝ a³
