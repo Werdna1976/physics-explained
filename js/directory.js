@@ -338,17 +338,17 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 6 | forces | Forces and particles | quarks | #3f7a26 | What everything is made of, and the four ways it interacts.
 ## 6.1 | Inside the atom
-- The nucleus
+- The nucleus |  | forces/index.html
 . X | Rutherford's gold foil | A few particles bounced straight back, so atoms must have a tiny hard center.
 . P | Proton and neutron | The nucleus is built from these, and each contains three main quarks.
-- The strong force
+- The strong force |  | forces/strong-force.html
 . I | Strong force | Holds quarks together and nuclei along with them. It's the strongest of the four.
 . E | Color confinement | Pull two quarks apart and the energy makes new ones. You never see one alone.
-- Radioactivity and the weak force
+- Radioactivity and the weak force |  | forces/radioactivity.html
 . L | Radioactive decay law | No one can say when one atom will decay, but half of any large batch goes in a fixed time. | N = N₀ e^{−λt}
 . I | Weak force | Changes one kind of quark into another. It helps the Sun burn.
 . I | Alpha, beta, and gamma | Three kinds of radiation: stopped by paper, by thin metal, or by thick lead.
-- Fission and fusion
+- Fission and fusion |  | forces/fission-fusion.html
 . I | Binding energy | A nucleus weighs less than its parts. The missing mass is the energy that holds it together. | E = Δm c²
 . I | Chain reaction | One split releases neutrons that split more.
 ## 6.2 | Quantum fields
