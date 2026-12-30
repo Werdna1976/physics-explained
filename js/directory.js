@@ -387,9 +387,20 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Time crystal | A pattern that repeats in time.
 . I | Supersolid | A crystal that flows through itself.
 ## 6.4 | Chips and lasers | chip | Sand that does arithmetic, and light that marches in step.
-- Conductors, insulators, and the ones in between
-- The transistor
-- Lasers and LEDs
+- Conductors, insulators, and the ones in between |  | matter/conductors.html
+. I | Energy bands | In a solid, the energies electrons can have spread into bands with gaps between them. The gap decides who conducts.
+. L | Ohm's law | Push twice as hard and twice the current flows. | V = I R
+. I | Semiconductor | A material with a small gap. Heat, light, or a pinch of the right atoms lets it conduct.
+. I | Doping | Adding a few foreign atoms per million to supply extra electrons, or missing ones called holes.
+- The transistor |  | matter/transistor.html
+. I | Transistor | A switch with no moving parts, worked by electricity. Bell Labs, 1947.
+. I | Logic gate | A few switches wired to answer a yes-or-no question.
+. I | Moore's law | The number of transistors on a chip doubled about every two years. A trend, not a law of nature.
+- Lasers and LEDs |  | matter/lasers.html
+. I | Stimulated emission | Light passing a charged-up atom makes it add an exact copy. Einstein, 1917.
+. O | Laser | Light of one color, all in step. Theodore Maiman's ruby was first, in 1960.
+. O | LED | Electrons and holes meet at a border and give off light. The size of the gap sets the color.
+. I | Population inversion | More atoms charged up than not, which a laser needs.
 
 # 7 | forces | Forces and particles | quarks | #3f7a26 | What everything is made of, and the four ways it interacts.
 ## 7.1 | Inside the atom | traps | Run a reactor by hand, try to pull a quark loose, and squeeze everyone alive into a sugar cube.
