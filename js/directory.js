@@ -69,9 +69,9 @@ window.DIRECTORY_TEXT = String.raw`
 . L | Kepler's first law | Planets move in ellipses with the Sun at one focus.
 . L | Kepler's second law | A planet sweeps out equal areas in equal times, so it moves faster when closer in.
 . L | Kepler's third law | Bigger orbits take longer, in a strict pattern. | T² ∝ a³
-- Tides
+- Tides |  | gravity/tides.html
 . E | Tidal force | The Moon pulls the near side of Earth harder than the far side, stretching the oceans both ways.
-- Three bodies and chaos
+- Three bodies and chaos |  | gravity/chaos.html
 . I | Three-body problem | Two orbiting bodies are easy. Add a third and there's no general tidy formula.
 . I | Chaos | Tiny differences at the start grow until prediction fails, even though every rule is exact.
 . O | Lagrange points | Five spots where a small object can keep pace with two larger ones. The Webb telescope orbits near one.
