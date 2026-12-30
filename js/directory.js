@@ -117,17 +117,17 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Brownian motion | Pollen specks jitter because unseen molecules hit them. Einstein's 1905 analysis helped prove atoms are real.
 . C | Avogadro's number | The number of particles in a mole. | 6.022 × 10²³
 ## 2.3 | Entropy
-- Counting arrangements
+- Counting arrangements |  | heat/entropy.html
 . I | Entropy | A count of how many hidden arrangements look the same from outside. Messy has far more than tidy. | S = k ln W
 . C | Boltzmann constant | The exchange rate between temperature and energy. | k = 1.380649 × 10⁻²³ J/K
-- The second law
+- The second law |  | heat/second-law.html
 . L | Second law of thermodynamics | Total entropy in an isolated system doesn't go down. Eggs scramble but don't unscramble. | ΔS ≥ 0
 . L | Third law of thermodynamics | You can approach absolute zero but never reach it in a finite number of steps.
 . C | Absolute zero | The coldest possible temperature. | 0 K = −273.15 °C
-- Maxwell's demon
+- Maxwell's demon |  | heat/demon.html
 . I | Maxwell's demon | A tiny doorman sorting fast molecules from slow ones seems to beat the second law, until you count the cost of its memory.
 . L | Landauer's principle | Erasing one bit of information must give off a minimum amount of heat. | E ≥ k T ln 2
-- Why does time have a direction? | o
+- Why does time have a direction? | o | heat/arrow.html
 . I | Arrow of time | The basic laws barely care which way time runs. The one-way feel traces back to a very orderly early universe, which nobody has explained.
 
 # 3 | light | Light and fields | prism | #0d7a6c | What light is, and how electricity and magnetism turned out to be one thing.

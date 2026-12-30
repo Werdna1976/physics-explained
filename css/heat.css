@@ -1,2 +1,4 @@
 .hero{background:#4d2c00}.film{background:#fff1d6}.film canvas{width:100%;aspect-ratio:16/9;touch-action:pan-y}.ages{background:#371f00;flex-wrap:wrap}.ages .ctl{flex:1 1 11rem;color:#fff}.ages .ctl output{color:#ffc545}.film .ages>button{display:inline-flex;align-items:center;color:#4d2c00}.tell .cap{color:#ffe0b0}.tell a{color:#ffc545}.tell .chips button{color:var(--ink)}.dark .ctl output{color:#ffd98a}.dark .say{color:var(--ink)}.eq.f{font-size:1.35rem}
 .rd b{display:block;font:800 clamp(1.5rem,2.2vw,2.7rem)/1.1 var(--slab);color:#ffc545}.rd{color:#ffe6c4;font-weight:600}
+.lab.dark p:not(.say) a{color:#ffd98a}
+.rd sup{font-size:.55em;line-height:0;vertical-align:.75em}
