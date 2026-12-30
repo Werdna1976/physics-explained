@@ -299,23 +299,19 @@ window.DIRECTORY_TEXT = String.raw`
 . Q | Coherence | Waves that keep the same rhythm long enough to make steady stripes. Two separate lamps don't.
 - Stripes, talked through | | double-slit/math.html
 . L | Double-slit equation | Stripes spread out with longer waves, a farther screen, or slits that sit closer together. | spacing = λ L / d
-- Very dim light, 1909
-- Electrons do it too, 1961
-- One at a time, 1974 and 1989
+- One at a time, 1909 to 2013 | | double-slit/one-at-a-time.html
 . I | Wave–particle duality | It travels like a wave and lands like a dot.
-- Closing a slit on command, 2013
-- Which slit was it?
+. X | Single-electron interference | Electrons sent one by one still build up stripes. Filmed in Italy in the 1970s and in Japan in 1989.
+. X | Controlled double slit | In 2013, a sliding shutter opened and closed the two slits while electrons went through one at a time.
+- Which slit was it? | | double-slit/which-slit.html
 . I | Which-path information | Any lasting record of the route erases the stripes. A person looking isn't required.
 . I | Complementarity | The clearer the path, the fainter the stripes.
-- Einstein's floating slits, 2025
-- The quantum eraser
+. X | Einstein's floating slits | Single atoms stood in for the slits in 2025. The more an atom gave away the path, the weaker the stripes.
 . X | Quantum eraser | Erase the path record and the stripes can be recovered, once you sort the hits.
-- Deciding late
 . X | Delayed-choice experiment | Choose what to measure after the particle has passed the slits. It still doesn't change the past.
-- Bigger and bigger
+- So what went through? | o | double-slit/what-went-through.html
 . X | Molecule interference | Clumps of thousands of atoms still make quantum stripes.
-- Slits in time, 2023
-- So what went through? | o
+. X | Slits in time | In 2023, a film that flashed open twice made stripes in light's color instead of its direction.
 ## 5.4 | Entanglement
 - Two particles, one state
 . E | Entanglement | Two particles can share one state, so their results match up in ways no pre-arranged plan can copy.
