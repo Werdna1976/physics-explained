@@ -31,3 +31,10 @@
 
 /* wide screens have room to spare beside the opening exhibit */
 @media(min-width:1700px) and (min-height:950px){.tell p{font-size:1.42rem;line-height:1.5}.tell .cap{font-size:1.18rem}.tell{gap:1.15rem}[data-page="gravity/tides.html"] .tell p,[data-page="laws/symmetry.html"] .tell p,[data-page="gravity/kepler.html"] .tell p,[data-page="laws/least-action.html"] .tell p,[data-page="double-slit/index.html"] .tell p,[data-page="gravity/index.html"] .tell p{font-size:1.22rem}}
+
+/* "Said another way" (built by extra.py) */
+.ways .panel ul{list-style:none;margin:0;padding:0}.ways .panel li{margin:0 0 .75rem;line-height:1.5}.ways .panel li:last-child{margin-bottom:0}
+.ways .foggy{background:var(--deep);color:#fff}.ways .foggy h3{color:#fff}.ways .foggy p{line-height:1.6;margin:0}
+.look a{font-weight:700;color:var(--deep)}.look a[target]::after{content:" \2197";font-weight:400}.look span{display:block;color:var(--soft);font-size:.96em}
+.look .on{font-weight:700;margin:1.1rem 0 .4rem;border-top:1px solid #141a331f;padding-top:.9rem}.look .on+ul li{margin-bottom:.35rem}
+.dare{background:#ffe9b0;color:#141a33;border-radius:1rem;padding:1.1rem 1.6rem;margin:1.4rem 0 0;line-height:1.55;max-width:none}
