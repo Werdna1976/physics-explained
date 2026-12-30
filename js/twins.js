@@ -28,7 +28,7 @@ window.TW = {
   },
   HOME: "#d9431c", SHIP: "#d98a00", LIGHT: "#8b93b8", INK: "#141a33",
   dot(x, X, Y, r, c, ring) { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = c; x.fill(); if (ring) { x.lineWidth = 2.5; x.strokeStyle = ring; x.stroke(); } },
-  line(x, pts, c, w, dash) { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.strokeStyle = c; x.lineWidth = w; x.lineCap = x.lineJoin = "round"; x.setLineDash(dash || []); x.stroke(); x.setLineDash([]); },
+  line(x, pts, c, w, dash) { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.strokeStyle = c; x.lineWidth = w; x.lineCap = x.lineJoin = "round"; const keep = x.getLineDash(); if (dash) x.setLineDash(dash); x.stroke(); x.setLineDash(keep); },
   text(x, s, X, Y, c, size = 15, al = "left", wt = 600) { x.font = `${wt} ${size}px Figtree, "Segoe UI", sans-serif`; x.fillStyle = c; x.textAlign = al; x.textBaseline = "middle"; x.fillText(s, X, Y); },
   /* standard spacetime diagram frame. returns mapping functions */
   frame(x, W, H, T, L, o = {}) {
