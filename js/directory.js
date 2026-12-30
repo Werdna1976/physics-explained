@@ -549,10 +549,23 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Evaporative cooling | Sweat only cools you if it dries.
 . O | ATP synthase | A spinning motor in your cells that recharges your fuel.
 ## 9.4 | Machines and gadgets | oven | What's going on inside the things you own, from the microwave to the map on your phone.
-- The microwave oven
-- GPS
-- The power grid
-- Seeing inside you: X-rays and MRI
+- The microwave oven |  | everyday/microwave.html
+. O | Magnetron | The radar tube in your oven that makes the microwaves.
+. I | Dielectric heating | Waves twist water molecules back and forth, and the jostling is heat.
+. O | Faraday cage | A metal box, or a mesh with small holes, that waves can't get through.
+- GPS |  | everyday/gps.html
+. I | Finding a position from clocks | A time difference is a distance. Four satellites give you where and when.
+. E | Relativity in GPS | The satellites' clocks gain 38 millionths of a second a day.
+. X | Tracking Sputnik, 1957 | Two physicists found its orbit from the way its beep changed pitch.
+- The power grid |  | everyday/grid.html
+. I | High-voltage transmission | Push hard and send a trickle, and the wire stays cool. | loss = current² × resistance
+. I | Grid frequency | All the generators turn together, 60 times a second. If they slow down, someone's short.
+. E | Cascading blackout | One line drops out, its load jumps to the next, and that one goes too.
+. I | Duck curve | What solar panels do to dinnertime.
+- Seeing inside you: X-rays and MRI |  | everyday/xray.html
+. X | Röntgen's X-rays, 1895 | A screen lit up across a dark room, and then he saw his own bones.
+. I | CT scan | Shadows from every side, and enough arithmetic to turn them into a slice.
+. E | Magnetic resonance | Hydrogen in a magnet answers to one radio note. That's an MRI.
 ## 9.5 | Music and sport | guitar | Why a violin isn't a flute, and why a curveball curves.
 - Musical instruments
 - Curveballs and golf dimples
