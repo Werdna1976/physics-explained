@@ -523,9 +523,18 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Climate sensitivity | How much warmer it gets when carbon dioxide doubles: about 5°F, probably between 4.5 and 7.
 . X | Foote's experiment, 1856 | Jars of gas in the sun. The carbon dioxide one got hottest.
 ## 9.2 | Earth and planets | core | A hot core, a drifting crust, and a disk of dust that turned into real estate.
-- Inside the Earth
-- Earthquakes
-- How planets form
+- Inside the Earth |  | everyday/inside-earth.html
+. O | Inner core | A ball of solid iron the size of Pluto, as hot as the surface of the Sun. The squeeze keeps it solid.
+. I | Plate tectonics | The Earth's shell is in pieces that slide about as fast as your fingernails grow.
+. I | Shadow zone | The part of the world that an earthquake's waves can't reach. It's how we found the core.
+- Earthquakes |  | everyday/earthquakes.html
+. I | Elastic rebound | Rock bends for a century, then snaps back in a minute.
+. Q | Moment magnitude | How big a quake is, from how much rock moved and how far. | one step up = 32 times the energy
+. I | P and S waves | The fast push arrives first, the slow shake second. The gap tells you how far away it was.
+- How planets form |  | everyday/planets.html
+. I | Snow line | The distance from a star where water freezes. Giants form past it.
+. I | Giant impact | Something the size of Mars hit the young Earth, and the Moon is made of what flew off.
+. I | Meter barrier | Boulders break when they collide, so nobody's sure how planets get past that size.
 ## 9.3 | Life and the body | ant | Why ants can fall off a skyscraper, and how you see, hear, and stay warm.
 - Why size matters
 - How you see and hear

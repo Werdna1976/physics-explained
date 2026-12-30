@@ -88,4 +88,34 @@ def tucked():
     box((.22,2.72,.18),(-.62,0,1.17),w,None,.08)
     t=empty((-.52,-.72,1.72)); t.rotation_euler=(.9,.25,-.3); rod((0,0,0),(0,0,.85),.055,mat('#eef6ff',.08,coat=1),t); rod((0,-.045,.05),(0,-.045,.62),.018,mat('#ff2a1a',.3,emit=2),t)
 
+def fault():
+    studio(W,A,(0,0,1.15),(-3.6,-9.8,5.4),54,1000,.6)
+    gr=mat('#5fae4c',.8); so=mat('#a8693a',.85); dk=mat('#6a4024',.85); rk=mat('#c98a5a',.85); hot=mat('#ff6a1e',.4,emit=5); w=mat('#fff4e2',.6); rd=mat('#d9431c',.45,coat=.3); rn=mat('#59617a',.7); wd=mat('#b87a3c',.5); ln=mat('#ffe9a0',.5)
+    for s,dy in((-1,.55),(1,-.55)):
+        x=s*1.36
+        for z,h,m in((.22,.42,dk),(.58,.30,rk),(.90,.34,so),(1.14,.14,gr)): box((2.6,3.0,h),(x,dy*.6,z),m,None,.03)
+        box((2.6,.62,.03),(x,dy*.6+.15,1.22),rn,None,.005)
+        for k in range(5): box((.30,.05,.02),(x-1.04+k*.52,dy*.6+.15,1.245),ln,None,.004)
+        for k in range(6): xx=x-1.1+k*.44; cyl(.035,.34,(xx,dy*.6-1.05,1.36),wd,None,bev=.005)
+        for z in(1.36,1.46): box((2.45,.03,.05),(x,dy*.6-1.05,z),wd,None,.005)
+        for px,py,sz in(((s*2.2),1.0,.9),((s*1.0),1.15,.7)): 
+            cyl(.05,.3,(px,dy*.6+py,1.32),dk,None,bev=.005)
+            for q in range(3): cyl(.30*sz*(1-q*.22),.40*sz,(px,dy*.6+py,1.55+q*.24*sz),mat('#2f7a4a',.7),None,(0,0,0),.02,.02,20)
+    box((.09,3.6,.9),(0,0,.52),hot,None,.02); glow((0,-1.9,.6),30,(1,.45,.15))
+    for s,dy in((-1,.33),(1,-.33)):
+        e=empty((s*.36,dy-.55,1.21)); e.rotation_euler=(0,s*.13,0); box((.60,.62,.55),(0,0,.27),w,e,.02)
+        P=[(-.36*s,.50),(.34*s,.96),(.34*s,.84),(-.36*s,.40)] if s>0 else [(.36*-1,.50),(.30,.96),(.30,.84),(-.36,.40)]
+        o=box((.86,.80,.09),(s*.06,0,.76),rd,e,.02,(0,s*.62,0)); box((.16,.03,.18),(s*.10,-.32,.32),ln,e,.005)
+def nursery():
+    studio('#161f45','#8a9ae8',(0,0,1.35),(0,-10.2,6.0),50,520,.32)
+    e=empty((0,.2,1.25)); e.rotation_euler=(.10,.10,0); st=mat('#ffd25a',.4,emit=9); sph(.52,(0,0,0),st,e); glow((0,.2,1.9),260,(1,.72,.35)); glow((0,-.9,1.7),60,(1,.72,.35))
+    R=random.Random(2); C=['#ffb060','#f08a4a','#d86a5a','#b86a8a','#8a78b8','#6a8ad0','#7ab0e0']
+    M=[mat(c,.8,emit=.12) for c in C]
+    for i in range(1500):
+        r=R.uniform(.85,3.3)
+        if abs(r-1.55)<.13 or abs(r-2.45)<.17: continue
+        a=R.uniform(0,6.283); k=min(6,int((r-.85)/2.45*7)); sph(R.choice((.022,.03,.04,.055,.075)),(math.cos(a)*r,math.sin(a)*r,R.gauss(0,.035)),M[k],e,seg=8)
+    sph(.15,(math.cos(-1.2)*1.55,math.sin(-1.2)*1.55,0),mat('#4aa8f0',.35,coat=.5),e)
+    p=(math.cos(-2.2)*2.45,math.sin(-2.2)*2.45,0); sph(.29,p,mat('#f0b070',.45,coat=.3),e); tor(.45,.035,p,mat('#ffe2b0',.5),e,(.5,.2,0))
+
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)
