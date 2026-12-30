@@ -469,7 +469,7 @@ window.DIRECTORY_TEXT = String.raw`
 - The neutrinos that seemed to beat light | x | edge/fast-neutrinos.html
 . X | OPERA neutrino anomaly | In 2011 neutrinos appeared to beat light. A loose fiber-optic cable was a big part of it.
 ## 8.4 | New findings
-- A running log of results that changed a page
+- A running log of results that changed a page |  | edge/new-findings.html
 `;
 /* ---------- parser ---------- */
 (function () {
