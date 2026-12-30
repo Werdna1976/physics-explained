@@ -293,8 +293,12 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Decoherence | Contact with the surroundings washes out quantum blends quickly, which is why you never see the cat blurred.
 . E | Quantum Zeno effect | Check a quantum system often enough and it can't change. A watched pot.
 ## 5.3 | Deep dive: the double slit
-- Young's light, early 1800s
+- Young's light, early 1800s | | double-slit/index.html
 . X | Double-slit experiment | Two narrow openings, one strange pattern, and more than 200 years of arguments.
+- The stripe lab | | double-slit/lab.html
+. Q | Coherence | Waves that keep the same rhythm long enough to make steady stripes. Two separate lamps don't.
+- Stripes, talked through | | double-slit/math.html
+. L | Double-slit equation | Stripes spread out with longer waves, a farther screen, or slits that sit closer together. | spacing = λ L / d
 - Very dim light, 1909
 - Electrons do it too, 1961
 - One at a time, 1974 and 1989

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The double slit: Young's light</title>
+<meta name="claude:search" content="Illustrated introduction to the original double slit experiment: a 3D ripple tank film, paintballs versus waves, a draggable path-difference exhibit, the real history of Thomas Young, and common questions.">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/twins.css">
+<style>.hero{background:#1a1140}.film{background:#0b1c52}.ages{background:#130c33}.tell .cap{color:#d9d0f5}.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2rem;margin:2.2rem 0 0;padding:0;list-style:none}.tl li{border-top:4px solid #ffc545;padding-top:.8rem;font-size:.97rem;line-height:1.45}.tl b{display:block;font:800 1.7rem/1.1 var(--slab);color:#ffc545;margin-bottom:.3rem}@media(max-width:1200px){.tl{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.tl{grid-template-columns:minmax(0,1fr)}}</style>
+</head><body data-root="../" data-page="double-slit/index.html"><main>
+<div class="hero">
+ <div class="film"><video id="vid" src="../img/tank.mp4" poster="../img/tank.jpg" muted loop playsinline preload="auto" aria-label="Clay-style ripple tank. Waves pass two gaps in a wall and cross. Two rubber ducks bob up and down while a third stays almost still, and Thomas Young looks on"></video>
+  <div class="ages"><div class="age h"><b>2×</b>the height where crest meets crest</div><button id="play">Pause</button><div class="age s"><b>0</b>where crest meets dip</div></div></div>
+ <div class="tell"><h1>Light plus light can make darkness</h1>
+  <p>Send waves at a wall with two gaps. Ripples spread from each gap and cross. In some places they lift together and a duck gets a wild ride. In others, one lifts while the other drops, and the duck on the left just sits there.</p>
+  <p>Around 1800, Thomas Young claimed that light does this too. If he was right, light through two narrow slits shouldn't make two bright lines. It should make a whole row of stripes.</p>
+  <canvas id="h" role="img" aria-label="Two bright lines, which you might expect, compared with the row of stripes that really appears"></canvas>
+  <p class="cap">The dark stripes are the shocking part. Cover one slit, and light arrives there. Open it again, and those spots go dark.</p></div>
+</div>
+
+<section class="wrap" id="paint" data-nav="Paintballs or waves?"><h2>Paintballs or waves?</h2><p class="lead">In Young's day, the respectable view came from Isaac Newton: light is a stream of tiny particles. Here's how to tell the two ideas apart. Fire both at the same wall.</p>
+ <div class="lab" style="margin-top:1.4rem"><canvas class="cv-xl" id="pc" role="img" aria-label="Paintballs or waves passing through a wall with two slits, with the pattern building up on a screen"></canvas>
+ <div class="side"><div class="chips" id="pm" role="group" aria-label="What to send"><button data-m="paint" aria-pressed="false">Send paintballs</button><button data-m="wave" aria-pressed="true">Send waves</button></div>
+  <div class="chips" id="ps" role="group" aria-label="Which slits are open"><button data-s="2" aria-pressed="true">Both slits open</button><button data-s="1" aria-pressed="false">Cover one slit</button></div>
+  <p class="say" id="psay" aria-live="polite"></p>
+  <h3>The test that matters</h3><p>Opening a second slit gives paint another way through. It can only add paint. No spot ever gets less.</p><p>Waves can add up to more than either one alone, or to nothing. Find a dark stripe, cover one slit, and watch that spot light up.</p>
+  <div class="cheat" style="margin-top:0"><h3>Where this picture cheats</h3><p>Real light waves are around 2,000 to a millimeter. These are blown up enormously so you can see them. Light isn't water, either. What rises and falls is an electric and magnetic field, and nothing is moving up and down in space.</p></div></div></div></section>
+
+<section class="tinted" id="why" data-nav="Why a stripe goes there"><div class="wrap"><h2>Why a stripe goes there</h2><p class="lead">Drag the yellow point up and down the screen. Both waves leave the slits in step. What matters is how much farther one has to walk.</p>
+ <div class="lab" style="margin-top:1.4rem"><canvas class="cv-xl" id="wc" style="touch-action:none;cursor:ns-resize" tabindex="0" role="img" aria-label="Two waves travel from the slits to a point you choose on the screen"></canvas>
+ <div class="side"><canvas id="ws" style="width:100%;height:15rem" role="img" aria-label="The two waves arriving at the chosen point and their sum"></canvas>
+  <div class="big"><div style="background:#5a2a98"><b id="wx"></b>wavelengths farther from one slit</div><div style="background:#a86700"><b id="wb"></b>as bright as one slit alone</div></div>
+  <p class="say" id="wsay" aria-live="polite"></p>
+  <div class="chips" id="wj"><button data-n="0">Middle</button><button data-n="0.5">First dark stripe</button><button data-n="1">Next bright one</button></div>
+  <p>That's the whole secret. <strong>A whole number of wavelengths extra gives a bright stripe. Half a wavelength out gives a dark one.</strong> Everything else is bookkeeping.</p></div></div></div></section>
+
+<section class="dark" id="young" data-nav="What Young really did"><div class="wrap"><h2>What Young really did</h2>
+ <div class="two" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:1.2rem"><div class="rnd"><img src="../img/card.jpg" alt="Clay-style Thomas Young holds a card edge-on in a thin sunbeam from a hole in a shutter. Stripes appear on a paper screen"></div>
+ <div><p>The experiment with his name on it is a little different from the one he showed people. In November 1803 he told the Royal Society about a test you could repeat "whenever the sun shines".</p>
+  <p>He made a pinhole in a window shutter and used a mirror to send a thin sunbeam across the room. Then he held a strip of card in it, about a thirtieth of an inch wide, so light passed on both sides. Colored stripes appeared in the card's shadow.</p>
+  <p>Then came the clever step. He blocked the light on one side of the card, and the stripes inside the shadow vanished, even though the other side was untouched. It took both.</p>
+  <p>The two slits turn up in his printed lectures of 1807, described in general terms. Historians still argue about whether he ran that version or only explained it.</p>
+  <p>He also did something remarkable with a ruler. From stripes like these he worked out the size of light waves: about 36,000 red ones to the inch, and 60,000 violet. That's about 0.7 and 0.4 thousandths of a millimeter, close to today's values for the two ends of the rainbow.</p></div></div>
+ <ol class="tl"><li><b>1704</b>Newton's <em>Opticks</em> favors light as particles. Few people care to disagree with Newton.</li><li><b>1801</b>Young presents his wave theory, and soon builds a ripple tank to show it.</li><li><b>1803</b>The sunbeam and the card.</li><li><b>1804</b>An anonymous reviewer, Henry Brougham, savages Young's work in a leading magazine. Young had once criticized Brougham's math.</li><li><b>1807</b>The two-slit description appears in print.</li><li><b>1819</b>A judge says Fresnel's wave theory must be wrong, because it puts a bright dot in the middle of a round shadow. Arago looks. The dot is there.</li></ol></div></section>
+
+<section class="wrap" id="qa" data-nav="Questions"><h2>Fair questions</h2><div class="qa">
+ <article><h3>Where does the light go in the dark stripes?</h3><p>Into the bright ones. They're four times as bright as one slit alone, where you might have expected twice. The average over the whole screen comes out at exactly two slits' worth. No light is lost. It's delivered to a different address.</p></article>
+ <article><h3>Why don't I see stripes when sun comes through two windows?</h3><p>Stripes get narrower as the openings get farther apart. For two windows a few feet apart, they'd be a few thousandths of a millimeter wide. Each point on the Sun also makes its own slightly shifted set, and they blur together.</p><p><a href="lab.html#lab">Widen the gap and watch them shrink</a></p></article>
+ <article><h3>Would two lamps work, one behind each slit?</h3><p>No, not ordinary ones. A lamp's light is a jumble of short bursts, so two lamps drift in and out of step billions of times a second. The stripes jump around too fast to see. Sending one beam through both slits keeps the two halves in step.</p><p><a href="math.html#lamps">Try it with two lamps</a></p></article>
+ <article><h3>Why do white light's stripes have colored edges?</h3><p>Every color has its own wavelength, so every color makes stripes of its own width. They all agree in the middle, which stays white. Farther out, they fall out of line and you see rainbows.</p></article>
+ <article><h3>So was Newton wrong?</h3><p>About this, yes, though he had reasons: light throws sharp shadows, and sound doesn't. The answer is that light's waves are so short that you rarely notice them bending. A century later, light turned out to arrive in lumps after all. Newton would have been unbearable.</p></article>
+ <article><h3>Is this the spooky quantum one?</h3><p>Not yet. Everything on this page is ordinary wave behavior, and water does the same. It becomes strange when you turn the light down until only one particle at a time goes through, and the stripes still appear.</p></article>
+</div></section>
+
+<section class="tinted" id="else" data-nav="It's all around you"><div class="wrap"><h2>Waves are cancelling around you</h2>
+ <div class="four">
+ <figure><img src="../img/bubble.jpg" alt="Clay-style child blowing shiny soap bubbles"><h3>Soap bubbles</h3><p>Light bounces off the front and back of the soap film. The two reflections meet, and some colors cancel. As the film thins, the colors change.</p></figure>
+ <figure><img src="../img/phones.jpg" alt="Clay-style figure in headphones. A wave and its mirror image go in on one side and a flat line comes out the other"><h3>Noise-canceling headphones</h3><p>A microphone listens to the hum, and the speaker plays the same wave upside down. Sound plus sound makes quiet.</p></figure>
+ <figure><img src="../img/specs.jpg" alt="Orange glasses. The left lens has glare and the right lens is clear"><h3>Anti-glare glasses</h3><p>A coating about a quarter of a wavelength thick makes two reflections that cancel. Less glare for you, and people can see your eyes.</p></figure>
+ <figure><img src="../img/morpho.jpg" alt="A bright blue butterfly with dark wing edges"><h3>A butterfly with no blue in it</h3><p>Morpho wings have no blue pigment. Tiny ridges reflect light so that blue adds up and the other colors mostly don't.</p></figure></div>
+ <p style="margin-top:1.6rem"><a class="btn" href="lab.html">Make your own stripes</a></p></div></section>
+</main>
+<script src="../js/directory.js"></script><script src="../js/site.js"></script><script src="../js/twins.js"></script><script src="../js/slits.js"></script>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,DK="#0b1642";
+const v=$("vid");v.addEventListener("error",()=>$("play").hidden=true);const lab=()=>$("play").textContent=v.paused?"Play":"Pause";v.onplay=v.onpause=lab;$("play").onclick=()=>v.paused?v.play():v.pause();if(calm)lab();else v.play().catch(lab);
+const O={d:.25,a:.055,L:2000,nm:610};
+stage($("h"),(x,W,H)=>{const fs=Math.max(14,Math.min(18,W/30)),h=(H-fs*5.4)/2;TW.text(x,"What you might expect",0,fs*.8,"#fff",fs*1.05,"left",700);TW.text(x,"What you get",0,h+fs*3.6,"#fff",fs*1.05,"left",700);
+ const y=fs*1.9;x.fillStyle="#050312";x.beginPath();x.roundRect(0,y,W,h,10);x.fill();for(const q of[.43,.57]){const g=x.createLinearGradient(W*(q-.045),0,W*(q+.045),0);g.addColorStop(0,"#ff8a0000");g.addColorStop(.5,LX.css(610));g.addColorStop(1,"#ff8a0000");x.fillStyle=g;x.fillRect(W*(q-.045),y,W*.09,h)}
+ x.save();x.beginPath();x.roundRect(0,h+fs*4.7,W,h,10);x.clip();LX.strip(x,0,h+fs*4.7,W,h,27,O);x.restore()});
+/* paintballs or waves */
+let mode="wave",open=2,ph=0,balls=[],hist=new Float32Array(90),count=0,acc=0;const N=[300,190],tk=LX.tank(...N),V={wx:19,wy:12.04,wall:5.2,lam:1.05,d:3.3};
+const sl=()=>open===2?[V.wy/2-V.d/2,V.wy/2+V.d/2]:[V.wy/2-V.d/2];let prof=[];
+function solve(){tk.solve({...V,slits:sl()});prof=[];for(let j=0;j<N[1];j++){let s=0;for(let i=N[0]-3;i<N[0];i++){const p=j*N[0]+i;s+=tk.re[p]**2+tk.im[p]**2}prof.push(s/3)}}
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random());
+function land(y){const i=Math.floor(y/V.wy*90);if(i>=0&&i<90){hist[i]++;count++}}
+function reset(){balls=[];hist.fill(0);count=0;if(mode==="paint")for(let i=0;i<1400;i++){const s=sl();land(s[Math.floor(Math.random()*s.length)]+gauss()*.85)}}
+const pc=stage($("pc"),(x,W,H)=>{const sw=W*.2,w=W-sw-W*.02,sc=w/V.wx,sy=H/V.wy,X=q=>q*sc,Y=q=>q*sy,fs=Math.max(13,H/36);
+ x.save();x.beginPath();x.roundRect(0,0,W,H,16);x.clip();x.fillStyle=DK;x.fillRect(0,0,W,H);
+ if(mode==="wave"){tk.paint(ph);x.imageSmoothingEnabled=true;x.drawImage(tk.cv,0,0,w,H)}
+ else{x.fillStyle="#e8ecfa";x.fillRect(0,0,w,H);for(const b of balls)TW.dot(x,X(b.x),Y(b.y),6.5,b.c)}
+ const g=.62,s2=[V.wy/2-V.d/2,V.wy/2+V.d/2],wl=X(V.wall)-7;x.fillStyle="#e4572e";let a=0;for(const s of s2){x.fillRect(wl,Y(a),14,Y(s-g/2)-Y(a));a=s+g/2}x.fillRect(wl,Y(a),14,H-Y(a));if(open===1){x.fillStyle="#ffc545";x.beginPath();x.roundRect(wl-6,Y(s2[1]-g/2)-5,26,g*sy+10,5);x.fill()}
+ /* screen and pattern */x.fillStyle="#fff";x.fillRect(w,0,W*.02,H);const bx=w+W*.02;
+ if(mode==="wave"){const mx=4.4*prof.length;let m=0;for(const p of prof)m=Math.max(m,p);const M=open===2?m:m*4;prof.forEach((p,j)=>{const I=Math.min(1,p/M);x.fillStyle=`rgb(${11+244*I**.8},${10+187*I**.8},${40+20*I**.8})`;x.fillRect(bx,j/prof.length*H,sw*.42,H/prof.length+1)});x.beginPath();prof.forEach((p,j)=>{const q=[bx+sw*.46+p/M*sw*.48,(j+.5)/prof.length*H];j?x.lineTo(...q):x.moveTo(...q)});x.strokeStyle="#ffc545";x.lineWidth=3;x.stroke();
+  }
+ else{let m=1;for(const q of hist)m=Math.max(m,q);m=Math.max(m,40)*(open===1?1.0:1);hist.forEach((q,j)=>{x.fillStyle="#ff8a5c";x.fillRect(bx,j/90*H+.5,q/m*sw*.9,H/90-1)});}
+ x.restore()});
+anim($("pc"),dt=>{ph+=dt*4.4;if(mode==="paint"){acc+=dt*55;while(acc>1){acc--;const s=sl(),through=Math.random()<.42;let y0;if(through){y0=s[Math.floor(Math.random()*s.length)]+(Math.random()-.5)*.34}else{do{y0=Math.random()*V.wy}while(sl().some(q=>Math.abs(q-y0)<.4))}balls.push({x:0,y:y0,vy:0,go:through,c:["#d9431c","#8b35e0","#e09400"][Math.floor(Math.random()*3)]})}
+ for(const b of balls){b.x+=dt*11;b.y+=b.vy*dt;if(b.x>V.wall-.25&&!b.p){if(!b.go){b.dead=1;continue}b.p=1;b.vy=gauss()*.85/((V.wx-V.wall)/11)}if(b.x>=V.wx){land(b.y);b.dead=1}}balls=balls.filter(b=>!b.dead);if(count>9000)reset()}pc()});
+function pset(){[...$("pm").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));[...$("ps").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===open));solve();reset();
+ $("psay").textContent=mode==="wave"?(open===2?"Two slits give a row of separate stripes, with dark gaps between them.":"One slit gives one broad glow. The dark gaps have filled in, even though half the light is gone."):(open===2?"Two slits give two heaps of paint, one behind each. They overlap a bit in the middle.":"One slit gives one heap. Exactly half of what you had before.");pc()}
+$("pm").onclick=e=>{const b=e.target.closest("button");if(b){mode=b.dataset.m;pset()}};$("ps").onclick=e=>{const b=e.target.closest("button");if(b){open=+b.dataset.s;pset()}};pset();
+/* why a stripe goes there */
+const G={L:8.6,d:3.2,lam:1.05,half:5};let y=1.7,wp=0,F;const A1="#d9431c",A2="#2050c0";const pd=q=>Math.hypot(G.L,q+G.d/2)-Math.hypot(G.L,q-G.d/2),inten=q=>4*Math.cos(Math.PI*pd(q)/G.lam)**2;
+const wc=stage($("wc"),(x,W,H)=>{const s=Math.min((H-20)/(2*G.half),(W*.86)/G.L),x0=W*.06,X=q=>x0+q*(W*.8)/G.L,Y=q=>H/2-q*s*1;const kx=(W*.8)/G.L;F={Y,s};const fs=Math.max(13,H/34);
+ const sx=X(G.L);for(let j=0;j<H;j+=2){const I=inten((H/2-j)/s)/4;x.fillStyle=`rgb(${20+235*I**.8},${14+183*I**.8},${48+12*I**.8})`;x.fillRect(sx,j,W*.075,2.6)}
+ x.fillStyle="#e4572e";const g=.5;let a=G.half+1;for(const q of[G.d/2,-G.d/2]){x.fillRect(X(0)-8,Y(a),12,Y(q+g/2)-Y(a));a=q-g/2}x.fillRect(X(0)-8,Y(a),12,H-Y(a));
+ for(const[sy,c]of[[G.d/2,A1],[-G.d/2,A2]]){const r=Math.hypot(G.L,y-sy),ex=sx,ey=Y(y),bx=X(0),by=Y(sy),l=Math.hypot(ex-bx,ey-by),ux=(ex-bx)/l,uy=(ey-by)/l,am=Math.min(17,H*.028),p=[];TW.line(x,[[bx,by],[ex,ey]],c+"30",2);for(let i=0;i<=260;i++){const t=i/260,h=Math.cos(2*Math.PI*r*t/G.lam-wp)*am;p.push([bx+ux*l*t+uy*h,by+uy*l*t-ux*h])}TW.line(x,p,c,3.5)}
+ const near=y>=0?1:-1,D=Math.abs(pd(y));if(D>.12){/* mark the extra length on the longer path, measured back from the screen */const sy=-near*G.d/2,r=Math.hypot(G.L,y-sy),bx=X(0),by=Y(sy),t=D/r,ex=sx,ey=Y(y);TW.line(x,[[bx,by],[bx+(ex-bx)*t,by+(ey-by)*t]],"#ffb40099",Math.max(26,H*.07));TW.text(x,"extra distance",bx+(ex-bx)*t*.5+fs*.5,by+(ey-by)*t*.5+near*fs*3,"#6b4500",fs,"left",700)}
+ TW.dot(x,sx,Y(y),14,"#ffd23a","#141a33")});
+const ws=stage($("ws"),(x,W,H)=>{const D=pd(y)/G.lam,fs=Math.max(13,H/15),r=(a,b)=>[a,b],rows=[["from the top slit",A1,0],["from the bottom slit",A2,Math.abs(D)*2*Math.PI]],rh=H/4.6;rows.forEach(([n,c,p],i)=>{const cy=rh*(i+.55),q=[];for(let k=0;k<=160;k++)q.push([W*.36+k/160*W*.64,cy-Math.cos(k/160*4*2*Math.PI-wp-p)*rh*.32]);TW.line(x,q,c,3.5);TW.text(x,n,0,cy,c,fs*.92,"left",700)});
+ const cy=rh*3.2,q=[];for(let k=0;k<=160;k++){const u=k/160*4*2*Math.PI-wp;q.push([W*.36+k/160*W*.64,cy-(Math.cos(u)+Math.cos(u-rows[1][2]))*rh*.32])}TW.line(x,[[W*.36,cy],[W,cy]],"#141a3333",1.5);TW.line(x,q,"#141a33",5);TW.text(x,"added together",0,cy,"#141a33",fs*.92,"left",750)});
+function why(){y=Math.max(-G.half+.15,Math.min(G.half-.15,y));const D=Math.abs(pd(y))/G.lam,I=inten(y),n=Math.round(D),off=Math.abs(D-n);$("wx").textContent=D.toFixed(2);$("wb").textContent=I.toFixed(1)+"×";$("wsay").textContent=off<.07?(n===0?"Same distance, so crest meets crest. Bright, right in the middle.":`Almost exactly ${n} whole ${n===1?"wave":"waves"} behind. Crest meets crest again. Bright.`):off>.43?"Half a wave out. Every crest meets a dip, and they cancel. Dark.":I>2?"Partly in step. Fairly bright.":"Mostly out of step. Dim.";wc();ws()}
+const go=e=>{const r=$("wc").getBoundingClientRect();y=(r.height/2-(e.clientY-r.top))/F.s;why()};let dr=0;$("wc").onpointerdown=e=>{dr=1;$("wc").setPointerCapture(e.pointerId);go(e)};$("wc").onpointermove=e=>dr&&go(e);$("wc").onpointerup=$("wc").onpointercancel=()=>dr=0;$("wc").onkeydown=e=>{const s={ArrowUp:.12,ArrowDown:-.12}[e.key];if(s){e.preventDefault();y+=s;why()}};
+$("wj").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n;let a=0,c=G.half;for(let i=0;i<40;i++){const m=(a+c)/2;pd(m)/G.lam<n?a=m:c=m}y=n?a:0;why()};
+anim($("wc"),dt=>{wp+=dt*4.2;wc();ws()});why();
+}</script></body></html>

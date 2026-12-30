@@ -27,7 +27,7 @@
   const cur = rail.querySelector("[aria-current]"); if (cur) rail.scrollTop = cur.offsetTop - 260;
 
   const bar = document.createElement("div"); bar.className = "chap wrap";
-  bar.innerHTML = `<b>${page.ch.n} ${esc(page.ch.title.replace("Deep dive: the t", "T"))}</b><nav aria-label="Pages in this chapter">${page.ch.pages.map(g => `<a href="${href(g)}" ${g === page ? 'aria-current="page"' : ""}>${esc(g.title)}</a>`).join("")}</nav>`;
+  bar.innerHTML = `<b>${page.ch.n} ${esc(page.ch.title.replace(/^Deep dive: the (.)/, (_, c) => c.toUpperCase()))}</b><nav aria-label="Pages in this chapter">${page.ch.pages.filter((g, n, l) => l.length < 7 || Math.abs(n - Math.max(2, Math.min(l.length - 3, l.indexOf(page)))) < 3).map(g => `<a href="${href(g)}" ${g === page ? 'aria-current="page"' : ""}>${esc(g.title)}</a>`).join("")}</nav>`;
   main.prepend(bar);
   const i = page.ch.pages.indexOf(page), a = page.ch.pages[i - 1], b = page.ch.pages[i + 1], nx = document.createElement("nav"); nx.className = "next"; nx.setAttribute("aria-label", "Next and previous");
   nx.innerHTML = (a ? `<a href="${href(a)}"><small>Back</small><b>${esc(a.title)}</b></a>` : `<a href="${root}index.html#${page.part.id}"><small>Back</small><b>Table of contents</b></a>`) + (b ? `<a href="${href(b)}"><small>Next</small><b>${esc(b.title)}</b></a>` : `<a href="${root}index.html#${page.part.id}"><small>Finished</small><b>Pick another topic</b></a>`);
@@ -38,4 +38,11 @@ window.stage = function (cv, draw) {
   const x = cv.getContext("2d"); let W = 0, H = 0;
   const go = () => { const d = Math.max(1, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); draw(x, W, H); };
   new ResizeObserver(go).observe(cv); document.fonts && document.fonts.ready.then(go); return go;
+};
+
+/* run fn(dt seconds) every frame while the element is on screen */
+window.anim = function (el, fn) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; let on = false, last = 0;
+  const go = n => { if (!on) return; fn(Math.min(.05, (n - last) / 1000)); last = n; requestAnimationFrame(go); };
+  new IntersectionObserver(e => { const v = e[e.length - 1].isIntersecting; if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(go); } on = v; }).observe(el);
 };
