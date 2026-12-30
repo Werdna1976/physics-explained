@@ -132,10 +132,10 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 3 | light | Light and fields | prism | #0d7a6c | What light is, and how electricity and magnetism turned out to be one thing.
 ## 3.1 | Waves
-- What a wave is | b
+- What a wave is | b | light/index.html
 . I | Wavelength, frequency, speed | Longer waves arrive less often. Multiply the two to get the speed. | v = f λ
 . I | Wave equation | One rule that describes strings, sound, and light: the curvier a spot is, the harder it's pulled back.
-- When waves meet | b
+- When waves meet | b | light/interference.html
 . E | Interference | Two waves can add up or cancel out. Noise-canceling headphones use the second one.
 . E | Diffraction | Waves spread out after squeezing through a gap, more so when the gap is small.
 . I | Fourier analysis | Any wiggle can be built from plain waves added together.
