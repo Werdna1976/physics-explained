@@ -28,3 +28,6 @@
 
 /* the opening exhibit fills whatever height the controls leave */
 @media(min-width:1201px){.film canvas,.film video{flex:1 0 auto;height:auto;min-height:0}}
+
+/* wide screens have room to spare beside the opening exhibit */
+@media(min-width:1700px) and (min-height:950px){.tell p{font-size:1.42rem;line-height:1.5}.tell .cap{font-size:1.18rem}.tell{gap:1.15rem}[data-page="gravity/tides.html"] .tell p,[data-page="laws/symmetry.html"] .tell p,[data-page="gravity/kepler.html"] .tell p,[data-page="laws/least-action.html"] .tell p,[data-page="double-slit/index.html"] .tell p,[data-page="gravity/index.html"] .tell p{font-size:1.22rem}}
