@@ -175,4 +175,40 @@ def bend():
         a=R.uniform(0,6.28); d=R.uniform(.2,1.25); sh(1.55+math.cos(a)*d,math.sin(a)*d*.8-.2,.08+R.uniform(0,.22),R.uniform(.16,.42),(R.uniform(-.35,.35),R.uniform(-.35,.35),R.uniform(0,3)),R.choice((gl,g2)))
     for k in range(9): sh(1.55+R.uniform(-1.1,1.1),R.uniform(-.6,.4),R.uniform(.9,2.6),R.uniform(.10,.26),(R.uniform(0,3),R.uniform(0,3),R.uniform(0,3)),R.choice((gl,g2)))
 
+def biplane():
+    studio('#2f7fb0','#cdeafa',(0,0,1.75),(-3.6,-10.4,3.4),58,950,.7)
+    rd=mat('#d8371f',.35,coat=.6); y=mat('#ffc23a',.38,coat=.5); w=mat('#ffffff',.8,sss=.2); dk=mat('#2a2c38',.4); st=mat('#e8ecf4',.2,.6); wd=mat('#b87a3c',.45,coat=.3)
+    e=empty((0,0,1.95)); e.rotation_euler=(.12,.13,.42)
+    lathe([(0,-1.45),(.30,-1.42),(.42,-1.2),(.45,-.5),(.40,.4),(.22,1.35),(.07,1.95),(0,1.98)],(0,0,0),rd,e,(0,math.pi/2,0))
+    for z in(-.34,.72): box((.86,4.3,.10),(-.45,0,z),y,e,.045)
+    for yy in(-1.65,-.75,.75,1.65):
+        for x in(-.72,-.18): rod((x,yy,-.3),(x,yy,.7),.026,wd,e)
+    box((.55,1.5,.06),(1.72,0,.10),y,e,.028); box((.55,.06,.62),(1.76,0,.40),y,e,.028)
+    cyl(.13,.24,(-1.55,0,0),st,e,(0,math.pi/2,0),.05); box((.05,.17,1.75),(-1.60,0,0),wd,e,.024,(.6,0,0))
+    sph(.24,(.42,0,.50),mat('#e8a87c',.6),e); sph(.255,(.45,0,.56),mat('#7a4622',.6),e,(1,1,.85))
+    for s in(-1,1): sph(.085,(.20,s*.10,.53),st,e,(.6,1,1)); rod((-.55,s*.25,-.35),(-.65,s*.5,-.72),.03,dk,e); cyl(.19,.10,(-.65,s*.53,-.76),dk,e,(math.pi/2,0,0),.03)
+    curve([(.6,0,.38),(.9,.05,.50),(1.2,-.06,.56),(1.5,.06,.68)],.06,w,e)
+    R=random.Random(3)
+    for cx,cy,s in((-1.7,.6,1),(1.6,1.1,1.15),(.2,-.5,.8),(-3.2,1.8,1.1),(3.4,2.2,1.2)):
+        for k in range(8): sph(s*R.uniform(.26,.50),(cx+R.uniform(-.85,.85)*s,cy+R.uniform(-.3,.3),.30*s+R.uniform(-.05,.22)*s),w)
+def coffee():
+    studio(ML,MA,(0,0,1.2),(0,-8.6,6.6),52,950,.55)
+    tl=mat('#1f8a8a',.25,coat=.7); cf=mat('#3a1a0c',.10,coat=1); cr=mat('#fff2dc',.35,sss=.2,coat=.4); wh=mat('#f6f1e6',.3,coat=.4); st=mat('#dfe4ee',.15,1); wd=mat('#c98a4a',.5,coat=.3)
+    lathe([(0,.10),(1.2,.06),(2.35,.26),(2.38,.32),(1.2,.16),(0,.18)],(0,0,0),wh)
+    lathe([(0,.2),(.9,.2),(1.35,.5),(1.68,1.2),(1.76,1.92),(1.72,1.98),(1.64,1.92),(1.60,1.72),(0,1.72)],(0,0,0),tl)
+    tor(.42,.13,(1.95,0,1.15),tl,None,(math.pi/2,0,0)); cyl(1.61,.03,(0,0,1.72),cf,bev=0)
+    def sw(cx,cy,r0,turns,ph,d,w0,n=60):
+        P=[]
+        for k in range(n):
+            t=k/(n-1); a=ph+d*turns*2*math.pi*t; r=r0*(1-t)**.85; P.append((cx+math.cos(a)*r,cy+math.sin(a)*r,1.735))
+        curve(P,w0,cr)
+    for k in range(2): sw(0,0,1.38,1.6,k*math.pi,1,.085)
+    R=random.Random(6)
+    for k in range(9):
+        a=k*.70; d=1.18+.12*math.sin(k*2.1); sw(math.cos(a)*d,math.sin(a)*d,.25,1.5,a+2,-1 if k%2 else 1,.030,36)
+    for k in range(7):
+        a=k*.9+.3; sw(math.cos(a)*.62,math.sin(a)*.62,.15,1.4,a,1,.020,30)
+    rod((2.0,-1.25,.42),(-.2,-2.25,.30),.055,st); sph(.32,(-.55,-2.4,.24),st,None,(1.35,.85,.3))
+    for q in((-2.75,-.9,.24),(-2.65,-1.45,.24)): box((.48,.48,.48),q,wh,None,.05,(0,0,.4*q[1]))
+
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)

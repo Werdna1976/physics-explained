@@ -350,10 +350,24 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Dislocation | A wrinkle in a crystal. Metal bends when wrinkles move, one row of atoms at a time.
 . L | Griffith's crack law | Four times the crack, half the strength. | σ = √(2Eγ / πa)
 . X | Prince Rupert's drop | A glass tadpole that survives a hammer on the head and explodes if you nick its tail.
-## 6.2 | Liquids and flow | boat | Steel ships float, spinning balls curve, and nobody can fully predict a running tap.
-- Pressure and floating
-- Lift, drag, and flight
-- Turbulence
+## 6.2 | Liquids and flow | boat | Why steel ships float, how wings throw air, and why nobody can fully predict a faucet.
+- Pressure and floating |  | matter/floating.html
+. L | Archimedes' principle | Water pushes up exactly as hard as the weight of the water you moved aside. | push up = weight of water moved
+. L | Pascal's principle | Push on trapped fluid anywhere and the push shows up everywhere. Car brakes run on it.
+. E | Périer on the mountain | In 1648 a tube of mercury dropped three inches on the way up a mountain. Air has weight.
+. X | The Magdeburg hemispheres | Thirty horses couldn't pull apart two bowls with no air inside.
+- Lift, drag, and flight |  | matter/flight.html
+. I | Lift | A wing throws air down, and the air throws the wing up.
+. I | Drag | The push of the air against you. Twice the speed, four times the drag.
+. I | Stall | Tilt a wing too far and the air on top lets go.
+. I | Terminal velocity | The speed where drag matches your weight and you stop speeding up.
+. L | Bernoulli's principle | Where a smooth flow runs faster, its pressure is lower. | p + ½ρv² = constant
+- Turbulence |  | matter/turbulence.html
+. I | Reynolds number | One number that says if a flow will be smooth or wild. | Re = ρvL / μ
+. E | Reynolds's dye experiment | A thread of dye in a glass pipe, smooth one moment and tangled the next. Manchester, 1883.
+. L | Navier–Stokes equations | Newton's laws for flowing stuff, with stickiness. There's a million-dollar question about them. | ρ(∂v/∂t + v·∇v) = −∇p + μ∇²v
+. I | Vortex street | The parade of swirls behind a post, spinning left, right, left, right.
+. I | Kolmogorov's cascade | Big swirls feed smaller ones until stickiness turns the last ones to heat.
 ## 6.3 | Magnets and superconductors | levitate | What a fridge magnet is up to, and what happens to a wire when it gets cold enough.
 - Why some things are magnetic
 - Superconductors
