@@ -33,6 +33,20 @@
   <div class="cheat"><h3>Where this picture cheats</h3><p>The traveler's line <em>looks</em> longer on the page. Paper can't draw this kind of distance correctly, so count the birthday dots and ignore the ink.</p></div></div>
  <canvas class="cv-xl" id="g2" role="img" aria-label="Large spacetime graph with a movable time marker"></canvas></div></section>
 
+<section class="dark" id="distance" data-nav="Whose 10 light-years?"><div class="wrap"><h2>Whose 10 light-years?</h2>
+ <p class="lead">A star is 10 light-years away, so a round trip at nearly light speed takes 20 years. The traveler says it took 2. Both can measure the ship's speed. So how can they both be right?</p>
+ <div class="lab" style="margin-top:1.4rem"><canvas class="cv-l" id="dc" role="img" aria-label="The same trip measured from Earth and from the ship. On the ship, the gap between Earth and the star is much shorter"></canvas>
+ <div class="side"><div class="chips" id="dch"></div>
+  <label class="ctl" for="du"><span>Speed <output id="duo" style="color:#ffc545"></output></span><input id="du" type="range" min="0.31" max="5" step="0.001" value="2.993"></label>
+  <table class="cmp"><thead><tr><th></th><th scope="col">Earth</th><th scope="col">Ship</th></tr></thead><tbody>
+   <tr><th scope="row">Distance each way</th><td id="d1"></td><td id="d2"></td></tr><tr><th scope="row">There and back</th><td id="d3"></td><td id="d4"></td></tr><tr class="same"><th scope="row">Distance ÷ time</th><td id="d5"></td><td id="d6"></td></tr></tbody></table>
+  <p class="say" id="dsay" style="color:var(--ink)"></p></div></div>
+ <div class="three" style="margin-top:2.4rem">
+  <div><h3>They agree on the speed</h3><p>Earth clocks the ship at a certain speed. The ship clocks Earth and the star rushing by at that same speed. What they don't share is the distance. Aboard the ship, the gap itself is shorter, so it takes less time to cross.</p></div>
+  <div><h3>Why would a distance depend on who's asking?</h3><p>To measure a gap that's flying past you, you have to mark both ends <em>at the same moment</em>. People moving at different speeds <a href="deep-dive.html#now" style="color:#ffc545">don't agree on what "the same moment" is</a>. They mark the ends at different times, so they get different gaps. Nobody slipped up.</p></div>
+  <div><h3>And at exactly light speed?</h3><p>The gap and the travel time both head toward zero. A ship can get closer and closer to that limit, but nothing with mass reaches it. For a light beam there's no clock along for the ride, so "how long did it feel?" has no answer.</p></div></div>
+ <div class="cheat"><h3>Where this picture cheats</h3><p>It shows what each side works out after careful measuring. The view out of the window would look stranger, because light from different places takes different times to reach your eyes. It also shows one leg of the trip. The way back works the same.</p></div></div></section>
+
 <section class="wrap" id="fast" data-nav="How fast?"><h2>How fast before you'd notice?</h2>
  <p class="lead">Any fast trip makes you a little younger than your twin. This is how much time you'd fall behind after a full year at each speed. The bars show the share of the year you'd skip.</p>
  <div class="speeds" id="sp"></div><p class="src" style="margin-top:1rem">Effect of speed alone. Height changes clocks too, which matters for planes and satellites.</p></section>
@@ -83,6 +97,23 @@ let T=0,last=0;const lc=stage($("lc"),(x,W,H)=>{const v=+$("lv").value,G=TW.gamm
  TW.text(x,v<.02?"Standing still, they agree.":`For every 10 ticks of your clock, the ship's clock ticks ${(10/G).toFixed(1)} times.`,W/2,fs*1.1,TW.INK,Math.min(fs*1.15,W/33),"center",700)});
 $("lv").oninput=()=>{$("lvo").textContent=Math.round($("lv").value*100)+"% of light speed";T=0;lc()};$("lv").oninput();T=3.1;
 (function run(n){if(!calm){T+=Math.min(.05,(n-last)/1000);last=n;if(T>400)T=0;lc()}requestAnimationFrame(run)})(0);
+/* the same distance, measured twice */
+{let q=.45,hold=0,prev=0;const gapOf=u=>10/Math.cosh(u);
+const pct=v=>{const b=1-v;return (v*100).toFixed(b>.02?0:b>.002?1:b>.0002?2:3)+"%"},ly=d=>d>=9.95?"10":d>=1?d.toFixed(1):d>=.1?d.toFixed(2):d.toFixed(3);
+const planet=(x,X,Y,r,f,star)=>{x.save();x.translate(X,Y);x.scale(Math.max(f,2/r),1);if(star){x.fillStyle="#ffb52e";x.beginPath();for(let i=0;i<24;i++){const a=i*Math.PI/12,k=i%2?r*.82:r*1.22;x.lineTo(Math.cos(a)*k,Math.sin(a)*k)}x.fill()}else{x.fillStyle="#3f9bff";x.beginPath();x.arc(0,0,r,0,7);x.fill();x.fillStyle="#7ed67a";x.beginPath();x.ellipse(-r*.3,-r*.25,r*.42,r*.28,.5,0,7);x.ellipse(r*.35,r*.35,r*.3,r*.22,-.4,0,7);x.fill()}x.restore()};
+const ship=(x,X,Y,r,f)=>{x.save();x.translate(X,Y);x.scale(Math.max(f,3/r),1);x.fillStyle="#ff7a52";x.beginPath();x.moveTo(-r*.9,-r*.2);x.lineTo(-r*1.5,-r*.75);x.lineTo(-r*.3,-r*.3);x.lineTo(-r*.3,r*.3);x.lineTo(-r*1.5,r*.75);x.lineTo(-r*.9,r*.2);x.fill();x.fillStyle="#fff";x.beginPath();x.moveTo(r*1.5,0);x.quadraticCurveTo(r*.4,-r*.85,-r*1.1,-r*.4);x.lineTo(-r*1.1,r*.4);x.quadraticCurveTo(r*.4,r*.85,r*1.5,0);x.fill();x.fillStyle="#2050c0";x.beginPath();x.arc(r*.2,0,r*.2,0,7);x.arc(-r*.4,0,r*.17,0,7);x.fill();x.restore()};
+const rule=(x,a,b,Y,fs,label,c)=>{TW.line(x,[[a,Y],[b,Y]],c,3);const n=10;for(let i=0;i<=n;i++){const X=a+(b-a)*i/n;TW.line(x,[[X,Y-fs*.4],[X,Y+fs*.4]],c,Math.min(2.5,Math.max(.6,(b-a)/n/3)))}const w=Math.max(a,fs*2);TW.text(x,label,Math.max((a+b)/2,fs*6.5),Y+fs*1.4,c,fs*1.1,"center",700)};
+const d=stage($("dc"),(x,W,H)=>{const u=+$("du").value,v=Math.tanh(u),f=1/Math.cosh(u),fs=Math.max(13,Math.min(19,W/52)),r=Math.min(H*.072,W*.04),x0=r*2.4,sp=(W-x0-r*2.2)/10,y1=H*.25,y2=H*.75,g=10*f;
+ x.fillStyle="#ffffff0d";x.beginPath();x.roundRect(0,0,W,H*.485,16);x.roundRect(0,H*.515,W,H*.485,16);x.fill();
+ TW.text(x,"Measured from Earth",fs*1.2,fs*1.5,"#ff9a78",fs*1.15,"left",750);TW.text(x,(q*10/v).toFixed(1)+" years",W-fs*1.2,fs*1.5,"#ff9a78",fs*1.15,"right",750);
+ rule(x,x0,x0+10*sp,y1+r*2,fs,"10 light-years","#ffb39b");planet(x,x0,y1,r,1);planet(x,x0+10*sp,y1,r,1,1);ship(x,x0+10*sp*q,y1-r*.1,r*.8,f);
+ x.save();x.beginPath();x.rect(0,H*.515,W,H*.485);x.clip();TW.text(x,"Measured on the ship",fs*1.2,H*.515+fs*1.5,"#ffc545",fs*1.15,"left",750);TW.text(x,(q*10/v*f).toFixed(g<1?2:1)+" years",W-fs*1.2,H*.515+fs*1.5,"#ffc545",fs*1.15,"right",750);
+ const e=x0+r*.6-g*sp*q;rule(x,e,e+g*sp,y2+r*2,fs,ly(g)+" light-year"+(ly(g)==="1.0"?"":"s"),"#ffd98a");planet(x,e,y2,r,f);planet(x,e+g*sp,y2,r,f,1);ship(x,x0+r*.6,y2-r*.1,r*.8,1);
+ for(let i=0;i<4;i++){const X=W-fs*3-i*fs*2.2;TW.line(x,[[X+fs*.5,y2-fs*.5],[X,y2],[X+fs*.5,y2+fs*.5]],"#ffffff50",2.5)}TW.text(x,"Earth and the star rush this way",W-fs*2.4,y2+fs*1.8,"#c9d4f8",fs*.95,"right",500);x.restore()});
+const upd=()=>{const u=+$("du").value,v=Math.tanh(u),g=10/Math.cosh(u),t=20/v,s=2*g/v;$("duo").textContent=pct(v)+" of light speed";$("d1").textContent="10 light-years";$("d2").textContent=ly(g)+" light-year"+(ly(g)==="1.0"?"":"s");$("d3").textContent=t.toFixed(1)+" years";$("d4").textContent=TW.fmt(s);$("d5").textContent=$("d6").textContent=pct(v);
+ $("dsay").textContent=v<.5?"At this speed the two columns nearly match. This is why nobody noticed for so long.":v<.9?"The gap has shrunk on board, and the trip is quicker by the same share.":v<.998?"From Earth the ship just misses 20 years. On board, most of the distance has gone.":"Earth's column has almost stopped changing: 20 years is as good as it gets. On board, the trip keeps getting shorter.";[...$("dch").children].forEach(b=>b.setAttribute("aria-pressed",Math.abs(b.dataset.v-v)<2e-4*(1-v>.01?20:1)));d()};
+$("dch").innerHTML=[[.5,"50%"],[.8,"80%"],[.995,"99.5%"],[.9999,"99.99%"]].map(([v,n])=>`<button data-v="${v}">${n}</button>`).join("");$("dch").onclick=e=>{const b=e.target.closest("button");if(b){$("du").value=Math.atanh(+b.dataset.v);upd()}};$("du").oninput=upd;upd();
+(function run(n){if(!calm){const dt=Math.min(.05,(n-prev)/1000);prev=n;if(hold>0){hold-=dt;if(hold<=0)q=0}else{q+=dt/6;if(q>=1){q=1;hold=1.4}}d()}requestAnimationFrame(run)})(0)}
 /* speeds */
 const C=299792.458;$("sp").innerHTML=[["Highway driving",.03],["Airliner",.25],["Space Station",7.66],["Parker Solar Probe",192],["10% of light speed",.1*C],["50%",.5*C],["80% (our twin)",.8*C],["99%",.99*C]].map(([n,s])=>{const b=s/C,f=b*b/(1+Math.sqrt(1-b*b));return`<div><b>${n}</b><span><i style="width:${f*78}%"></i>${TW.fmt(f)}</span></div>`}).join("");
 }</script></body></html>
