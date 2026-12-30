@@ -150,14 +150,14 @@ window.DIRECTORY_TEXT = String.raw`
 . L | Snell's law | Light bends when it changes speed between materials. | n₁ sin θ₁ = n₂ sin θ₂
 . L | Fermat's principle | Light takes a path whose travel time can't be shortened by a small nudge, usually the fastest one.
 . E | Total internal reflection | At a shallow angle light can't get out of glass, so it can be piped through optical fiber.
-- Color
+- Color |  | light/color.html
 . I | Electromagnetic spectrum | Radio, microwaves, visible light, and X-rays are all one thing at different wavelengths.
 . E | Dispersion | Glass bends blue more than red, so prisms make rainbows.
 . E | Rayleigh scattering | Air scatters blue light more than red. That gives you blue skies and red sunsets.
-- Polarization
+- Polarization |  | light/polarization.html
 . I | Polarization | The direction in which a light wave wiggles. Some sunglasses block one direction to cut glare.
 . L | Malus's law | How much light gets through two tilted polarizers. | I = I₀ cos² θ
-- Particle or wave? Newton to Young
+- Particle or wave? Newton to Young |  | light/particle-or-wave.html
 . X | Young's interference experiment | Light plus light can make darkness. The full story is in the double slit chapter.
 ## 3.3 | Electricity and magnetism
 - Charge and the idea of a field | b
