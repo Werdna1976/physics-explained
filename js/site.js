@@ -43,6 +43,6 @@ window.stage = function (cv, draw) {
 /* run fn(dt seconds) every frame while the element is on screen */
 window.anim = function (el, fn) {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; let on = false, last = 0;
-  const go = n => { if (!on) return; fn(Math.min(.05, (n - last) / 1000)); last = n; requestAnimationFrame(go); };
+  const go = n => { if (!on) return; fn(Math.max(0, Math.min(.05, (n - last) / 1000))); last = n; requestAnimationFrame(go); };
   new IntersectionObserver(e => { const v = e[e.length - 1].isIntersecting; if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(go); } on = v; }).observe(el);
 };
