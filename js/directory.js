@@ -160,36 +160,36 @@ window.DIRECTORY_TEXT = String.raw`
 - Particle or wave? Newton to Young |  | light/particle-or-wave.html
 . X | Young's interference experiment | Light plus light can make darkness. The full story is in the double slit chapter.
 ## 3.3 | Electricity and magnetism
-- Charge and the idea of a field | b
+- Charge and the idea of a field | b | fields/index.html
 . L | Coulomb's law | Opposite charges attract and like charges repel, weakening with the square of distance. | F = k q₁q₂ / r²
 . I | Electric field | A map of the push a charge would feel at every point in space.
 . L | Gauss's law | Field lines start and end on charges. Count the lines leaving a box and you know what's inside. | ∇·E = ρ/ε₀
-- Currents and magnets
+- Currents and magnets |  | fields/currents.html
 . L | Ohm's law | More voltage pushes more current. More resistance allows less. | V = I R
 . L | Kirchhoff's laws | At a junction, current in equals current out. Around a loop, voltages add to zero.
 . L | Ampère's law | Electric currents make magnetic fields that circle around them.
 . I | Lorentz force | Magnets push moving charges sideways. That's how motors turn. | F = q(E + v × B)
 . L | Gauss's law for magnetism | Cut a magnet in half and you get two magnets. No one has found a lone north pole. | ∇·B = 0
-- Faraday's discovery
+- Faraday's discovery |  | fields/faraday.html
 . L | Faraday's law of induction | A changing magnetic field makes electricity. Most power plants depend on it. | ∇×E = −∂B/∂t
 . L | Lenz's law | The induced current always fights the change that made it.
-- Maxwell: light is a wave of fields
+- Maxwell: light is a wave of fields |  | fields/maxwell.html
 . Q | Maxwell's equations | Four rules that cover electricity, magnetism, and light.
 . C | Speed of light, c | Maxwell's equations predicted this speed before anyone tied light to electricity. | c = 299,792,458 m/s
 ## 3.4 | The missing aether
-- The aether | x
+- The aether | x | aether/index.html
 . T | Luminiferous aether | The invisible stuff light was supposed to ripple through. It isn't there.
-- The experiment that found nothing
+- The experiment that found nothing |  | aether/michelson.html
 . X | Michelson–Morley experiment | In 1887 it looked for Earth's motion through the aether and found none.
 
 # 4 | relativity | Relativity | curved | #2050c0 | Time runs at different speeds, and gravity is the shape of space and time.
 ## 4.1 | The trouble with light
-- Everyone measures the same speed
+- Everyone measures the same speed |  | relativity/index.html
 . L | Constancy of the speed of light | Chase a light beam as fast as you like. It still leaves you at full speed.
 . L | Principle of relativity | The laws of physics are the same for everyone moving steadily.
-- "Now" depends on who's asking
+- "Now" depends on who's asking |  | relativity/now.html
 . E | Relativity of simultaneity | Two events at the same time for you can happen in order for someone moving past.
-- The light clock
+- The light clock |  | relativity/light-clock.html
 . I | Light clock | A clock made of bouncing light. Set it moving and the light has farther to go per tick.
 ## 4.2 | Rebuilding space and time
 - Moving clocks run slow
@@ -201,7 +201,7 @@ window.DIRECTORY_TEXT = String.raw`
 - Adding speeds near light
 . Q | Velocity addition | Half of light speed plus half of light speed makes 80%, not 100%. | w = (u+v)/(1+uv/c²)
 . E | Relativistic Doppler effect | Light from something approaching looks bluer. From something leaving, it looks redder.
-- Spacetime diagrams | b
+- Spacetime diagrams
 . I | Spacetime | Space and time as one thing, drawn with time going up and distance across.
 . I | Light cone | Everything you could ever affect, and everything that could have affected you.
 . I | Spacetime interval | The one separation that all observers agree on. | s² = (ct)² − x²
