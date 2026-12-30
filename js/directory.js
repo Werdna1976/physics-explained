@@ -387,20 +387,20 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 7 | universe | The universe | galaxy | #26346f | Where it all came from, and the 95% of it we can't identify.
 ## 7.1 | Expansion
-- Measuring cosmic distance | b
+- Measuring cosmic distance | b | cosmos/index.html
 . I | Cosmic distance ladder | Each measuring method calibrates the next, from nearby stars out to distant galaxies.
 . I | Parallax | Nearby stars seem to shift as Earth goes around the Sun, which gives their distance.
 . O | Cepheid variables | Pulsing stars whose rhythm reveals their true brightness. Henrietta Leavitt found the pattern.
-- Everything is moving apart
+- Everything is moving apart |  | cosmos/expansion.html
 . L | Hubble–Lemaître law | The farther away a galaxy is, the faster it's receding. | v = H₀ d
 . E | Cosmological redshift | Light stretches along with the space it crosses.
 . Q | Friedmann equation | How the expansion rate depends on what the universe contains.
-- The steady state universe | x
+- The steady state universe | x | cosmos/steady-state.html
 . T | Steady state theory | A universe with no beginning, topped up with new matter. The oldest light ruled it out.
-- The Big Bang
+- The Big Bang |  | cosmos/big-bang.html
 . T | Big Bang | The universe was once hot, dense, and everywhere. It wasn't an explosion into empty space.
 . I | Age of the universe | About 13.8 billion years.
-- The oldest light
+- The oldest light |  | cosmos/oldest-light.html
 . O | Cosmic microwave background | The afterglow from when the universe first turned transparent, about 380,000 years in.
 ## 7.2 | Stars
 - How stars shine
