@@ -1,0 +1,4 @@
+.hero{background:#6e1f3d}.film{background:#fbe0ea}.film canvas{width:100%;aspect-ratio:16/9;touch-action:pan-y}.ages{background:#3c0f22;flex-wrap:wrap}.ages .ctl{flex:1 1 11rem;color:#fff}.ages .ctl output{color:#ffc545}.film .ages>button{display:inline-flex;align-items:center;color:#6e1f3d}.tell .cap{color:#ffd3df}.tell a{color:#ffc545}.dark .ctl output{color:#ffd98a}.dark .say{color:var(--ink)}.eq.f{font-size:1.35rem}
+.rd b{display:block;font:800 clamp(1.5rem,2.2vw,2.7rem)/1.1 var(--slab);color:#ffc545}.rd{color:#ffd9e4;font-weight:600}.rd span{display:block}
+.dark p:not(.say) a{color:#ffd98a}
+.ages .btn{background:#ffc545;color:#3c0f22;font-weight:800}

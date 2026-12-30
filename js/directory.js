@@ -440,15 +440,15 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 8 | edge | The edge | strings | #b83a62 | Where the theories run out and the good arguments start.
 ## 8.1 | Where the theories collide
-- Why gravity and quantum clash | o
+- Why gravity and quantum clash | o | edge/index.html
 . I | Quantum gravity | Our two best theories give nonsense when combined at the smallest scales.
 . I | Problem of time | Quantum theory uses an outside clock. General relativity says there isn't one.
-- The smallest meaningful length | u
+- The smallest meaningful length | u | edge/smallest-length.html
 . C | Planck length | The scale where both theories should matter at once. | ≈ 1.6 × 10⁻³⁵ m
-- Hawking radiation | u
+- Hawking radiation | u | edge/hawking-radiation.html
 . E | Hawking radiation | Black holes should glow faintly and slowly evaporate. It hasn't been seen from a real one.
 . Q | Black hole entropy | A black hole's entropy grows with its surface area, not its volume. | S = k c³ A / 4Għ
-- Do black holes destroy information? | o
+- Do black holes destroy information? | o | edge/information.html
 . I | Black hole information paradox | Quantum theory says information survives. Hawking's calculation says it doesn't.
 ## 8.2 | Candidate theories
 - String theory | u
