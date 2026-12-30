@@ -431,11 +431,11 @@ window.DIRECTORY_TEXT = String.raw`
 - Two answers for the expansion rate | o | cosmos/hubble-tension.html
 . I | Hubble tension | Two careful methods disagree about how fast the universe is expanding.
 ## 7.4 | Beginning and end
-- Inflation | u
+- Inflation | u | cosmos/inflation.html
 . T | Cosmic inflation | A tiny instant of enormous growth. It explains a lot, but direct proof is missing.
-- How might it end? | o
+- How might it end? | o | cosmos/the-end.html
 . I | Heat death, Big Rip, Big Crunch | Fading out, tearing apart, or falling back in. Fading out fits the current evidence best.
-- The multiverse | u
+- The multiverse | u | cosmos/multiverse.html
 . I | Multiverse | Other universes beyond ours. It's unclear whether this could ever be tested.
 
 # 8 | edge | The edge | strings | #b83a62 | Where the theories run out and the good arguments start.

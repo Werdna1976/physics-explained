@@ -248,7 +248,7 @@ def candle():
 def globes():
     studio(PL,PA,(0,0,1.3),(0,-10.2,2.8),50,700,.4)
     wd=mat('#5a2f1c',.35,coat=.6); br=mat('#d9a548',.22,.95); import random; random.seed(9)
-    g=D.materials.new('g'); g.use_nodes=True; T=g.node_tree; T.nodes.clear(); n=T.nodes.new; O=n('ShaderNodeOutputMaterial'); tr=n('ShaderNodeBsdfTransparent'); gs=n('ShaderNodeBsdfGlossy'); gs.inputs['Roughness'].default_value=.03; em=n('ShaderNodeEmission'); em.inputs[0].default_value=(.55,.7,1,1); em.inputs[1].default_value=.9; lw=n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.18; ad=n('ShaderNodeAddShader'); mx=n('ShaderNodeMixShader'); L=T.links.new; L(gs.outputs[0],ad.inputs[0]); L(em.outputs[0],ad.inputs[1]); L(lw.outputs['Fresnel'],mx.inputs[0]); L(tr.outputs[0],mx.inputs[1]); L(ad.outputs[0],mx.inputs[2]); L(mx.outputs[0],O.inputs[0])
+    g=D.materials.new('g'); g.use_nodes=True; T=g.node_tree; T.nodes.clear(); n=T.nodes.new; O=n('ShaderNodeOutputMaterial'); tr=n('ShaderNodeBsdfTransparent'); gs=n('ShaderNodeBsdfGlossy'); gs.inputs['Roughness'].default_value=.03; em=n('ShaderNodeEmission'); em.inputs[0].default_value=(.55,.7,1,1); em.inputs[1].default_value=.35; lw=n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.06; ad=n('ShaderNodeAddShader'); mx=n('ShaderNodeMixShader'); L=T.links.new; L(gs.outputs[0],ad.inputs[0]); L(em.outputs[0],ad.inputs[1]); L(lw.outputs['Fresnel'],mx.inputs[0]); L(tr.outputs[0],mx.inputs[1]); L(ad.outputs[0],mx.inputs[2]); L(mx.outputs[0],O.inputs[0])
     for i,(x,s,y) in enumerate(((-2.55,.85,.1),(0,1.15,-.2),(2.55,.85,.1))):
         cyl(.8*s,.36*s,(x,y,.2*s),wd,None,(0,0,0),.05); cyl(.7*s,.1*s,(x,y,.42*s),br); c=(x,y,1.35*s); sph(1.0*s,c,g,None,(1,1,1),96); shell=D.materials
         if i==0:
