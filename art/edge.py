@@ -73,4 +73,64 @@ def book():
     glow((1.75,-.9,.9),14,(1,.45,.15))
     for k in range(4):
         P=[(1.75+.16*math.sin(j*.7+k*1.7)*(j/12)+(k-1.5)*.2,.1,.6+j*.2) for j in range(13)]; tube(P,mat('#d8c0c8',.9),.012)
+MM={}
+def hose():
+    studio(PL,PA,(.1,0,1.0),(-2.2,-9.2,4.2),50,900,.45)
+    g=mat('#2fa85a',.32,coat=.6); y=mat('#ffd23a',.35,coat=.5); br=mat('#d9a548',.22,.95); an=mat('#1c1014',.25,coat=.8)
+    P=[]
+    for k in range(150):
+        t=k/149; a=t*6.283*2.6+2.2; r=2.0-.42*t*2.2 if False else 1.75+.12*math.sin(a*.5); P.append((.55+r*math.cos(a),.75+r*.8*math.sin(a),.34+t*1.25))
+    a=P[-1]; P+=[(a[0]-.5,a[1]-.9,a[2]-.1),(a[0]-1.4,a[1]-1.6,1.1),(-2.2,-1.35,.75),(-3.1,-1.5,.42),(-3.6,-1.55,.34)]
+    tube(P,g,.3)
+    e=empty((-3.75,-1.56,.33)); cyl(.33,.3,(0,0,0),br,e,(0,math.pi/2,0),.03); cyl(.24,.34,(-.12,0,0),mat('#201014',.8),e,(0,math.pi/2,0),0)
+    q=empty((-2.05,-1.52,1.17)); q.scale=(.82,.82,.82); q.rotation_euler=(.1,.36,.1)
+    for x,r in((-.36,.17),(-.02,.13),(.36,.24)): sph(r,(x,0,.05),an,q,(1.25,1,.95),40)
+    for k in(-1,0,1):
+        for s in(-1,1): rod((k*.1,0,.05),(k*.22,s*.3,.2),.022,an,q); rod((k*.22,s*.3,.2),(k*.34,s*.44,-.14),.018,an,q)
+    for s in(-1,1): rod((-.48,s*.06,.14),(-.72,s*.2,.32),.014,an,q); sph(.035,(-.5,s*.1,.13),mat('#ffffff',.2),q)
+def mail():
+    studio(PL,PA,(0,0,1.1),(0,-9.6,5.4),50,950,.5)
+    st=mat('#d4dae6',.2,.95); go=mat('#ffc545',.2,.95); pk=mat('#ff5a90',.25,coat=.8)
+    R=.27; dx=.40; dy=.38
+    for j in range(17):
+        for i in range(19):
+            x=(i-9+(.5 if j%2 else 0))*dx; y=(j-8)*dy*.92; r=math.hypot(x-.2,y); z=1.0+.85*math.exp(-r*r*.30)*math.cos(r*1.05)+.06*math.sin(x*1.7)
+            sx=(-.85*2*.30*(x-.2)*math.exp(-r*r*.30)); 
+            m=pk if (i,j)==(9,8) else go if (i*3+j*5)%11==0 else st
+            o=tor(R,.045,(x,y,z),m,None,(.55 if j%2 else -.55,-math.atan(sx)*.8,0))
+def band():
+    studio(PL,PA,(0,0,1.5),(0,-10.0,3.0),50,900,.45)
+    rb=mat('#ff5a3a',.4,coat=.4,sss=.2); wd=mat('#8a5a34',.4,coat=.5); st=mat('#c8ced8',.22,.95); bl=mat('#3f7be0',.35,coat=.4); 
+    box((6.6,2.0,.3),(0,.1,.15),wd,None,.08)
+    for x in(-2.5,.9): cyl(.2,2.3,(x,.5,1.45),st,None,(0,0,0),.05); sph(.27,(x,.5,2.62),st)
+    P=[]
+    for k in range(80):
+        t=k/80; 
+        if t<.42: u=t/.42; p=(-2.5+3.4*u,.27,1.7+.0*u)
+        elif t<.5: u=(t-.42)/.08; p=(.9+.23*math.sin(u*3.14),.5-.23*math.cos(u*3.14),1.7)
+        elif t<.92: u=(t-.5)/.42; p=(.9-3.4*u,.73,1.7)
+        else: u=(t-.92)/.08; p=(-2.5-.23*math.sin(u*3.14),.5+.23*math.cos(u*3.14),1.7)
+        P.append(p)
+    curve(P,.085,rb,None,True)
+    for (cx,cy,m,s) in((2.35,-.15,bl,3),(1.75,-.45,rb,8)):
+        Q=random.Random(s); Z=[(cx+(.62+.16*math.sin(3*t+s))*math.cos(t),cy+(.40+.12*math.cos(2*t+s))*math.sin(t),.40+.10*(1+math.sin(3*t+s))) for t in[k*6.283/40 for k in range(40)]]; curve(Z,.075,m,None,True)
+def can():
+    studio(PL,PA,(0,0,1.75),(.4,-10.2,4.3),50,800,.4)
+    st=mat('#d4dae6',.2,.95); R=1.45; H=3.0; R1=random.Random(5)
+    for z in(.12,H+.12): tor(R,.075,(0,0,z),st)
+    cyl(R,.08,(0,0,.1),st,None,(0,0,0),0)
+    cols=['#ffc545','#ff5a90','#5a9aff','#f6e8d8','#7a2a4a']; M=[mat(c,.45,coat=.4,emit=.12) for c in cols]
+    n=64; m=26
+    for i in range(n):
+        a=i*2*math.pi/n; d=(a-math.radians(272)+math.pi)%(2*math.pi)-math.pi
+        for j in range(m):
+            v=j/(m-1); 
+            if abs(d)<1.08-.10*math.sin(v*9+1): continue
+            f=math.sin(3*a+v*7)+math.sin(7*a-v*5)+math.cos(11*v+2*a); k=int((f+3)/6*4.99); 
+            b=box((2*math.pi*R/n*1.02,.04,(H-.1)/m*1.02),(math.cos(a)*R,math.sin(a)*R,.2+(H-.1)*(j+.5)/m),M[k],None,0,(0,0,a+math.pi/2))
+    c=(0,-.1,1.65); 
+    for k in range(1100):
+        q=k%2; r=.05+1.08*R1.random()**.8; t=q*math.pi+2.3*math.log(r/.06+.8)+R1.gauss(0,.2); X=math.cos(t)*r; Y=math.sin(t)*r; sph(R1.uniform(.008,.024),(c[0]+X,c[1]+Y*.75,c[2]+Y*.62+X*.12+R1.gauss(0,.02)),MM.setdefault(k%4,mat(['#a8c8ff','#ffffff','#ffd9a0','#ff9ac8'][k%4],.3,emit=5)),None,(1,1,1),8)
+    sph(.12,c,mat('#ffe6b0',.3,emit=9)); glow((0,-.5,1.65),30,(1,.85,.7))
+    e=empty((1.75,-.5,.1)); e.rotation_euler=(0,.0,0); cyl(.0,0.01,(0,0,-1),st)
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)

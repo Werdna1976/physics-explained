@@ -451,13 +451,13 @@ window.DIRECTORY_TEXT = String.raw`
 - Do black holes destroy information? | o | edge/information.html
 . I | Black hole information paradox | Quantum theory says information survives. Hawking's calculation says it doesn't.
 ## 8.2 | Candidate theories
-- String theory | u
+- String theory | u | edge/strings.html
 . T | String theory | Every particle is a tiny vibrating string, in a universe with extra dimensions.
-- Loop quantum gravity | u
+- Loop quantum gravity | u | edge/loop-gravity.html
 . T | Loop quantum gravity | Space itself comes in tiny indivisible pieces. It has no decisive test so far.
-- Emergent gravity | u
+- Emergent gravity | u | edge/emergent-gravity.html
 . T | Emergent gravity | Gravity might not be fundamental, much as temperature is a summary of moving atoms.
-- The universe as a hologram | u
+- The universe as a hologram | u | edge/hologram.html
 . I | Holographic principle | Everything inside a region might be described by information on its boundary.
 . T | AdS/CFT correspondence | A worked example of holography, in a universe that isn't shaped like ours.
 ## 8.3 | How science decides
