@@ -226,33 +226,33 @@ window.DIRECTORY_TEXT = String.raw`
 . X | Muon storage ring | Muons racing around a ring at CERN lived about 29 times longer than muons at rest.
 . X | Mountain muons | Particles that should decay on the way down reach sea level because their clocks run slow.
 ## 4.4 | Gravity as geometry
-- Falling feels like floating
+- Falling feels like floating |  | relativity/falling.html
 . L | Equivalence principle | In a closed box, you can't tell gravity from being accelerated.
 . I | Geodesic | The straightest possible path through curved spacetime. Falling things follow one.
-- Curved geometry | b
+- Curved geometry | b | relativity/curved.html
 . I | Curvature | On a globe, a triangle's angles add to more than 180 degrees.
 . I | Metric tensor | The ruler that tells you distances and times at each point in curved spacetime. | ds² = gμν dxμ dxν
-- Gravity slows time
+- Gravity slows time |  | relativity/gravity-time.html
 . E | Gravitational time dilation | Clocks lower down run slower. Your feet are aging slightly less than your head.
 . X | Pound–Rebka experiment | In 1960 it measured gravity's effect on light over the height of a tower.
 . Q | Einstein field equations | Matter tells spacetime how to curve, and curved spacetime tells matter how to move. | Gμν + Λgμν = (8πG/c⁴) Tμν
-- Bending light
+- Bending light |  | relativity/bending.html
 . X | 1919 eclipse expedition | Starlight passing the Sun shifted about as Einstein predicted.
 . E | Gravitational lensing | A galaxy can act as a lens and show you several copies of whatever is behind it.
-- Mercury's odd orbit
+- Mercury's odd orbit |  | relativity/mercury.html
 . E | Perihelion precession | Mercury's orbit turns by an extra 43 arcseconds a century. Einstein's theory explained it.
 . E | Frame dragging | A spinning mass drags spacetime around with it, very slightly.
 ## 4.5 | Extremes
-- Black holes
+- Black holes |  | relativity/black-holes.html
 . O | Black hole | A region where gravity is so strong that light can't leave.
 . Q | Schwarzschild radius | The size at which a mass becomes a black hole. For Earth, about 9 millimeters. | r = 2GM/c²
 . I | Event horizon | The point of no return. It isn't a surface, and you might not notice crossing it.
-- Falling into one
+- Falling into one |  | relativity/falling-in.html
 . E | Spaghettification | Your feet are pulled harder than your head, until it matters a great deal.
 . I | Singularity | Where the equations predict infinite density, which probably means the theory has run out.
-- Gravitational waves
+- Gravitational waves |  | relativity/waves.html
 . E | Gravitational waves | Ripples in spacetime from violent events, first detected directly in 2015 by LIGO.
-- Wormholes and time travel | u
+- Wormholes and time travel | u | relativity/wormholes.html
 . O | Wormhole | A shortcut allowed by the equations. It would need exotic material that nobody has.
 . I | Closed timelike curve | A path that loops back into its own past. Possible on paper, with no sign of it in nature.
 
