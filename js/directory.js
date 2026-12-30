@@ -145,7 +145,7 @@ window.DIRECTORY_TEXT = String.raw`
 - Standing waves |  | light/standing.html
 . E | Harmonics | Only waves that fit the string survive. That's where musical notes come from. | f = n v / 2L
 ## 3.2 | How light behaves
-- Reflection and bending
+- Reflection and bending |  | light/refraction.html
 . L | Law of reflection | Light bounces off a mirror at the same angle it arrived.
 . L | Snell's law | Light bends when it changes speed between materials. | n₁ sin θ₁ = n₂ sin θ₂
 . L | Fermat's principle | Light takes a path whose travel time can't be shortened by a small nudge, usually the fastest one.
