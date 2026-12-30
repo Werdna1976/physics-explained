@@ -118,4 +118,118 @@ def nursery():
     sph(.15,(math.cos(-1.2)*1.55,math.sin(-1.2)*1.55,0),mat('#4aa8f0',.35,coat=.5),e)
     p=(math.cos(-2.2)*2.45,math.sin(-2.2)*2.45,0); sph(.29,p,mat('#f0b070',.45,coat=.3),e); tor(.45,.035,p,mat('#ffe2b0',.5),e,(.5,.2,0))
 
+def eyeball():
+    studio('#0b7fa6','#a8e0f4',(0,0,1.25),(-1.6,-9.2,3.0),58,900,.5)
+    w=mat('#fffaf2',.18,coat=.8,sss=.1); ir=mat('#1f9ab8',.3,coat=.4); i2=mat('#7fe0e0',.35); bk=mat('#06070c',.08,coat=1); rd=mat('#d8503a',.5)
+    e=empty((.30,0,1.35)); e.rotation_euler=(.06,0,-.32); sph(1.3,(0,0,0),w,e)
+    sph(.72,(0,-.70,0),ir,e,(1,.86,1)); 
+    for k in range(40): a=k*.15708; rod((math.cos(a)*.31,-1.30,math.sin(a)*.31),(math.cos(a)*.60,-1.13,math.sin(a)*.60),.014,i2,e)
+    sph(.30,(0,-1.22,0),bk,e,(1,.42,1)); sph(.09,(-.22,-1.36,.27),mat('#ffffff',.1,emit=3),e)
+    R=random.Random(3)
+    for k in range(16):
+        a=k*.3927+R.uniform(-.1,.1); P=[]
+        for j in range(6): t=2.3-j*.22; q=a+R.uniform(-.09,.09); P.append((math.sin(t)*math.cos(q)*1.302,math.cos(t)*-1*-1.302,math.sin(t)*math.sin(q)*1.302))
+        curve(P,.012,rd,e)
+    curve([(.1,1.25,0),(.3,1.7,-.1),(1.2,2.0,-.5),(2.0,1.6,-.9)],.17,mat('#f0b890',.5),e)
+    y=mat('#ffd23a',.4,emit=2.5); sph(.13,(-1.05,-2.6,1.70),y); 
+    P=[(-1.05+k*.065,-2.6-k*.02,1.70-k*.012+.10*math.sin(k*1.05)) for k in range(-12,-1)]; curve(P,.03,y)
+def lunch():
+    studio('#0b7fa6','#a8e0f4',(0,0,1.0),(0,-9.6,3.6),56,900,.45)
+    br=mat('#e8b468',.8); cr=mat('#a8662c',.75); gr=mat('#58b83a',.6); tm=mat('#d9371c',.35,coat=.4); ch=mat('#ffc42e',.45); hm=mat('#f08a8a',.5); pl=mat('#ffffff',.2,coat=.6)
+    lathe([(0,0),(.9,0),(1.35,.10),(1.45,.16),(1.35,.14),(.9,.05),(0,.05)],(-1.15,0,.02),pl)
+    def tri(z,h,m,s=1): poly([(-.95*s,-.62*s),(.95*s,-.62*s),(0,.98*s)],h,m,E,z,.05)
+    E=empty((-1.15,-.05,.78)); E.rotation_euler=(-.06,0,.95)
+    tri(-.44,.20,br); tri(-.29,.07,gr,1.07); tri(-.19,.10,tm,.98); tri(-.06,.09,ch,1.05); tri(.06,.12,hm,1.0); tri(.19,.07,gr,1.08); tri(.34,.20,br)
+    g=mat('#fff0a8',.15,emit=5); m=mat('#aab2c4',.25,1); b=empty((1.45,0,0))
+    cyl(.52,.22,(0,0,.11),mat('#22305a',.4,coat=.4),b); cyl(.24,.36,(0,0,.40),m,b)
+    for z in(.32,.42,.52): tor(.245,.03,(0,0,z),m,b)
+    lathe([(.20,.58),(.24,.72)]+[(.56*math.sin(a),1.32-.56*math.cos(a)) for a in[.75+k*.12 for k in range(20)]],(0,0,0),g,b); glow((1.45,-1.3,1.7),70,(1,.8,.4))
+    for y,c in((-.55,'#d9371c'),(-.25,'#141a33')): curve([(-.45,y*.6,.75),(.0,y-.4,.10),(.5,y-.35,.07),(1.0,y*.4-.3,.12),(1.2,y*.3,.16)],.045,mat(c,.4))
+def pin():
+    studio('#141d3d','#8a9ae8',(0,0,1.45),(0,-10,3.2),56,800,.45)
+    e=empty((0,0,.6)); e.rotation_euler=(.35,0,.3); sph(1.45,(0,0,0),mat('#2a8ad0',.3,coat=.5),e); g=mat('#5fae4c',.7); R=random.Random(12)
+    for k in range(9):
+        a,b=R.uniform(3.5,6.0),R.uniform(-.3,1.25)
+        for j in range(9): q,r=a+R.gauss(0,.19),b+R.gauss(0,.14); sph(R.uniform(.20,.34),(math.cos(q)*math.cos(r)*1.27,math.sin(q)*math.cos(r)*1.27,math.sin(r)*1.27),g,e,seg=24)
+    r=mat('#e8421c',.25,coat=.6); lathe([(0,0),(.06,.12),(.30,.55),(.37,.80),(.34,.97),(.20,1.13),(0,1.18)],(0,-.75,1.72),r); sph(.17,(0,-1.08,2.54),mat('#ffffff',.3),None,(1,.4,1))
+    bl=mat('#2a4a9a',.25,.3,coat=.5); go=mat('#ffc42e',.3,.6); w=mat('#e8ecf6',.35)
+    for x,z,t in((-2.15,2.35,.3),(2.2,2.5,-.3),(-1.55,.35+.55,.1)) :
+        s=empty((x,-.4,z)); s.rotation_euler=(.2,t,.25); box((.34,.34,.44),(0,0,0),go,s,.04); cyl(.10,.14,(0,0,-.28),w,s,r2=.03)
+        for d in(-1,1):
+            rod((0,0,0),(d*.3,0,0),.025,w,s)
+            for k in range(3): box((.20,.04,.36),(d*(.38+k*.22),0,0),bl,s,.01)
+    for x,z in((-2.15,2.35),(2.2,2.5),(-1.55,.9)):
+        for k in range(1,9): t=k/9; sph(.028,(x*(1-t),-.4-.35*t,z*(1-t)+1.75*t),mat('#ffe27a',.4,emit=3),seg=12)
+def pylon():
+    studio('#0b7fa6','#ffe0b0',(0,0,1.75),(-2.2,-11,2.6),52,900,.5)
+    box((14,8,.2),(0,1,-.07),mat('#5fae4c',.9),None,.02); st=mat('#cfd6e4',.35,.5); ins=mat('#c8502a',.25,coat=.6); wi=mat('#1c2440',.4)
+    def tw(x,y,s):
+        e=empty((x,y,0)); e.scale=(s,)*3; f=lambda z:.52*(1-z/3.6)+.07
+        for a in(-1,1):
+            for b in(-1,1): rod((a*f(0),b*f(0),0),(a*f(3.4),b*f(3.4),3.4),.035,st,e)
+        Z=[0,.6,1.15,1.65,2.1,2.5,2.9,3.4]
+        for p,q in zip(Z,Z[1:]):
+            for a,b,c,d in((-1,-1,1,-1),(1,-1,-1,-1),(-1,1,1,1),(1,1,-1,1),(-1,-1,-1,1),(1,-1,1,1)): rod((a*f(p),b*f(p),p),(c*f(q),d*f(q),q),.016,st,e)
+        for z,L in((2.1,1.15),(2.65,.95),(3.2,.75)):
+            for d in(-1,1):
+                rod((0,-f(z),z),(d*L,0,z+.05),.026,st,e); rod((0,f(z),z),(d*L,0,z+.05),.026,st,e); rod((0,0,z+.28),(d*L,0,z+.05),.018,st,e)
+                for k in range(4): cyl(.055,.03,(d*L,0,z-.03-k*.055),ins,e,bev=.008,seg=20)
+        return [(x+d*L*s,y,(z-.24)*s) for z,L in((2.1,1.15),(2.65,.95),(3.2,.75)) for d in(-1,1)]
+    A=tw(-.75,-.6,1.02); B=tw(1.95,2.6,.95); 
+    for p,q in zip(A,B):
+        curve([(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t-.5*4*t*(1-t)*.6) for t in[k/8 for k in range(9)]],.014,wi)
+        o=(p[0]-3.2,p[1]-3.8,p[2]); curve([(p[0]+(o[0]-p[0])*t,p[1]+(o[1]-p[1])*t,p[2]-.5*4*t*(1-t)*.6) for t in[k/8 for k in range(9)]],.014,wi)
+    w=mat('#fff4e2',.6); r=mat('#d9431c',.5); y=mat('#ffd23a',.4,emit=4)
+    for x,yy,c in((1.5,-1.4,'#d9431c'),(2.7,-.7,'#22408a')):
+        e=empty((x,yy,0)); e.rotation_euler=(0,0,-.2); box((.80,.7,.55),(0,0,.27),w,e,.02); poly([(-.5,.52),(.5,.52),(0,.98)],.84,mat(c,.5),e,0,.02); box((.16,.03,.2),(-.2,-.35,.30),y,e,.005); box((.16,.03,.2),(.2,-.35,.30),y,e,.005)
+def xhand():
+    studio('#0d1a3a','#6a8ae0',(0,0,1.75),(0,-10,2.0),54,420,.3)
+    bx=mat('#d8e2ee',.4); lt=mat('#0c2a5e',.5,emit=.6); box((4.2,.25,3.7),(0,.35,1.75),bx,None,.12); box((3.8,.1,3.3),(0,.2,1.75),lt,None,.03)
+    fl=mat('#3f86d8',.6,emit=.55); bo=mat('#f4fbff',.4,emit=1.5); gd=mat('#ffd23a',.2,.8,emit=1.2); y=.12
+    F=[(-.62,1.55,-.86,2.72,.17),(-.24,1.66,-.34,3.10,.18),(.14,1.66,.18,3.18,.18),(.50,1.55,.68,2.86,.17)]
+    box((1.45,.10,1.25),(-.04,y,1.12),fl,None,.05); box((.95,.10,.6),(-.02,y,.42),fl,None,.05)
+    for a,b,c,d,r in F: rod((a,y,b),(c,y,d),r*1.18,fl); sph(r*1.18,(c,y,d),fl)
+    rod((.50,y,.85),(1.28,y,1.75),.21,fl); sph(.21,(1.28,y,1.75),fl)
+    def bone(p,q,r): rod(p,q,r*.62,bo); sph(r,p,bo,None,(1,.8,1),20); sph(r*.9,q,bo,None,(1,.8,1),20)
+    Y=-.12
+    for i,(a,b,c,d,r) in enumerate(F):
+        w=(-.32+i*.20,Y,.78); bone(w,(a*.98,Y,b-.10),.085); g=lambda t:(a+(c-a)*t,Y,b+(d-b)*t)
+        bone(g(.04),g(.42),.08); bone(g(.49),g(.75),.07); bone(g(.81),g(1.0),.055)
+        if i==2: tor(.15,.05,g(.22),gd,None,(0,.0,0))
+    bone((.36,Y,.74),(.72,Y,1.12),.085); bone((.78,Y,1.19),(1.02,Y,1.46),.08); bone((1.07,Y,1.52),(1.26,Y,1.74),.06)
+    for x,z in((-.30,.62),(-.10,.58),(.10,.60),(.28,.58),(-.18,.46),(.02,.44),(.2,.45)): sph(.10,(x,Y,z),bo,None,(1,.8,.9),20)
+    bone((-.20,Y,.32),(-.22,Y,.08),.11); bone((.14,Y,.32),(.16,Y,.08),.13); glow((0,-2.2,1.8),40,(.5,.7,1))
+def curve_ball():
+    studio('#0b7fa6','#a8e0f4',(0,0,1.45),(0,-9.6,2.2),58,950,.5)
+    w=mat('#fffaf0',.55); r=mat('#d8281c',.5); e=empty((.55,0,1.5)); e.rotation_euler=(.35,.45,.25); sph(1.2,(0,0,0),w,e,seg=96)
+    def sm(t,o=0):
+        a=.42; x=math.cos(t)*(1-a)+a*math.cos(3*t); yy=math.sin(t)*(1-a)-a*math.sin(3*t); z=2*math.sqrt(a*(1-a))*math.sin(2*t); return Vector((x,yy,z)).normalized()
+    N=110; P=[sm(k/N*6.2832) for k in range(N)]
+    for k in range(N):
+        t=(P[(k+1)%N]-P[k-1]).normalized(); s=P[k].cross(t)
+        for d in(-1,1): rod((P[k]+s*.012*d)*1.205,((P[k]+s*.105*d-t*.045).normalized())*1.215,.017,r,e)
+    curve([tuple(p*1.203) for p in P],.010,mat('#c8b8a0',.6),e,True)
+    ar=mat('#ffd23a',.35,coat=.3)
+    P=[(math.cos(a)*1.62+.55,-.3,math.sin(a)*1.62+1.5) for a in[2.5-k*.13 for k in range(14)]]; curve(P,.06,ar); p,q=Vector(P[-1]),Vector(P[-2]); d=(p-q).normalized()
+    o=cyl(.19,.36,p+d*.15,ar,None,bev=.02,r2=.0); o.rotation_mode='QUATERNION'; o.rotation_quaternion=d.to_track_quat('Z','Y')
+    m=mat('#c8ecff',.4,emit=.6)
+    for k in range(6): z=.62+k*.36; curve([(-3.0-.12*(k%2),-.2,z+.12),(-2.2,-.2,z+.05),(-1.5,-.2,z),(-1.0-.18*abs(k-2.5),-.2,z)],.026,m)
+def bike():
+    studio('#0b7fa6','#a8e0f4',(0,0,1.25),(-1.3,-9.8,2.2),52,950,.5)
+    bk=mat('#15182a',.6); rm=mat('#dfe5f0',.25,.9); sp=mat('#cfd6e4',.3,.8); rd=mat('#e8421c',.25,coat=.8); br=mat('#7a4a28',.6); go=mat('#ffc42e',.3,.7); Bx,Fx,R=-1.35,1.35,.86
+    for x in(Bx,Fx):
+        tor(R,.065,(x,0,R+.06),bk,None,(math.pi/2,0,0)); tor(R-.08,.03,(x,0,R+.06),rm,None,(math.pi/2,0,0)); cyl(.06,.24,(x,0,R+.06),rm,None,(math.pi/2,0,0))
+        for k in range(24): a=k*.2618; rod((x+.05*math.cos(a+.9),.05*(-1)**k,R+.06+.05*math.sin(a+.9)),(x+math.cos(a)*(R-.09),0,R+.06+math.sin(a)*(R-.09)),.007,sp)
+    c=R+.06; bb=(-.32,0,.72); st=(-.62,0,1.98); hd=(.86,0,2.02); hb=(.95,0,1.72)
+    for a,b,r in((bb,st,.05),(st,hd,.05),(bb,hb,.06),(hd,hb,.06)): rod(a,b,r,rd)
+    for y in(-.1,.1): rod((bb[0],y,bb[2]),(Bx,y,c),.03,rd); rod((st[0],y*.5,st[2]),(Bx,y,c),.028,rd); rod((.97,y,1.66),(Fx,y,c),.035,rd)
+    rod(st,(-.70,0,2.32),.035,rm); sph(.17,(-.70,0,2.37),br,None,(1.9,.9,.42)); rod(hd,(.80,0,2.30),.035,rm)
+    curve([(.62,-.52,2.38),(.72,-.50,2.42),(.92,-.30,2.40),(.82,0,2.32),(.92,.30,2.40),(.72,.50,2.42),(.62,.52,2.38)],.035,rm)
+    for y in(-.52,.52): rod((.50,y,2.36),(.70,y*.98,2.42),.05,br)
+    tor(.24,.03,(bb[0],-.13,bb[2]),go,None,(math.pi/2,0,0)); tor(.11,.03,(Bx,-.13,c),go,None,(math.pi/2,0,0))
+    for d,y in((1,-.18),(-1,.18)): q=(bb[0]+d*.30,y,bb[2]-d*.22); rod((bb[0],y,bb[2]),q,.03,rm); box((.24,.18,.05),(q[0],y*1.6,q[2]),bk,None,.01)
+    for s in(1,-1): rod((bb[0],-.13,bb[2]+s*.24),(Bx,-.13,c+s*.11),.013,bk)
+    poly([(.96,2.02),(1.42,2.02),(1.42,2.36),(.96,2.36)],.46,mat('#d8a860',.7),None,0,.03)
+    e=empty((1.18,-.02,2.52)); k=mat('#20243c',.6); sph(.20,(0,0,.06),k,e); [cyl(.075,.16,(x,0,.26),k,e,r2=.0) for x in(-.11,.11)]; [sph(.036,(x,-.17,.10),go,e) for x in(-.07,.07)]
+
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)

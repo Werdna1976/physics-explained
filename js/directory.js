@@ -536,9 +536,18 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Giant impact | Something the size of Mars hit the young Earth, and the Moon is made of what flew off.
 . I | Meter barrier | Boulders break when they collide, so nobody's sure how planets get past that size.
 ## 9.3 | Life and the body | ant | Why ants can fall off a skyscraper, and how you see, hear, and stay warm.
-- Why size matters
-- How you see and hear
-- The body as an engine
+- Why size matters |  | everyday/size.html
+. L | Square-cube law | Double the length of something and it has four times the surface and eight times the weight. | 2 × longer = 4 × surface = 8 × weight
+. L | Kleiber's law | Big animals burn less per pound. Nobody agrees on exactly why. | energy ≈ weight to the ¾ power
+. I | Surface tension | Water has a skin. You don't notice, but to a bug it's flypaper.
+- How you see and hear |  | everyday/senses.html
+. I | Three-color vision | Every color you see is three numbers. That's how a screen fakes yellow.
+. X | Finding your blind spot | Cover an eye, stare at a cross, and make a cat vanish.
+. O | Cochlea | The ear's rolled-up keyboard, where each spot answers to one note.
+- The body as an engine |  | everyday/body.html
+. Q | Basal metabolic rate | The power it takes just to be alive: about 85 watts.
+. I | Evaporative cooling | Sweat only cools you if it dries.
+. O | ATP synthase | A spinning motor in your cells that recharges your fuel.
 ## 9.4 | Machines and gadgets | oven | What's going on inside the things you own, from the microwave to the map on your phone.
 - The microwave oven
 - GPS
