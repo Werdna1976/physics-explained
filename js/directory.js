@@ -461,12 +461,12 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Holographic principle | Everything inside a region might be described by information on its boundary.
 . T | AdS/CFT correspondence | A worked example of holography, in a universe that isn't shaped like ours.
 ## 8.3 | How science decides
-- How a theory gets tested | b
+- How a theory gets tested | b | edge/testing.html
 . I | Falsifiability | A useful theory says what would prove it wrong.
 . I | Five sigma | The usual bar for claiming a particle discovery: about a 1 in 3.5 million fluke.
-- Cold fusion | x
+- Cold fusion | x | edge/cold-fusion.html
 . X | Cold fusion claim | Announced in 1989 and never reliably repeated.
-- The neutrinos that seemed to beat light | x
+- The neutrinos that seemed to beat light | x | edge/fast-neutrinos.html
 . X | OPERA neutrino anomaly | In 2011 neutrinos appeared to beat light. A loose fiber-optic cable was a big part of it.
 ## 8.4 | New findings
 - A running log of results that changed a page
