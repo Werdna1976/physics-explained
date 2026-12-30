@@ -506,10 +506,22 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 9 | everyday | Everyday world | storm | #0b7fa6 | Weather, planets, bodies, gadgets, and games: the same laws, out in the open.
 ## 9.1 | Sky and weather | storm | Where the wind comes from, what a thundercloud is charging, and how a rainbow finds you.
-- Rainbows and halos
-- Wind and storms
-- Lightning
-- Climate and the greenhouse effect
+- Rainbows and halos |  | everyday/index.html
+. E | Rainbow | Light piles up at 42 degrees from the point opposite the Sun. Everyone sees their own.
+. E | Alexander's band | The darker strip of sky between a double rainbow's two bows.
+. E | Halo and sun dogs | Ice crystals bend light by at least 22 degrees, making a ring or two bright spots by the Sun.
+- Wind and storms |  | everyday/wind.html
+. I | Coriolis effect | On a turning planet, moving things drift sideways. It steers storms and ignores sinks. | a = 2 Ω v sin(latitude)
+. E | Sea breeze | Land heats faster than water, so wind blows in by day and out by night.
+. E | Hurricane | A heat engine that runs on warm seawater.
+- Lightning |  | everyday/lightning.html
+. E | Lightning | Air holds charge back until it breaks down, and then it's a wire.
+. X | Franklin's kite, 1752 | It proved clouds are electric. It wasn't struck.
+. Q | How lightning starts | The fields measured in clouds look too weak. Not settled.
+- Climate and the greenhouse effect |  | everyday/climate.html
+. E | Greenhouse effect | Some gases catch heat leaving the ground and send part of it back. Without it, Earth would average 0°F.
+. I | Climate sensitivity | How much warmer it gets when carbon dioxide doubles: about 5°F, probably between 4.5 and 7.
+. X | Foote's experiment, 1856 | Jars of gas in the sun. The carbon dioxide one got hottest.
 ## 9.2 | Earth and planets | core | A hot core, a drifting crust, and a disk of dust that turned into real estate.
 - Inside the Earth
 - Earthquakes
