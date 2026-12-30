@@ -2,6 +2,7 @@ import sys; sys.path.insert(0,'/home/user/render')
 from lib import *
 a=sys.argv; WHICH=a[1].split(','); SC=float(a[2]); SAM=int(a[3])
 PL='#2f5a20'; PA='#a4c48e'
+def tube(P,m,r=.065): curve(P,r,m)
 def studio(wall,amb,look,loc,lens,p=900,st=.45):
     reset(); world(amb,st); sweep(wall,7)
     area((-5,-7,8),look,p,4,'#fff3e2'); area((7,-5,4),look,p*.35,4,'#dbe8ff'); area((0,4,8),look,p*.4,3); cam(loc,look,lens)
@@ -181,10 +182,10 @@ def lonely():
     for k in range(46):
         x=random.uniform(-3.4,3.4); y=random.uniform(-1.5,1.5)
         if abs(x)<1.0 and y<.9: continue
-        cyl(random.uniform(.14,.26),.035,(x,y,.27),gl if k%2 else gh,None,(0,0,0),0)
+        cyl(random.uniform(.14,.26),.035,(x,y,.265+k*.0012),gl if k%2 else gh,None,(0,0,0),0)
     cyl(.75,.5,(0,-.2,.5),mat('#d9a548',.2,.95),None,(0,0,0),.05); sph(.72,(0,-.2,1.45),mat('#e0321c',.1,coat=1,emit=.35)); glow((0,-1.6,2.4),45,(1,.7,.45))
 def fridge():
-    studio(PL,PA,(0,0,1.7),(1.2,-11,3.0),50,820,.45)
+    studio(PL,PA,(0,0,2.1),(1.2,-11.8,3.2),50,820,.45)
     rd=mat('#d8281c',.25,coat=1); st=mat('#dfe6ee',.12,1.0); bl=mat('#2f74c0',.45,coat=.7); gr=mat('#5fae4c',.6)
     sph(3.4,(0,.2,-2.35),bl)
     import random; random.seed(3)

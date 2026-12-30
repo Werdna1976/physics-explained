@@ -376,13 +376,13 @@ window.DIRECTORY_TEXT = String.raw`
 - Neutrinos that change type |  | forces/neutrinos.html
 . E | Neutrino oscillation | They switch identity in flight, so they must have mass.
 ## 6.4 | What it leaves out
-- Why is there more matter than antimatter? | o
+- Why is there more matter than antimatter? | o | forces/more-matter.html
 . I | Matter–antimatter asymmetry | The Big Bang should have made equal amounts, which would have wiped each other out.
-- Why is gravity so weak? | o
+- Why is gravity so weak? | o | forces/why-gravity-is-weak.html
 . I | Hierarchy problem | A fridge magnet beats the pull of the whole Earth. Nobody knows why.
-- Supersymmetry | u
+- Supersymmetry | u | forces/supersymmetry.html
 . T | Supersymmetry | A hidden partner for every particle. The Large Hadron Collider hasn't found any.
-- One force to unify them | u
+- One force to unify them | u | forces/unification.html
 . T | Grand unified theories | The forces might merge at extreme energies. The proton decay they predict hasn't been seen.
 
 # 7 | universe | The universe | galaxy | #26346f | Where it all came from, and the 95% of it we can't identify.
