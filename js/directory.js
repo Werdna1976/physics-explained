@@ -31,7 +31,7 @@ window.DIRECTORY_TEXT = String.raw`
 - Action and reaction | | newton/action-reaction.html
 . L | Newton's third law | Forces come in pairs. Push on a wall and it pushes back on you equally hard. | F₁₂ = −F₂₁
 . I | Normal force | The push a surface gives back. It's what a bathroom scale reads.
-- Friction and drag
+- Friction and drag | | newton/friction.html
 . I | Static and kinetic friction | Getting a couch moving is harder than keeping it moving. | f ≤ μ N
 . E | Terminal velocity | The speed at which air drag balances weight, so a falling skydiver stops speeding up.
 . L | Hooke's law | Stretch a spring twice as far and it pulls back twice as hard. | F = −k x
