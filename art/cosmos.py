@@ -103,4 +103,32 @@ def horn():
         for sy in(-1,1): sph(.035,(.49,sy*.155,.87),mat('#ff7a2a',.3),q); sph(.3,(-.12,sy*.27,.46),mat('#6a7590',.55),q,(1.4,.3,.7)); rod((.02,sy*.12,.14),(.04,sy*.14,-.02),.025,og,q)
         box((.42,.3,.07),(-.62,0,.4),mat('#5a657e',.55),q,.03)
     pig((-3.0,-2.3,0),.5,1.0); pig((-1.7,-2.9,0),2.5,1.0)
+def fourstars():
+    studio(PL,PA,(.3,0,1.6),(0,-11.8,3.2),50,520,.3)
+    wd=mat('#5a2f1c',.35,coat=.6); br=mat('#d9a548',.22,.95)
+    for x,r,c,e,g in((-2.7,.34,'#ff5a2a',2.6,(1,.4,.2)),(-1.25,.55,'#ffb63a',3.2,(1,.75,.3)),(.55,.85,'#fff0d8',3.0,(1,.95,.85)),(2.75,1.2,'#7ab0ff',2.8,(.5,.7,1))):
+        lathe([(0,0),(r*.75,0),(r*.78,.08),(r*.4,.2),(.09,.28),(.09,.5),(r*.4,.58),(0,.6)],(x,0,0),br); sph(r,(x,0,.52+r),mat(c,.4,emit=e)); glow((x,-r-.5,.6+r),14*r,g)
+def onion():
+    studio(PL,PA,(0,0,1.95),(2.2,-10.4,4.0),50,820,.45)
+    C=['#b8602a','#f0d090','#c878c8','#7a5ad8','#3f7ae0','#38b0a0','#e8e8f0']; R=[1.7,1.42,1.16,.92,.7,.48,.27]; import bmesh
+    for i,(c,r) in enumerate(zip(C,R)):
+        m=mat(c,.35,coat=.4,emit=.55 if i else .0) if i<6 else mat(c,.2,1.0)
+        me=D.meshes.new('o'); bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=96,v_segments=48,radius=r); bm.to_mesh(me); o=D.objects.new('o',me); o.data.materials.append(m); C_=bpy.context.collection; C_.objects.link(o); o.location=(0,0,1.75)
+        for p in me.polygons: p.use_smooth=True
+        if i<6:
+            bpy.ops.mesh.primitive_cube_add(size=4,location=(2.0+.014*i,-2.0-.014*i,3.75+.014*i)); k=C.object if hasattr(C,'object') else bpy.context.object; k=bpy.context.object; k.hide_render=True; k.display_type='WIRE'
+            b=o.modifiers.new('b','BOOLEAN'); b.operation='DIFFERENCE'; b.object=k; b.solver='EXACT' if 'EXACT' in [e.identifier for e in b.bl_rna.properties['solver'].enum_items] else b.solver
+    curve([(0,0,3.4),(.05,.02,3.8),(-.08,0,4.2)],.12,mat('#b8602a',.6)); curve([(-.05,0,3.4),(-.2,.05,3.8),(-.45,0,4.1)],.09,mat('#c8743a',.6)); glow((1.6,-2.2,3.2),30,(1,.9,.7))
+def beacon():
+    studio(PL,PA,(0,0,2.2),(0,-12.4,3.0),50,520,.3)
+    wh=mat('#f0f2f8',.4,coat=.3); rd=mat('#d8321c',.35,coat=.4); dk=mat('#2a3350',.4,.3); rk=mat('#4a5270',.8); gl=mat('#bfe0ff',.05,trans=1)
+    import random; random.seed(3)
+    for k in range(16): a=k*.42; r=random.uniform(.9,1.9); sph(random.uniform(.25,.6),(math.cos(a)*r,math.sin(a)*r*.7,.05),rk,None,(1.2,1,.7),16)
+    for i in range(6): r0=.78-.055*i; cyl(r0,.5,(0,0,.5+.5*i),rd if i%2 else wh,None,(0,0,0),0,r0-.055)
+    cyl(.72,.1,(0,0,3.28),dk); cyl(.36,.62,(0,0,3.62),gl,None,(0,0,0),0); sph(.24,(0,0,3.62),mat('#dff0ff',.3,emit=14)); lathe([(.52,0),(0,.42)],(0,0,3.94),rd); sph(.07,(0,0,4.42),dk)
+    for k in range(10): a=k*6.283/10; rod((math.cos(a)*.66,math.sin(a)*.66,3.3),(math.cos(a)*.66,math.sin(a)*.66,3.55),.018,dk)
+    tor(.66,.022,(0,0,3.55),dk)
+    b=D.materials.new('b'); b.use_nodes=True; t=b.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputMaterial'); e=t.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(.55,.75,1,1); e.inputs[1].default_value=1.1; tr=t.nodes.new('ShaderNodeBsdfTransparent'); mx=t.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.09; t.links.new(tr.outputs[0],mx.inputs[1]); t.links.new(e.outputs[0],mx.inputs[2]); t.links.new(mx.outputs[0],o.inputs[0])
+    for s in(-1,1): lathe([(.1,0),(.75,5.4)],(0,0,3.62),b,None,(0,s*math.radians(83),0))
+    glow((0,-1.0,3.7),30,(.7,.85,1))
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)

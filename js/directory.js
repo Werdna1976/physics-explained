@@ -403,13 +403,13 @@ window.DIRECTORY_TEXT = String.raw`
 - The oldest light |  | cosmos/oldest-light.html
 . O | Cosmic microwave background | The afterglow from when the universe first turned transparent, about 380,000 years in.
 ## 7.2 | Stars
-- How stars shine
+- How stars shine |  | cosmos/stars.html
 . I | Nuclear fusion in stars | Hydrogen squeezes into helium, and a little mass becomes light.
 . I | Hertzsprung–Russell diagram | Plot stars by color and brightness, and their life stories appear.
-- Where the elements came from
+- Where the elements came from |  | cosmos/elements.html
 . I | Nucleosynthesis | Hydrogen came from the Big Bang. The calcium in your bones came from stars.
 . O | Supernova | A star's explosion, which can briefly outshine its whole galaxy.
-- Neutron stars
+- Neutron stars |  | cosmos/neutron-stars.html
 . O | Neutron star | More than the Sun's mass in a ball the size of a city.
 . O | Pulsar | A spinning neutron star that sweeps a beam past us like a lighthouse.
 . L | Chandrasekhar limit | A white dwarf heavier than about 1.4 Suns can't hold itself up.
