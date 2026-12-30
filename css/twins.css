@@ -22,3 +22,6 @@
 @media(max-width:800px){.three,.four{grid-template-columns:minmax(0,1fr)}.qa{columns:1}.speeds div,.bars div{grid-template-columns:minmax(0,1fr);gap:.1rem}.ages{padding:.8rem 1rem}.film button{display:none}}
 .cmp{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.cmp th,.cmp td{text-align:left;padding:.6rem .5rem .6rem 0;border-bottom:1px solid #ffffff33}.cmp thead th{font-weight:750}.cmp tbody th{font-weight:500}.cmp td{font-weight:750;font-size:1.12rem}.cmp :is(th,td):nth-child(2){color:#ff9a78}.cmp :is(th,td):nth-child(3){color:#ffc545}.cmp .same td{color:#fff}
 @media(max-width:800px){.film .chips button{display:block}}
+
+.dark .chips button[aria-pressed=true],.ages .chips button[aria-pressed=true],.tell .chips button[aria-pressed=true]{background:#ffc545;color:#141a33}
+.dark .chips button:not([aria-pressed=true]),.ages .chips button:not([aria-pressed=true]),.tell .chips button:not([aria-pressed=true]){background:#ffffff26;color:#fff}

@@ -414,21 +414,21 @@ window.DIRECTORY_TEXT = String.raw`
 . O | Pulsar | A spinning neutron star that sweeps a beam past us like a lighthouse.
 . L | Chandrasekhar limit | A white dwarf heavier than about 1.4 Suns can't hold itself up.
 ## 7.3 | The dark universe
-- Galaxies spin too fast
+- Galaxies spin too fast |  | cosmos/fast-galaxies.html
 . E | Galaxy rotation curves | Outer stars orbit so fast that they should fly off. Vera Rubin's measurements made this hard to ignore.
-- Dark matter | o
+- Dark matter | o | cosmos/dark-matter.html
 . I | Dark matter | Something with gravity and no light, about five times as common as ordinary matter.
 . X | Bullet Cluster | Two galaxy clusters collided, and most of the gravity ended up away from most of the visible matter.
-- Modified gravity | u
+- Modified gravity | u | cosmos/modified-gravity.html
 . T | MOND | Change the law of gravity instead of adding dark matter. It does well for single galaxies and poorly for clusters.
-- The expansion is speeding up
+- The expansion is speeding up |  | cosmos/speeding-up.html
 . X | Supernova surveys of 1998 | Distant supernovae looked too dim, so the expansion must be accelerating.
-- Dark energy | o
+- Dark energy | o | cosmos/dark-energy.html
 . I | Dark energy | Whatever is driving the acceleration. It's about 70% of the universe's energy.
 . C | Cosmological constant, Λ | The simplest version: empty space has a little energy of its own.
-- Is dark energy changing? | o
+- Is dark energy changing? | o | cosmos/changing.html
 . I | Evolving dark energy | Recent galaxy surveys hint that it may be weakening. The evidence isn't settled.
-- Two answers for the expansion rate | o
+- Two answers for the expansion rate | o | cosmos/hubble-tension.html
 . I | Hubble tension | Two careful methods disagree about how fast the universe is expanding.
 ## 7.4 | Beginning and end
 - Inflation | u
