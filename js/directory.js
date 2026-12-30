@@ -76,12 +76,12 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Chaos | Tiny differences at the start grow until prediction fails, even though every rule is exact.
 . O | Lagrange points | Five spots where a small object can keep pace with two larger ones. The Webb telescope orbits near one.
 ## 1.6 | Deeper laws
-- Energy and work
+- Energy and work |  | laws/index.html
 . L | Conservation of energy | Energy changes form but never disappears. | E total = constant
 . I | Kinetic energy | Energy of motion. Double the speed and you get four times as much. | K = ½ m v²
 . I | Potential energy | Energy stored by position, like a rock on a ledge. | U = m g h
 . I | Work and power | Work is force through a distance. Power is how quickly it's done. | W = F d,  P = W/t
-- Pendulums and springs
+- Pendulums and springs |  | laws/pendulum.html
 . E | Simple harmonic motion | The rhythm of anything pulled back in proportion to how far it has moved. | T = 2π√(L/g)
 . E | Resonance | Push a swing in time with its own rhythm and small pushes add up.
 - Least action | b
