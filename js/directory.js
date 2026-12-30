@@ -36,10 +36,10 @@ window.DIRECTORY_TEXT = String.raw`
 . E | Terminal velocity | The speed at which air drag balances weight, so a falling skydiver stops speeding up.
 . L | Hooke's law | Stretch a spring twice as far and it pulls back twice as hard. | F = −k x
 ## 1.3 | Momentum
-- What momentum is
+- What momentum is | | momentum/index.html
 . I | Momentum | Mass times velocity: how hard something is to stop. | p = m v
 . I | Impulse | A force applied over time changes momentum. Airbags stretch the time to shrink the force. | F Δt = Δp
-- Head-on collisions
+- Head-on collisions | | momentum/collisions.html
 . L | Conservation of momentum | With no outside push, the total momentum never changes, whatever crashes into what. | Σp before = Σp after
 . O | Newton's cradle | Lift one ball and one flies out the far side. Momentum and energy together allow almost nothing else.
 . I | Elastic and inelastic collisions | Bouncy collisions keep the motion energy. Sticky ones turn some of it into heat and dents.
