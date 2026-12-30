@@ -17,10 +17,10 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Galilean relativity | Below deck on a smooth ship, no experiment tells you whether you're moving.
 . I | Reference frame | The point of view you measure from. Most arguments about motion are really about this.
 ## 1.2 | Newton's laws
-- Speed, velocity, and vectors | b
+- Speed, velocity, and vectors | b | newton/velocity.html
 . I | Vector | A quantity with a size and a direction, drawn as an arrow. Arrows add tip to tail.
 . I | Velocity | Speed plus direction. Turning a corner at a steady speed still changes your velocity.
-- Rates of change: calculus in pictures | b
+- Rates of change: calculus in pictures | b | newton/calculus.html
 . I | Derivative | How fast something is changing right now: the steepness of its graph. | v = dx/dt
 . I | Integral | Adding up many tiny pieces to get a total: the area under a graph. | x = ∫ v dt
 - Force and acceleration | | newton/index.html
