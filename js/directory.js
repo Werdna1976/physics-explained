@@ -91,18 +91,18 @@ window.DIRECTORY_TEXT = String.raw`
 
 # 2 | heat | Heat and chance | gas | #c97a00 | Trillions of tiny collisions, and why time seems to run one way.
 ## 2.1 | Engines
-- Heat is not temperature
+- Heat is not temperature |  | heat/index.html
 . I | Temperature | A measure of how energetically particles jiggle on average.
 . I | Heat | Energy on the move from hot to cold.
 . L | Zeroth law of thermodynamics | If two things each match a thermometer, they match each other. That's why thermometers work.
 . L | First law of thermodynamics | Heat added goes into internal energy or work. You can't get out more than you put in. | ΔU = Q − W
 . I | Conduction, convection, radiation | The three ways heat travels: by touch, by flow, and by light.
 . I | Latent heat | Melting ice soaks up heat without getting warmer.
-- Heat as a fluid | x
+- Heat as a fluid | x | heat/caloric.html
 . T | Caloric | The abandoned idea that heat is an invisible fluid. Rumford noticed that boring cannons made endless amounts of it.
-- The best possible engine
+- The best possible engine |  | heat/engine.html
 . L | Carnot limit | No engine can beat an efficiency set by its hot and cold temperatures. | η ≤ 1 − T cold / T hot
-- Perpetual motion | x
+- Perpetual motion | x | heat/perpetual.html
 . I | Perpetual motion machines | Every design breaks the first law, the second law, or both.
 ## 2.2 | Atoms and odds
 - Probability | b
