@@ -68,7 +68,7 @@
  <figure><img src="../img/cakes.jpg" alt="The bearded twin holds a cake with ten candles, the younger twin one with six"><h3>The birthday problem</h3><p>After the trip, the twins still share a birth date. They no longer share an age. Buy two cakes.</p></figure></div>
  <p style="margin-top:1.6rem"><a class="btn" href="real-world.html">See the measurements</a></p></section>
 </main>
-<script src="../js/directory.js"></script><script src="../js/site.js"></script><script src="../js/twins.js"></script>
+<script src="../js/directory.js"></script><script src="../js/site.js"></script><script src="../js/twins.js"></script><script src="../js/scene.js"></script>
 <script>{
 const k=TW.trip(4,.8),$=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function graph(x,W,H,t,dark,big){const F=TW.frame(x,W,H,10,big?5.4:5,{dark,center:big?.4:.5}),{X,Y,fs}=F,h=dark?"#ff9a78":TW.HOME,s=dark?"#ffc545":TW.SHIP,p=TW.at(k,t),bg=dark?"#102a6b":"#fff";
@@ -87,14 +87,13 @@ function sync(){const f=(v.duration?v.currentTime/v.duration:.42)*216;t1=Math.ma
 const lab=()=>$("play").textContent=v.paused?"Play":"Pause";v.onplay=v.onpause=lab;$("play").onclick=()=>v.paused?v.play():v.pause();if(calm)lab();else v.play().catch(lab);
 const g2=stage($("g2"),(x,W,H)=>graph(x,W,H,+$("gt").value,false,true));$("gt").oninput=()=>{$("gto").textContent=(+$("gt").value).toFixed(1);g2()};$("gt").oninput();
 /* light clocks */
-let T=0,last=0;const lc=stage($("lc"),(x,W,H)=>{const v=+$("lv").value,G=TW.gamma(v),h=Math.min(H*.5,W*.27),top=H*.2,bot=top+h,fs=Math.max(14,H/27),P=2.2,sp=h/(P/2);
- const mir=(cx,c)=>{x.fillStyle=c;for(const y of[top-14,bot+2]){x.beginPath();x.roundRect(cx-46,y,92,12,6);x.fill()}};
- const tri=q=>{q%=1;return q<.5?bot-h*q*2:top+h*(q-.5)*2};
- const cx=W*.13,q=T/P;TW.line(x,[[cx,top],[cx,bot]],"#d9431c30",5);mir(cx,TW.HOME);TW.dot(x,cx,tri(q),11,"#ffb400","#fff");TW.text(x,"Your clock",cx,bot+fs*2,TW.HOME,fs*1.05,"center",700);TW.text(x,Math.floor(q)+" ticks",cx,bot+fs*3.4,TW.INK,fs*1.15,"center",750);
- const x0=W*.27,span=W*.68,per=P*G,loopT=v>.02?span/(v*sp):1e9,tt=T%loopT,X=x0+(v*sp)*tt+(v<=.02?span*.35:0),q2=T/per;
- const pts=[];if(v>.02){for(let u=0;u<=tt;u+=per/60)pts.push([x0+v*sp*u,tri((T-tt+u)/per)]);pts.push([X,tri(q2)]);TW.line(x,pts,"#e09400",4)}
- mir(X,TW.SHIP);TW.dot(x,X,tri(q2),11,"#ffb400","#fff");const lx=Math.max(x0+70,Math.min(W-90,X));TW.text(x,"The ship's clock",lx,bot+fs*2,"#935c00",fs*1.05,"center",700);TW.text(x,Math.floor(q2)+" ticks",lx,bot+fs*3.4,TW.INK,fs*1.15,"center",750);
- TW.text(x,v<.02?"Standing still, they agree.":`For every 10 ticks of your clock, the ship's clock ticks ${(10/G).toFixed(1)} times.`,W/2,fs*1.1,TW.INK,Math.min(fs*1.15,W/33),"center",700)});
+let T=0,last=0;const lc=stage($("lc"),(x,W,H)=>{const v=+$("lv").value,G=TW.gamma(v),u=H/430,h=Math.min(H*.44,W*.24),top=H*.21,bot=top+h,fs=Math.max(14,Math.min(H/25,W/44)),P=2.2,sp=h/(P/2);x.save();x.beginPath();x.roundRect(0,0,W,H,16);x.clip();SC.fade(x,0,0,W,H,"#0b1a52","#2a2f86");for(let i=0;i<90;i++)SC.blob(x,(i*137.5)%W,(i*61.7)%H,(1+(i%3)*.6)*u,(1+(i%3)*.6)*u,i%9?"#ffffff90":"#ffc545");SC.brass(x,W*.11,H*1.52,H*.72,"#9fe0ff","#2f86d8","#123a86");
+ const mir=(cx,c)=>{for(const y of[top-15*u,bot+3*u]){SC.box(x,cx-46*u,y,92*u,12*u,6*u,c);SC.box(x,cx-42*u,y+2*u,84*u,3*u,2*u,"#ffffff80")}};const gl=(X,Y)=>{const g=x.createRadialGradient(X,Y,0,X,Y,34*u);g.addColorStop(0,"#fff6c0");g.addColorStop(.3,"#ffd95a90");g.addColorStop(1,"#ffd95a00");x.fillStyle=g;x.beginPath();x.arc(X,Y,34*u,0,7);x.fill();SC.blob(x,X,Y,8*u,8*u,"#fff")};
+ const tri=q=>{q%=1;return q<.5?bot-h*q*2:top+h*(q-.5)*2};const cx=W*.13,q=T/P;SC.box(x,cx-62*u,top-32*u,124*u,h+64*u,18*u,"#ffffff14");TW.line(x,[[cx,top],[cx,bot]],"#ffb79a55",5*u);mir(cx,"#ff7a52");gl(cx,tri(q));TW.text(x,"Your clock",cx,bot+48*u,"#ffb79a",fs,"center",750);TW.text(x,Math.floor(q)+(Math.floor(q)===1?" tick":" ticks"),cx,bot+76*u,"#fff",fs*1.25,"center",800);
+ const x0=W*.30,span=W*.60,per=P*G,loopT=v>.02?span/(v*sp):1e9,tt=T%loopT,X=x0+(v*sp)*tt+(v<=.02?span*.35:0),q2=T/per,sh=1/G;
+ const pts=[];x.save();x.translate(X,0);x.scale(Math.max(.25,sh),1);const y0=top-34*u,y1=bot+26*u,my=(y0+y1)/2;if(v>.02){x.fillStyle="#ff9a3a";x.beginPath();x.moveTo(-98*u,my-34*u);x.lineTo(-(130+16*Math.sin(T*30))*u,my);x.lineTo(-98*u,my+34*u);x.fill()}x.fillStyle="#e4572e";x.beginPath();x.moveTo(-70*u,y0+8*u);x.lineTo(-116*u,y0-20*u);x.lineTo(-100*u,my);x.lineTo(-116*u,y1+20*u);x.lineTo(-70*u,y1-8*u);x.fill();x.fillStyle="#f4f6fd";x.beginPath();x.moveTo(-92*u,y0+18*u);x.quadraticCurveTo(-92*u,y0,-70*u,y0);x.lineTo(56*u,y0);x.quadraticCurveTo(150*u,my-30*u,164*u,my);x.quadraticCurveTo(150*u,my+30*u,56*u,y1);x.lineTo(-70*u,y1);x.quadraticCurveTo(-92*u,y1,-92*u,y1-18*u);x.fill();SC.box(x,-60*u,y0+12*u,120*u,y1-y0-24*u,14*u,"#101c50");SC.blob(x,98*u,my,18*u,18*u,"#e4572e");SC.blob(x,98*u,my,13*u,13*u,"#9fe0ff");x.restore();
+ if(v>.02){for(let k=0;k<=tt;k+=per/60)pts.push([x0+v*sp*k,tri((T-tt+k)/per)]);pts.push([X,tri(q2)]);TW.line(x,pts,"#ffc545",4*u)}x.save();x.translate(X,0);x.scale(Math.max(.3,sh),1);x.translate(-X,0);mir(X,"#ffc545");x.restore();gl(X,tri(q2));const lx=Math.max(x0+20*u,Math.min(W-100*u,X));TW.text(x,"The ship's clock",lx,bot+66*u,"#ffd98a",fs,"center",750);TW.text(x,Math.floor(q2)+(Math.floor(q2)===1?" tick":" ticks"),lx,bot+92*u,"#fff",fs*1.25,"center",800);
+ TW.text(x,v<.02?"Standing still, they agree.":`For every 10 ticks of your clock, the ship's clock ticks ${(10/G).toFixed(1)} times.`,W/2,26*u,"#fff",Math.min(fs*1.15,W/33),"center",700);x.restore()});
 $("lv").oninput=()=>{$("lvo").textContent=Math.round($("lv").value*100)+"% of light speed";T=0;lc()};$("lv").oninput();T=3.1;
 (function run(n){if(!calm){T+=Math.min(.05,(n-last)/1000);last=n;if(T>400)T=0;lc()}requestAnimationFrame(run)})(0);
 /* the same distance, measured twice */
