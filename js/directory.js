@@ -567,9 +567,21 @@ window.DIRECTORY_TEXT = String.raw`
 . I | CT scan | Shadows from every side, and enough arithmetic to turn them into a slice.
 . E | Magnetic resonance | Hydrogen in a magnet answers to one radio note. That's an MRI.
 ## 9.5 | Music and sport | guitar | Why a violin isn't a flute, and why a curveball curves.
-- Musical instruments
-- Curveballs and golf dimples
-- Bicycles
+- Musical instruments |  | everyday/instruments.html
+. I | Overtones | The faint higher notes riding on top of every note. Their mix is why a violin isn't a flute. | f, 2f, 3f, 4f …
+. E | A clarinet's closed end | Close one end of a tube and its lowest note drops an octave. | f = v/4L
+. E | Beats | Two nearly equal pitches throb together, once for every wave they differ by. | f₁ − f₂
+. I | Equal temperament | Twelve equal steps to the octave, so every key is a little wrong and none is unbearable. | 2^(1/12) ≈ 1.0595
+. Q | Can you hear a Stradivarius? | Blind tests keep saying no.
+- Curveballs and golf dimples |  | everyday/curveballs.html
+. E | Magnus effect | A spinning ball throws air to one side, and gets pushed to the other.
+. E | Dimples | Rough up a golf ball and it flies twice as far, because stirred-up air clings around the back.
+. E | Knuckleball | Take away the spin, and the stitches push the ball wherever they like.
+- Bicycles |  | everyday/bicycles.html
+. I | Why bicycles stay up | A rolling bike steers into its own falls. Gyroscopes are only a small part of it.
+. E | Countersteering | To turn right, you first steer left. Everybody does it, and almost nobody knows. | tan(lean) = v²/gr
+. I | Gears | Trade a hard push for more turns. The work stays the same.
+. E | Air drag | Go twice as fast and the air takes eight times the power. | P ∝ v³
 
 # 10 | edge | The edge | strings | #b83a62 | Where the theories run out and the good arguments start.
 ## 10.1 | Where the theories collide | gears | Zoom past everything anyone has ever seen, throw your tea in a black hole, and try to unburn a book.
