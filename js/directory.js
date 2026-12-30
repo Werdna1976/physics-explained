@@ -313,27 +313,27 @@ window.DIRECTORY_TEXT = String.raw`
 . X | Molecule interference | Clumps of thousands of atoms still make quantum stripes.
 . X | Slits in time | In 2023, a film that flashed open twice made stripes in light's color instead of its direction.
 ## 5.4 | Entanglement
-- Two particles, one state
+- Two particles, one state | | quantum/entanglement.html
 . E | Entanglement | Two particles can share one state, so their results match up in ways no pre-arranged plan can copy.
-- Einstein's objection
+- Einstein's objection | | quantum/einsteins-objection.html
 . I | EPR paradox | Einstein and two colleagues argued in 1935 that quantum theory must be missing something.
-- Bell's test
+- Bell's test | | quantum/bells-test.html
 . L | Bell's theorem | A way to test whether the answers were fixed in advance by local causes. They weren't.
-- Why it can't send messages
+- Why it can't send messages | | quantum/no-messages.html
 . L | No-communication theorem | Each side sees only random results until the two lists are compared.
 . L | No-cloning theorem | An unknown quantum state can't be copied.
 . E | Quantum teleportation | Moving a state, not an object, and only with the help of an ordinary message.
-- Quantum computers
+- Quantum computers | | quantum/quantum-computers.html
 . I | Qubit | A bit that can be a blend of 0 and 1 until it's read.
 ## 5.5 | What does it mean?
-- The measurement problem | o
+- The measurement problem | o | quantum/measurement.html
 . I | Measurement problem | The theory says states blend smoothly, yet every measurement gives one answer.
 . T | Copenhagen interpretation | Use the rules, get the odds, and be careful about asking what's "really" going on.
-- Many worlds | u
+- Many worlds | u | quantum/many-worlds.html
 . T | Many-worlds interpretation | Every outcome happens, each in its own branch.
-- Pilot waves | u
+- Pilot waves | u | quantum/pilot-waves.html
 . T | Pilot-wave theory | Particles always have positions and are steered by a wave.
-- Collapse theories | u
+- Collapse theories | u | quantum/collapse.html
 . T | Objective collapse | Large quantum blends collapse by themselves. Unlike the others, this can be tested.
 
 # 6 | forces | Forces and particles | quarks | #3f7a26 | What everything is made of, and the four ways it interacts.

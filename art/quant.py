@@ -156,4 +156,118 @@ def catbox():
     curve([(.45,.4,.15),(.95,.35,.12),(1.05,-.2,.14),(.75,-.55,.16),(.5,-.66,.17)],.11,og,e)
     gl=mat('#d8ffe6',.05,trans=.95); gl.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value=1.2; gn=mat('#3fce74',.2,emit=.9,coat=.6)
     lathe([(0,0),(.32,.0),(.34,.05),(.12,.5),(.1,.8),(.13,.82),(.08,.82),(.08,.5),(.3,.06),(0,.04)],(1.1,-.3,.12),gl); lathe([(0,0),(.27,0),(.28,.03),(.19,.24),(0,.24)],(1.1,-.3,.17),gn); cyl(.1,.14,(1.1,-.3,.98),mat('#a86a3a',.8),None,(0,0,0),.02); glow((1.1,-.7,.6),14,(.4,1,.6))
+
+def ior(m,v): m.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value=v; return m
+def dice():
+    studio(PL,PA,(0,0,1.6),(0,-10.6,3.6),50,620,.45)
+    pip=mat('#fff6e0',.2,emit=1.6)
+    def die(x,z,rot,c):
+        e=empty((x,0,z)); e.rotation_euler=rot; g=mat(c,.12,trans=.35,coat=1,emit=.12); ior(g,1.25); box((1.35,1.35,1.35),(0,0,0),g,e,.2)
+        q=.36
+        for a,b in((-q,-q),(q,q),(-q,q),(q,-q),(0,0)): sph(.115,(a,-.68,b),pip,e,(1,.35,1))
+        for a in(-q,0,q): sph(.115,(.68,a,a),pip,e,(.35,1,1)); sph(.115,(-.68,a,-a),pip,e,(.35,1,1))
+        for a,b in((-q,-q),(q,q)): sph(.115,(a,b,.68),pip,e,(1,1,.35))
+    die(-1.95,1.75,(.18,.22,.42),'#c0308f'); die(1.95,1.75,(.18,-.22,-.42),'#c0308f')
+    th=mat('#e7a6ff',.3,emit=1.5)
+    for ph in(0,math.pi/2,math.pi,3*math.pi/2): curve([(-1.2+2.4*i/60,.12*math.cos(i*.42+ph)*math.sin(math.pi*i/60),1.75+.3*math.sin(i*.42+ph)*math.sin(math.pi*i/60)) for i in range(61)],.02,th)
+    glow((0,-.8,1.8),50,(.8,.4,1))
+def gloves():
+    studio(PL,PA,(.25,0,1.3),(-.6,-11,3.9),56,700,.5)
+    st=mat('#aeb7c6',.32,.9); br=mat('#d9a548',.25,.95); inn=mat('#4a3856',.8); rd=mat('#d9301f',.75,sss=.08); wt=mat('#fff4e6',.8)
+    def bx(x,y,s,left,pl):
+        e=empty((x,y,.02)); e.scale=(s,s,s); e.rotation_euler=(0,0,.12 if left else -.12)
+        if pl: e.location=(x,y,.95)
+        box((2.1,1.5,.08),(0,0,.05),st,e,.02)
+        for a in(-1,1): box((.08,1.5,.95),(a*1.01,0,.5),st,e,.02); box((2.1,.08,.95),(0,a*.71,.5),st,e,.02)
+        for a in(-1,1):
+            for b in(.12,.86): sph(.09,(a*.97,-.77,b),br,e)
+        lid=box((2.14,1.5,.07),(0,1.28,1.5),st,e,.02,(math.radians(64),0,0))
+        d=1 if left else -1
+        cyl(.36,.4,(0,0,.82),wt,e,(0,0,0),.05); o=sph(.44,(0,0,1.32),rd,e,(1,.55,1.05))
+        for i,(a,h,t) in enumerate(((-.33,.62,-.16),(-.12,.78,-.05),(.11,.74,.05),(.32,.56,.16))): rod((a*d,0,1.45),((a+t)*d,0,1.55+h),.125,rd,e); sph(.125,((a+t)*d,0,1.55+h),rd,e)
+        rod((.3*d,-.05,1.2),(.74*d,-.12,1.62),.13,rd,e); sph(.13,(.74*d,-.12,1.62),rd,e)
+    bx(-1.75,-.3,1.0,True,False)
+    pl=mat('#c4552f',.95); sph(1.7,(2.1,1.6,-.8),pl,None); dk=mat('#8f3a20',.95)
+    for a,b,c in((1.4,.2,.42),(2.6,.05,.3),(2.2,.25,.02)): sph(.2,(a,b,c),dk,None,(1,.5,.5))
+    bx(2.1,1.2,.66,False,True)
+def switches():
+    studio(PL,PA,(0,0,1.3),(0,-11,4.2),50,650,.45)
+    br=mat('#d9a548',.24,.95); wd=mat('#5a2f1c',.35,coat=.6); iv=mat('#fff1dc',.4,coat=.5); dk=mat('#20101e',.4)
+    for s,ang,c in((-1,-.62,'#3fe07a'),(1,.62,'#ff4a34')):
+        e=empty((s*1.75,0,0)); e.rotation_euler=(0,0,-s*.2); box((2.3,1.5,1.5),(0,0,.8),wd,e,.1); box((2.0,.06,1.2),(0,-.76,.8),br,e,.03)
+        cyl(.42,.08,(0,-.82,.72),iv,e,(math.pi/2,0,0),.02)
+        for t in(-.62,0,.62): sph(.055,(math.sin(t)*.62,-.82,.72+math.cos(t)*.62),dk if t!=ang else mat('#ffd24a',.3,emit=3),e)
+        rod((0,-.9,.72),(math.sin(ang)*.52,-.98,.72+math.cos(ang)*.52),.05,dk,e); sph(.09,(math.sin(ang)*.52,-.98,.72+math.cos(ang)*.52),br,e); sph(.1,(0,-.9,.72),br,e)
+        cyl(.3,.16,(0,0,1.62),br,e,(0,0,0),.03); sph(.36,(0,0,1.95),mat(c,.15,trans=.3,emit=1.5,coat=1),e); glow((s*1.75,-.9,2.3),22,(.4,1,.5) if s<0 else (1,.35,.2))
+        for a in(-1,1):
+            for b in(.3,1.3): sph(.05,(a*.92,-.8,b),dk,e)
+    curve([(-.6,.1,.5),(-.3,-.1,.12),(0,-.2,.08),(.3,-.1,.12),(.6,.1,.5)],.05,mat('#c76bff',.3,emit=1.4))
+def phone():
+    studio(PL,PA,(.1,0,1.2),(-2.6,-10.3,4.3),50,650,.48)
+    bk=mat('#1d1420',.18,coat=1); br=mat('#d9a548',.22,.95); iv=mat('#fff1dc',.4)
+    lathe([(0,0),(1.35,0),(1.4,.12),(1.2,.35),(.85,.75),(.62,1.1),(.55,1.25),(0,1.28)],(0,0,0),bk); lathe([(1.36,.02),(1.45,.08),(1.38,.16)],(0,0,0),br)
+    e=empty((0,-.78,.72)); e.rotation_euler=(math.radians(57),0,0); cyl(.62,.07,(0,0,0),br,e,(0,0,0),.02); cyl(.5,.05,(0,0,.05),bk,e,(0,0,0),.01)
+    for i in range(10): t=math.radians(-60+i*30); cyl(.085,.05,(math.sin(t)*.38,math.cos(t)*.38,.075),iv,e,(0,0,0),0)
+    cyl(.17,.06,(0,0,.09),br,e,(0,0,0),.02)
+    for s in(-1,1): rod((s*.35,0,1.2),(s*.42,0,1.55),.07,br); rod((s*.42,-.22,1.62),(s*.42,.22,1.62),.06,br)
+    rod((-.95,0,1.85),(.95,0,1.85),.13,bk); 
+    for s in(-1,1): o=lathe([(0,0),(.36,0),(.4,.08),(.22,.3),(.12,.42),(0,.42)],(s*1.02,0,1.42),bk); sph(.17,(s*1.0,0,1.85),bk); cyl(.2,.05,(s*1.02,0,1.42),br,None,(0,0,0),.01)
+    P=[(1.0,.45,.25)]+[(1.35+.75*i/40+.09*math.cos(i*1.5),.4-.9*i/40,.16+.09*math.sin(i*1.5)) for i in range(41)]; curve(P,.035,bk)
+    th=mat('#c76bff',.3,emit=1.6); L=[(2.65+.62*math.cos(t*math.pi/24)*(1),-.55+.5*math.sin(t*math.pi/24)*math.cos(t*math.pi/24)*1.6,.72+.62*math.sin(t*math.pi/24)) for t in range(49)]; curve(L,.045,th); glow((2.65,-1.1,.9),30,(.8,.4,1))
+def qchip():
+    studio(PL,PA,(0,0,2.1),(-2.2,-10.8,2.9),58,1300,.75)
+    br=mat('#e0aa4a',.2,1.0); cu=mat('#c9714a',.25,1.0); dk=mat('#20101e',.4); st=mat('#c9d0da',.2,1.0)
+    Z=[3.95,3.2,2.45,1.75,1.15]; R=[1.45,1.25,1.05,.85,.62]
+    for z,r in zip(Z,R): cyl(r,.09,(0,0,z),br,None,(0,0,0),.02)
+    for a in range(4): t=a*math.pi/2+.5; rod((math.cos(t)*.45,math.sin(t)*.45,3.95),(math.cos(t)*.45,math.sin(t)*.45,1.15),.045,st)
+    for i in range(4):
+        z0,z1,r=Z[i],Z[i+1],R[i+1]*.86
+        for a in range(14):
+            t=a*2*math.pi/14; h=z0-z1; P=[]
+            for q in range(25):
+                u=q/24; w=.09*math.sin(u*math.pi)*math.sin(u*math.pi*6); P.append((math.cos(t+w/r)*r,math.sin(t+w/r)*r,z0-u*h))
+            curve(P,.02,cu if a%2 else br)
+    cyl(.2,.5,(0,0,.88),br,None,(0,0,0),.02); box((.72,.72,.07),(0,0,.6),br,None,.02); box((.46,.46,.06),(0,0,.55),mat('#8b5cff',.2,emit=3.5),None,.01); box((.5,.05,.4),(0,-.3,.75),dk,None,.01)
+    P=[(math.cos(t*.42)*.5,math.sin(t*.42)*.5,2.05-t*.004) for t in range(60)]; curve(P,.035,st); glow((0,-.7,.2),40,(.6,.35,1))
+def meter():
+    studio(PL,PA,(0,0,1.75),(-1.4,-10.8,3.3),50,650,.45)
+    br=mat('#d9a548',.22,.95); wd=mat('#5a2f1c',.35,coat=.6); iv=mat('#fff4e0',.5); dk=mat('#20101e',.4)
+    box((3.5,1.2,2.9),(0,.2,1.6),wd,None,.16); box((3.9,1.6,.2),(0,.2,.1),wd,None,.05); box((3.0,.05,2.3),(0,-.42,1.7),br,None,.03); box((2.8,.05,2.1),(0,-.45,1.7),iv,None,.02)
+    c=(0,-.5,.95)
+    for i in range(13): t=math.radians(-54+i*9); b=i%3==0; rod((math.sin(t)*(1.32 if b else 1.4),-.49,.95+math.cos(t)*(1.32 if b else 1.4)),(math.sin(t)*1.52,-.49,.95+math.cos(t)*1.52),.024 if b else .013,dk)
+    for t,cl,em in((-38,'#7a3fd0',1.0),(38,'#e0508f',1.0)):
+        for d,w in((0,.034),(4,.015),(-4,.015),(8,.008),(-8,.008)): q=math.radians(t+d); rod((0,-.56,.95),(math.sin(q)*1.3,-.56,.95+math.cos(q)*1.3),w,mat(cl,.3,emit=em))
+    sph(.14,c,br)
+    for s in(-1,1): cyl(.13,.1,(s*1.1,-.5,.85),br,None,(math.pi/2,0,0),.03); lathe([(0,0),(.13,0),(.13,.12),(.05,.16),(.05,.26),(.1,.3),(.1,.36),(0,.38)],(s*1.2,.2,3.04),br)
+def branches():
+    studio(PL,PA,(0,0,2.0),(0,-11,3.0),50,560,.4)
+    import random; random.seed(11); cols=['#ff9a4a','#ff6a8a','#d25cd8','#8f62ff','#4f8dff','#46c4e8']
+    lathe([(0,0),(1.1,0),(1.1,.1),(.6,.2),(.2,.34),(0,.34)],(0,0,0),mat('#d9a548',.22,.95))
+    def grow(p,a,b,l,n,h,w):
+        q=(p[0]+math.sin(a)*l,p[1]+b*l*.5,p[2]+math.cos(a)*l); m=mat(cols[min(5,int(h*6))],.2,emit=.9+.35*(6-n)*.4,coat=.6)
+        mid=((p[0]+q[0])/2+.05*random.uniform(-1,1),(p[1]+q[1])/2,(p[2]+q[2])/2+.04); curve([p,mid,q],w,m); sph(w*1.5,q,m)
+        if n==0: sph(.06,q,mat('#fff2c8',.3,emit=2.6)); return
+        for s,hh in((-1,h-.5/2**(6-n)/1.0),(1,h+.5/2**(6-n)/1.0)): grow(q,a*.86+s*(.2+.052*n),b*.6+random.uniform(-.6,.6),l*.8,n-1,max(0,min(.99,hh)),w*.74)
+    grow((0,0,.3),0,0,.98,5,.5,.095)
+def rider():
+    studio(PL,PA,(0,0,.75),(-1.5,-10.6,5.0),50,620,.42)
+    n=130; V=[]; f=lambda x,y:.62+.34*math.cos(3.6*math.hypot(x+3.6,(y-.9)*1.0))*math.exp(-.02*(x+3.6)**2)+.0+.3*math.cos(3.6*math.hypot(x+3.6,(y+.9)))*math.exp(-.02*(x+3.6)**2)*.9
+    for j in range(n+1):
+        for i in range(n+1): x=-3.3+6.6*i/n; y=-1.9+3.8*j/n; V.append((x,y,f(x,y)*.75))
+    F=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(n) for i in range(n)]
+    me=D.meshes.new('w'); me.from_pydata(V,[],F); me.update(); o=D.objects.new('w',me); C.collection.objects.link(o); me.materials.append(mat('#6a3fc8',.12,.25,coat=1))
+    for p in me.polygons: p.use_smooth=True
+    m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.12
+    px,py=.95,-.25; z=f(px,py)*.75; sph(.24,(px,py,z+.24),mat('#ffd24a',.15,emit=1.3,coat=1)); glow((px-.2,py-.8,z+1.0),18,(1,.8,.4))
+    curve([(-3.2+i*.1,(-.9+.65*(i/41)**.8)+.05*math.sin(i*.6),f(-3.2+i*.1,-.9+.65*(i/41)**.8)*.75+.04) for i in range(42)],.022,mat('#ffe9a8',.3,emit=2.4))
+def dominoes():
+    studio(PL,PA,(0,0,.85),(-3.0,-10,4.6),50,650,.48)
+    N=17; P=[]
+    for i in range(N): t=i/(N-1); P.append((-3.0+6.0*t,1.15*math.sin(t*math.pi*1.7)-.2,t))
+    iv=mat('#fff1dc',.28,coat=.9); vi=mat('#92307d',.28,coat=.9); gl=mat('#ff7ad0',.25,emit=2.6)
+    for i,(x,y,t) in enumerate(P):
+        a=P[min(N-1,i+1)]; b=P[max(0,i-1)]; ang=math.atan2(a[1]-b[1],a[0]-b[0]); e=empty((x,y,0)); e.rotation_euler=(0,0,ang); tip=max(0,1.12-i*.2) if i<6 else 0; h=empty((.08,0,.0),e); h.rotation_euler=(0,tip,0)
+        m=gl if i==0 else (iv if i%2 else vi); box((.17,.62,1.22),(-.08,0,.62),m,h,.05); box((.18,.5,.025),(-.08,0,.62),mat('#d9a548',.25,.95),h,0)
+        for s in(-1,1):
+            for q in(-.13,.13): sph(.045,(-.17,q*s,.62+s*.3),mat('#2a1028',.4) if i%2 else iv,h)
 for w in WHICH: globals()[w](); render(f'/home/user/render/o_{w}.png',int(1200*SC),int(900*SC),SAM)
