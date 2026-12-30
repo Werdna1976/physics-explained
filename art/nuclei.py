@@ -75,4 +75,63 @@ def traps():
             if not sp: sph(.21,(0,-.1,.34),ba,e)
             else:
                 z=random.uniform(1.0,2.7); X=x+random.uniform(-.5,.5); Y=y+random.uniform(-.4,.4); sph(.21,(X,Y,z),ba); rod((X,Y,z-.35),(X-.12*(1 if X>0 else -1),Y,z-.8),.02,go)
+def sheet():
+    studio(PL,PA,(0,0,.75),(0,-10.4,5.0),50,620,.45)
+    g=mat('#2f8fe0',.08,coat=1,emit=.12); n=150; V=[]
+    def f(x,y):
+        def pk(a,b,s,k,A): r2=((x-a)**2+(y-b)**2)/s; return A*math.exp(-r2)*math.cos(k*(x-a))
+        return .8+pk(-1.75,-.1,.75,6.5,.72)+pk(1.75,.25,.75,6.5,.72)+.012*math.sin(5*x+3*y)+.012*math.sin(4*y-3*x)
+    for j in range(n+1):
+        for i in range(n+1): x=-3.7+7.4*i/n; y=-2+4*j/n; V.append((x,y,f(x,y)))
+    F=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(n) for i in range(n)]
+    me=D.meshes.new('h'); me.from_pydata(V,[],F); me.update(); o=D.objects.new('h',me); C.collection.objects.link(o); me.materials.append(g)
+    for p in me.polygons: p.use_smooth=True
+    m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.06
+    ln=mat('#d8f0ff',.3,emit=1.1)
+    for j in range(0,n+1,10): curve([(*V[j*(n+1)+i][:2],V[j*(n+1)+i][2]+.012) for i in range(0,n+1,1)],.01,ln)
+    for i in range(0,n+1,10): curve([(*V[j*(n+1)+i][:2],V[j*(n+1)+i][2]+.012) for j in range(0,n+1,1)],.01,ln)
+    br=mat('#d9a548',.22,.95)
+    for a in((-3.75,-2.05),(3.75,-2.05),(-3.75,2.05),(3.75,2.05)): cyl(.07,1.0,(*a,.5),br); sph(.12,(*a,1.05),br)
+def mirror():
+    studio(PL,PA,(.1,0,1.75),(-2.6,-10.6,3.1),50,620,.42)
+    br=mat('#d9a548',.22,.95); wd=mat('#5a2f1c',.35,coat=.6)
+    e=empty((0,1.1,2.1)); e.rotation_euler=(0,0,math.radians(8))
+    box((3.7,.16,3.9),(0,.08,0),br,e,.07); box((3.3,.05,3.5),(0,-.02,0),mat('#5f8f84',.16,1.0),e,.0)
+    box((3.9,.7,.18),(0,.1,-2.02),wd,e,.05); 
+    for s in(-1,1): sph(.17,(s*1.85,.05,2.05),br,e)
+    bl=mat('#2f8fe0',.18,coat=1,emit=.5); wh=mat('#ffffff',.3,emit=.8)
+    sph(.62,(-.75,-1.0,1.05),bl); box((.62,.07,.13),(-.79,-1.62,1.05),wh,None,.03); cyl(.42,.4,(-.75,-1.0,.22),wd)
+    pk=mat('#e0408f',.18,coat=1,emit=.7); sph(.62,(.7,.72,1.25),pk); box((.6,.07,.14),(.62,.09,1.25),wh,None,.03); box((.14,.07,.6),(.62,.09,1.25),wh,None,.03)
+    glow((.4,-.6,1.4),50,(1,.9,.7))
+def neon():
+    reset(); world('#7a9a68',.25); 
+    bk=mat('#5a3326',.9); 
+    random.seed(4)
+    bs=[mat(c,.85) for c in('#6b3a2a','#5a2f22','#74432f','#633628')]
+    for r in range(17):
+        for i in range(-8,9): box((.86,.3,.33),(i*.92+(r%2)*.46,1.0,.2+r*.4-.6),random.choice(bs),None,.03)
+    box((20,.2,9),(0,1.12,2.4),mat('#8f8478',.95),None,0)
+    area((-5,-7,8),(0,0,2),320,4,'#fff3e2'); area((6,-6,3),(0,0,2),120,4,'#dbe8ff'); cam((0,-10,2.5),(0,0,2.45),50)
+    b=mat('#2a98ff',.3,emit=2.6); y=mat('#ffae18',.3,emit=2.8); dk=mat('#1d2119',.4,.6)
+    def tube(P,m): curve(P,.065,m)
+    L=(-1.05,.55,2.45); R=(1.05,.55,2.45)
+    tube([(-2.7,.55,.6),(-1.9,.55,1.5),L],b); tube([L,(-1.9,.55,3.4),(-2.7,.55,4.3)],b); tube([(2.7,.55,.6),(1.9,.55,1.5),R],b); tube([R,(1.9,.55,3.4),(2.7,.55,4.3)],b)
+    tube([(-1.05+2.1*i/80,.55,2.45+.24*math.sin(i/80*6.283*4)) for i in range(81)],y)
+    for s in(-1,1):
+        for z,d in((1.42,1),(3.42,1)):
+            x=s*1.95; a=(x,.55,z+.12)
+            sg=-s if z<2.4 else s; u=Vector((sg*.67,0,.74)); w=Vector((u.z,0,-u.x)); t=Vector(a)+u*.12
+            for q in(-1,1): tube([tuple(t),tuple(t-u*.17+w*q*.12),tuple(t-u*.34+w*q*.24)],b)
+    for p in(L,R): sph(.13,p,mat('#ffffff',.3,emit=9))
+    for p in((-2.4,.95),(2.4,.95),(-2.4,3.95),(2.4,3.95),(0,2.45)): cyl(.05,.4,(p[0],.75,p[1]),dk,None,(math.pi/2,0,0),.0)
+    glow((-1.8,-.1,2.4),40,(.3,.65,1)); glow((1.8,-.1,2.4),40,(.3,.65,1)); glow((0,-.1,2.4),40,(1,.7,.2))
+def plates():
+    studio(PL,PA,(0,0,1.75),(-4.2,-9.8,3.5),50,640,.42)
+    ch=mat('#dfe6ee',.08,1.0); br=mat('#d9a548',.22,.95); wd=mat('#5a2f1c',.35,coat=.6); w=mat('#6fe08a',.3,emit=2.2)
+    box((4.6,2.2,.2),(0,0,.1),wd,None,.05)
+    for s in(-1,1):
+        cyl(1.25,.13,(s*.24,0,2.05),ch,None,(0,math.pi/2,0),.02); rod((s*.36,0,2.05),(s*1.0,0,2.05),.09,br); rod((s*1.0,0,.2),(s*1.0,0,2.15),.08,br); sph(.13,(s*1.0,0,2.2),br); cyl(.3,.08,(s*1.0,0,.24),br)
+        for k in range(5):
+            z=1.0+k*.52; a=.18-.02*(k%2); n=2.2+k*.8; curve([(s*(1.35+1.9*i/70),-.35+.25*(k%3),z+a*math.sin(i/70*6.283*n)*math.sin(i/70*math.pi)**.5) for i in range(71)],.03,w)
+    glow((0,-.2,2.05),12,(.5,1,.6))
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)

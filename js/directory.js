@@ -352,15 +352,15 @@ window.DIRECTORY_TEXT = String.raw`
 . I | Binding energy | A nucleus weighs less than its parts. The missing mass is the energy that holds it together. | E = Δm c²
 . I | Chain reaction | One split releases neutrons that split more.
 ## 6.2 | Quantum fields
-- Particles as ripples
+- Particles as ripples |  | forces/quantum-fields.html
 . T | Quantum field theory | Every electron is a ripple in the same electron field, so they're all identical.
 . T | Quantum electrodynamics | Light and electrons, tested to about ten decimal places or better.
-- Antimatter
+- Antimatter |  | forces/antimatter.html
 . Q | Dirac equation | It joined quantum theory to special relativity and predicted antimatter.
 . P | Positron | The electron's opposite, found in 1932. PET scans use it.
-- Feynman diagrams | b
+- Feynman diagrams | b |  | forces/feynman-diagrams.html
 . I | Feynman diagram | A stick-figure sketch that stands for a precise calculation.
-- Virtual particles, and what they aren't
+- Virtual particles, and what they aren't |  | forces/virtual-particles.html
 . I | Virtual particles | Handy pieces of a calculation. They aren't tiny balls popping in and out.
 . E | Casimir effect | Two metal plates very close together get pushed toward each other in a vacuum.
 ## 6.3 | The Standard Model
