@@ -192,23 +192,23 @@ window.DIRECTORY_TEXT = String.raw`
 - The light clock |  | relativity/light-clock.html
 . I | Light clock | A clock made of bouncing light. Set it moving and the light has farther to go per tick.
 ## 4.2 | Rebuilding space and time
-- Moving clocks run slow
+- Moving clocks run slow |  | relativity/slow-clocks.html
 . E | Time dilation | A clock moving past you ticks slower than yours. | Δt = γ Δτ
 . Q | Lorentz factor, γ | The number that says how strong relativity's effects are at a given speed. | γ = 1/√(1 − v²/c²)
 . I | Proper time | The time on a clock that makes the trip itself.
-- Moving lengths shrink
+- Moving lengths shrink |  | relativity/lengths.html
 . E | Length contraction | A fast ship measures short, along its direction of motion only. | L = L₀/γ
-- Adding speeds near light
+- Adding speeds near light |  | relativity/adding.html
 . Q | Velocity addition | Half of light speed plus half of light speed makes 80%, not 100%. | w = (u+v)/(1+uv/c²)
 . E | Relativistic Doppler effect | Light from something approaching looks bluer. From something leaving, it looks redder.
-- Spacetime diagrams
+- Spacetime diagrams | b | relativity/diagrams.html
 . I | Spacetime | Space and time as one thing, drawn with time going up and distance across.
 . I | Light cone | Everything you could ever affect, and everything that could have affected you.
 . I | Spacetime interval | The one separation that all observers agree on. | s² = (ct)² − x²
 . Q | Lorentz transformation | The recipe for converting one traveler's times and distances into another's.
-- The pole and the barn
+- The pole and the barn |  | relativity/barn.html
 . I | Ladder paradox | Does a long pole fit in a short barn? Both answers are right, because "now" differs.
-- E = mc²
+- E = mc² |  | relativity/emc2.html
 . Q | Mass–energy equivalence | Mass is a very concentrated form of energy. | E = m c²
 . Q | Energy–momentum relation | The full version, which also works for light. | E² = (pc)² + (mc²)²
 ## 4.3 | Deep dive: the twin paradox
