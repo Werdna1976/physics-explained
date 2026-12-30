@@ -43,19 +43,19 @@ window.DIRECTORY_TEXT = String.raw`
 . L | Conservation of momentum | With no outside push, the total momentum never changes, whatever crashes into what. | Σp before = Σp after
 . O | Newton's cradle | Lift one ball and one flies out the far side. Momentum and energy together allow almost nothing else.
 . I | Elastic and inelastic collisions | Bouncy collisions keep the motion energy. Sticky ones turn some of it into heat and dents.
-- Pool-table collisions
+- Pool-table collisions | | momentum/pool.html
 . I | Center of mass | The balance point. A thrown wrench tumbles, but this point flies in a smooth arc.
-- Rockets
+- Rockets | | momentum/rockets.html
 . Q | Rocket equation | Speed gained depends on exhaust speed and the ratio of full to empty mass, which is why rockets are mostly fuel. | Δv = vₑ ln(m₀/m₁)
 ## 1.4 | Spin
-- Levers and torque
+- Levers and torque | | spin/index.html
 . I | Torque | Twisting force: push times distance from the hinge. That's why door handles are far from the hinges. | τ = r F
 . L | Law of the lever | A small push far out balances a big one close in. | F₁ d₁ = F₂ d₂
-- The spinning skater
+- The spinning skater | | spin/skater.html
 . L | Conservation of angular momentum | Pull your arms in and you spin faster, because total spin has to stay the same. | L = I ω
 . I | Moment of inertia | Resistance to spinning up. It depends on how far the mass sits from the axis. | I = Σ m r²
 . E | Centrifugal and Coriolis effects | Pushes that appear only because your viewpoint is rotating. They steer hurricanes.
-- The gyroscope that won't fall
+- The gyroscope that won't fall | | spin/gyroscope.html
 . E | Precession | A tilted spinning top circles slowly where a still one would topple.
 ## 1.5 | Gravity and orbits
 - The apple and the Moon
