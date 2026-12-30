@@ -274,21 +274,21 @@ window.DIRECTORY_TEXT = String.raw`
 - Matter has a wavelength | | quantum/matter-waves.html
 . Q | De Broglie wavelength | Everything has a wavelength. Yours is far too small to notice. | λ = h / p
 ## 5.2 | The rules
-- Complex numbers as rotating arrows
+- Complex numbers as rotating arrows | b | quantum/arrows.html
 . I | Complex number | A number with a size and an angle. Multiplying means rotating. | e^{iθ} = cos θ + i sin θ
-- The wavefunction and its odds
+- The wavefunction and its odds |  | quantum/wavefunction.html
 . Q | Schrödinger equation | How a quantum state changes with time. | iħ ∂ψ/∂t = Ĥψ
 . L | Born rule | Square the wave's size to get the odds. | P = |ψ|²
 . I | Superposition | A quantum state can be a blend of possibilities that would normally exclude each other.
-- Uncertainty
+- Uncertainty | | quantum/uncertainty.html
 . L | Heisenberg uncertainty principle | The better defined a particle's position is, the less defined its momentum. It isn't just clumsy measuring. | Δx Δp ≥ ħ/2
-- Tunneling
+- Tunneling | | quantum/tunneling.html
 . E | Quantum tunneling | Particles can turn up beyond walls they don't have the energy to climb. The Sun needs this to shine.
-- Spin
+- Spin | | quantum/spin.html
 . X | Stern–Gerlach experiment | In 1922, silver atoms split into exactly two beams instead of a smear.
 . L | Pauli exclusion principle | No two electrons can share the same state. It's why matter takes up room.
 . I | Fermions and bosons | Loners and joiners: matter particles refuse to share a state, while photons love to.
-- Schrödinger's cat
+- Schrödinger's cat | | quantum/cat.html
 . I | Schrödinger's cat | A joke about a cat, meant to show how strange superposition gets when scaled up.
 . E | Decoherence | Contact with the surroundings washes out quantum blends quickly, which is why you never see the cat blurred.
 . E | Quantum Zeno effect | Check a quantum system often enough and it can't change. A watched pot.
