@@ -105,15 +105,15 @@ window.DIRECTORY_TEXT = String.raw`
 - Perpetual motion | x | heat/perpetual.html
 . I | Perpetual motion machines | Every design breaks the first law, the second law, or both.
 ## 2.2 | Atoms and odds
-- Probability | b
+- Probability | b | heat/odds.html
 . I | Law of large numbers | One coin flip is a mystery. A million flips are nearly certain to come out close to half heads.
 . I | Bell curve | Add up many small random effects and this shape appears.
-- A gas is a crowd of particles
+- A gas is a crowd of particles |  | heat/gas.html
 . L | Ideal gas law | Squeeze a gas or heat it and the pressure rises. | P V = n R T
 . L | Boyle's law | At a steady temperature, half the volume means twice the pressure. | P V = constant
 . L | Charles's law | At a steady pressure, a hotter gas takes up more room. | V / T = constant
 . Q | Maxwell–Boltzmann distribution | How particle speeds spread out in a gas: most in the middle, a few very fast.
-- Brownian motion: seeing atoms at work
+- Brownian motion: seeing atoms at work |  | heat/brownian.html
 . E | Brownian motion | Pollen specks jitter because unseen molecules hit them. Einstein's 1905 analysis helped prove atoms are real.
 . C | Avogadro's number | The number of particles in a mole. | 6.022 × 10²³
 ## 2.3 | Entropy
