@@ -358,22 +358,22 @@ window.DIRECTORY_TEXT = String.raw`
 - Antimatter |  | forces/antimatter.html
 . Q | Dirac equation | It joined quantum theory to special relativity and predicted antimatter.
 . P | Positron | The electron's opposite, found in 1932. PET scans use it.
-- Feynman diagrams | b |  | forces/feynman-diagrams.html
+- Feynman diagrams | b | forces/feynman-diagrams.html
 . I | Feynman diagram | A stick-figure sketch that stands for a precise calculation.
 - Virtual particles, and what they aren't |  | forces/virtual-particles.html
 . I | Virtual particles | Handy pieces of a calculation. They aren't tiny balls popping in and out.
 . E | Casimir effect | Two metal plates very close together get pushed toward each other in a vacuum.
 ## 6.3 | The Standard Model
-- Quarks and leptons
+- Quarks and leptons |  | forces/standard-model.html
 . T | Standard Model | Every known particle and three of the four forces in one theory. Gravity isn't included.
 . P | Quarks | Six kinds: up, down, charm, strange, top, bottom.
 . P | Leptons | Electrons, their two heavier cousins the muon and tau, and three neutrinos.
 . P | Force carriers | Photons, gluons, and the W and Z.
-- Symmetry as a rulebook | b
+- Symmetry as a rulebook | b | forces/rulebook.html
 . I | Gauge symmetry | Demand that certain relabelings change nothing, and the forces have to exist.
-- The Higgs
+- The Higgs |  | forces/higgs.html
 . P | Higgs boson | A ripple in the field that gives many particles their mass. Found at CERN in 2012.
-- Neutrinos that change type
+- Neutrinos that change type |  | forces/neutrinos.html
 . E | Neutrino oscillation | They switch identity in flight, so they must have mass.
 ## 6.4 | What it leaves out
 - Why is there more matter than antimatter? | o

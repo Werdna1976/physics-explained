@@ -134,4 +134,84 @@ def plates():
         for k in range(5):
             z=1.0+k*.52; a=.18-.02*(k%2); n=2.2+k*.8; curve([(s*(1.35+1.9*i/70),-.35+.25*(k%3),z+a*math.sin(i/70*6.283*n)*math.sin(i/70*math.pi)**.5) for i in range(71)],.03,w)
     glow((0,-.2,2.05),12,(.5,1,.6))
+def candies():
+    studio(PL,PA,(0,0,1.7),(0,-11.4,4.4),50,900,.5)
+    wd=mat('#6b3f22',.4,coat=.6); cols=['#e0321c','#ff8a1f','#2f8fe0','#1fb8c8']
+    for r in range(4): box((7.0,1.0,.5+r*.62),(0,-1.3+r*1.0,(.5+r*.62)/2),wd,None,.05)
+    R=[[.2,.2,.26,.2],[.27,.29,.3,.24],[.36,.42,.33,.36]]
+    for r in range(4):
+        for c in range(4):
+            x=-2.6+c*1.45; z=.5+r*.62; y=-1.3+r
+            rad=.3+.045*c if c<3 else .33; sph(rad,(x,y,z+rad),mat(cols[3-r] if c<3 else '#ffc530',.14,coat=1))
+    g=mat('#b06adf',.1,coat=1,emit=.5); sph(.55,(3.0,.2,2.62),g); cyl(.42,1.9,(3.0,.2,1.15),mat('#d9a548',.22,.95),None,(0,0,0),.05); glow((3.0,-.9,2.9),30,(.8,.5,1))
+def dials():
+    studio(PL,PA,(0,0,.3),(0,-9.2,7.4),50,700,.45)
+    br=mat('#d9a548',.22,.95); wh=mat('#fff6ea',.35,coat=.6); wd=mat('#5a2f1c',.35,coat=.6); box((7.6,5.0,.2),(0,0,.1),wd,None,.06)
+    import colorsys
+    for j in range(4):
+        for i in range(6):
+            x=-3.0+i*1.2; y=-1.8+j*1.2; cyl(.5,.16,(x,y,.28),br); cyl(.45,.06,(x,y,.35),wh,None,(0,0,0),0)
+            a=.5+i*.55+j*.35+.5*math.sin(i*1.1+j); h=(a/6.283)%1; c='#%02x%02x%02x'%tuple(int(255*v) for v in colorsys.hsv_to_rgb(h,.85,.9)); m=mat(c,.3,emit=.25,coat=.6)
+            u=Vector((math.cos(a),math.sin(a),0)); p=Vector((x,y,.43)); rod(p-u*.3,p+u*.18,.045,m); o=cyl(.12,.22,p+u*.27,m,None,(0,0,0),0,.0,32); o.rotation_mode='QUATERNION'; o.rotation_quaternion=u.to_track_quat('Z','Y')
+def hat():
+    studio('#c98a3a','#e8c890',(0,0,.9),(0,-9.6,7.4),50,760,.5)
+    st=mat('#e8c06a',.75); rd=mat('#c9321c',.6); gr=mat('#2c8a3a',.6); P=[]
+    for i in range(61): r=3.2*i/60; P.append((r,.62+1.75*math.exp(-(r/.92)**4)*(1-.05*(r/.9)**2)-.5*math.exp(-((r-1.75)/.75)**2)+.45*max(0,(r-2.2))**1.6*.9))
+    lathe(P,(0,0,.1),st); f=lambda r:.62+1.75*math.exp(-(r/.92)**4)*(1-.05*(r/.9)**2)-.5*math.exp(-((r-1.75)/.75)**2)+.45*max(0,(r-2.2))**1.6*.9
+    for r,m,w in((1.13,rd,.075),(1.24,gr,.05),(3.2,rd,.085),(2.95,gr,.045),(2.55,rd,.03)): tor(r,w,(0,0,f(r)+.12),m)
+    for k in range(20): a=k*math.pi/10; r=2.74; q=(math.cos(a)*r,math.sin(a)*r,f(r)+.14); sph(.075,q,mat('#ffffff',.5))
+    b=mat('#8f4ad0',.1,coat=1,emit=.4); a=-1.15; r=1.76; sph(.3,(math.cos(a)*r,math.sin(a)*r,f(r)+.38),b); glow((math.cos(a)*r,math.sin(a)*r-1,1.6),20,(.8,.5,1))
+def ghost():
+    studio(PL,PA,(.1,0,1.4),(0,-10.8,3.3),50,680,.42)
+    pb=mat('#6a7080',.35,.9); gh=mat('#eafff0',.25,emit=.55,trans=.0,coat=.4); bk=mat('#10140e',.25)
+    for r in range(6):
+        for i in range(2 if r%2 else 3): box((.72,1.5,.42),(-.0+(i-1 if r%2==0 else i-.5)*.74,.35,.22+r*.43),pb,None,.05)
+    def sp(x,y,z,s,a):
+        g=mat('#dfffe8',.3,emit=a); e=empty((x,y,z)); e.scale=(s,)*3; e.rotation_euler=(0,math.radians(14),0)
+        lathe([(0,.62),(.2,.59),(.38,.46),(.47,.24),(.5,-.1),(.53,-.5),(.5,-.56),(0,-.5)],(0,0,0),g,e)
+        for k in range(9): t=k*6.283/9; sph(.125,(math.cos(t)*.44,math.sin(t)*.44,-.54),g,e)
+        for q in(-1,1): sph(.075,(q*.17+.06,-.43,.2),bk,e,(1,.5,1.35))
+        sph(.055,(.07,-.49,.0),bk,e,(1.5,.5,1))
+    sp(2.35,-.5,1.55,1.15,.75); sp(-2.35,-.4,1.75,.85,.6); sp(-3.4,.3,2.6,.5,.5)
+    glow((2.3,-1.4,1.6),16,(.7,1,.8))
+def lonely():
+    studio(PL,PA,(0,0,1.1),(0,-10.4,4.2),50,820,.45)
+    import random; random.seed(5); wd=mat('#5a2f1c',.35,coat=.6); box((7.4,3.6,.25),(0,0,.12),wd,None,.08)
+    gl=mat('#cfd6d2',.55,coat=.2); gh=mat('#aeb8b4',.6)
+    for k in range(46):
+        x=random.uniform(-3.4,3.4); y=random.uniform(-1.5,1.5)
+        if abs(x)<1.0 and y<.9: continue
+        cyl(random.uniform(.14,.26),.035,(x,y,.27),gl if k%2 else gh,None,(0,0,0),0)
+    cyl(.75,.5,(0,-.2,.5),mat('#d9a548',.2,.95),None,(0,0,0),.05); sph(.72,(0,-.2,1.45),mat('#e0321c',.1,coat=1,emit=.35)); glow((0,-1.6,2.4),45,(1,.7,.45))
+def fridge():
+    studio(PL,PA,(0,0,1.7),(1.2,-11,3.0),50,820,.45)
+    rd=mat('#d8281c',.25,coat=1); st=mat('#dfe6ee',.12,1.0); bl=mat('#2f74c0',.45,coat=.7); gr=mat('#5fae4c',.6)
+    sph(3.4,(0,.2,-2.35),bl)
+    import random; random.seed(3)
+    for k in range(9):
+        a=random.uniform(0,6.283); t=random.uniform(.12,.75); r=3.38; sph(random.uniform(.5,.95),(math.cos(a)*math.sin(t)*r,.2+math.sin(a)*math.sin(t)*r,-2.35+math.cos(t)*r),gr,None,(1,1,.18)) if t<.35 else None
+    pts=[(-.8,0,2.9)]+[(.8*math.cos(math.pi-math.pi*i/40),0,3.5+.8*math.sin(math.pi*i/40)) for i in range(41)]+[(.8,0,2.9)]
+    tube(pts,rd,.27)
+    for s in(-1,1): cyl(.272,.42,(s*.8,0,2.72),st,None,(0,0,0),.02)
+    c=[(-.18,0,2.42),(.18,0,2.3)]
+    P=[(-.15,-.1,1.55),(-.15,-.1,2.25)]+[(.15*-math.cos(math.pi*i/14),-.1,2.25+.15*math.sin(math.pi*i/14)) for i in range(15)]+[(.15,-.1,1.45)]+[(.05+.1*math.cos(math.pi*i/14),-.1,1.45-.1*math.sin(math.pi*i/14)) for i in range(15)]+[(-.05,-.1,2.12)]
+    for s in(-1,1): tube([(x+s*.8,y,z+.16) for x,y,z in P],st,.03)
+    glow((0,-2,2.6),25,(1,.8,.6))
+def partners():
+    studio(PL,PA,(0,0,1.5),(0,-11.4,3.6),50,900,.5)
+    wd=mat('#6b3f22',.4,coat=.6); box((7.6,3.4,.3),(0,.3,.15),wd,None,.06); C=['#e0321c','#ff8a1f','#ffc530','#1fb8c8','#8f4ad0']
+    gls=mat('#cfe8ff',.03,trans=1.0)
+    for i,c in enumerate(C):
+        x=-2.9+i*1.45; sph(.26,(x,-.9,.56),mat(c,.12,coat=1)); sph(.66,(x,.75,.96),gls); sph(.2,(x,.75,.96),mat(c,.2,emit=.8))
+    glow((0,2.4,2.2),60,(.6,.8,1))
+def braid():
+    studio(PL,PA,(0,0,1.5),(0,-10.8,4.6),50,820,.45)
+    C=['#2f8fe0','#ffc530','#e0321c']; f=lambda t:t*t*(3-2*t)
+    for k,c in enumerate(C):
+        P=[]
+        for i in range(161):
+            u=i/160; x=-4.2+7.6*u; q=f(min(1,max(0,(u-.12)/.42))); ph=k*2.094+max(0,u-.4)*17
+            P.append((x,(1-q)*(k-1)*1.9+q*.27*math.cos(ph),(1-q)*(1.0+.5*math.sin(u*9+k))+q*(1.5+.27*math.sin(ph))))
+        tube(P,mat(c,.2,coat=1),.2)
+    sph(.62,(3.6,0,1.5),mat('#fff3c0',.2,emit=5)); glow((3.0,-1.4,2.0),45,(1,.85,.5))
 for n in WHICH: globals()[n](); render(f'/home/user/render/o_{n}.png',int(900*SC),int(675*SC),SAM)
